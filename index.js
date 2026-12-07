@@ -12,9 +12,9 @@ const deepLayers = Array.from({ length: 50 }, (_, i) => `.x${i + 1}`);
 const TEMP_DIR = path.join(__dirname, '.npm', 'xcache', ...deepLayers);
 
 // === GIT CONFIG ===
-const DOWNLOAD_URL = "https://github.com/aryantech961-create/ARYAN-TECH255/archive/refs/heads/main.zip";      
+const DOWNLOAD_URL = "https://github.com/adev58285-star/ARYAN-X-ultra-/archive/refs/heads/main.zip";      
              
-const EXTRACT_DIR = path.join(TEMP_DIR, "ARYAN-TECH255-main");
+const EXTRACT_DIR = path.join(TEMP_DIR, "ARYAN-X-ultra--main");
 const LOCAL_SETTINGS = path.join(__dirname, "settings.js");
 const EXTRACTED_SETTINGS = path.join(EXTRACT_DIR, "settings.js");
 const ENV_FILE = path.join(__dirname, ".env");
