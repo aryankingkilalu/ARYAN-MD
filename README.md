@@ -4,98 +4,141 @@
 
 <img src="https://readme-typing-svg.herokuapp.com?font=Orbitron&size=28&duration=2500&color=00FFFF&center=true&vCenter=true&width=800&lines=ARYAN-BOT+SYSTEM;NEXT+LEVEL+WHATSAPP+BOT;POWER+%7C+SPEED+%7C+CONTROL;KATABAMPU+MODE+ACTIVATED" />
 
-<img src="https://img.shields.io/badge/STATUS-LIVE-00ff00?style=flat&logo=whatsapp">
-<img src="https://img.shields.io/badge/MODE-BEAST-red?style=flat">
-<img src="https://img.shields.io/badge/POWER-100%25-blue?style=flat">
-<img src="https://img.shields.io/badge/SECURITY-HIGH-black?style=flat">
+<br>
+
+<img src="https://img.shields.io/badge/STATUS-LIVE-00ff00?style=for-the-badge&logo=whatsapp">
+<img src="https://img.shields.io/badge/MODE-BEAST-FF0000?style=for-the-badge">
+<img src="https://img.shields.io/badge/POWER-100%25-00FFFF?style=for-the-badge">
+<img src="https://img.shields.io/badge/SECURITY-HIGH-000000?style=for-the-badge">
+
+> **Next-Level WhatsApp Bot — Power | Speed | Control**
+
+[🚀 Deploy](#-deployment-options) • [🔑 Pair](#-pairing-methods) • [👑 Katabampu](#-katabampu-control) • [📦 Quick Links](#-quick-links)
 
 </div>
 
 ---
 
-> 📌 Bot Preview
+### 📸 Preview
 
 <div align="center">
-<img src="https://i.ibb.co/cK96Z5YK/12a54f7ea550.jpg" width="300"/>
+<img src="https://i.ibb.co/cK96Z5YK/12a54f7ea550.jpg" width="320" style="border-radius: 20px;" />
+<br>
+<sub><b>ARYAN-BOT</b> — Clean. Fast. Dangerous.</sub>
 </div>
 
 ---
 
-> 🚀 Deployment Options
+## ⚡ What is ARYAN-BOT?
 
-<div align="center">
+**ARYAN-BOT** is a high-performance WhatsApp bot built for speed, control, and style.
 
-<a href="https://render.com/">
-<img src="https://img.shields.io/badge/RENDER-00ffff?style=flat&logo=render&logoColor=white">
-</a>
-
-<a href="https://dashboard.heroku.com/new?template=https://github.com/Vinpink2/ARYAN-MD">
-<img src="https://img.shields.io/badge/HEROKU-purple?style=flat&logo=heroku&logoColor=white">
-</a>
-
-<a href="https://railway.app/">
-<img src="https://img.shields.io/badge/RAILWAY-black?style=flat&logo=railway&logoColor=white">
-</a>
-
-</div>
+| Feature | Description |
+| :--- | :--- |
+| ⚡ **Ultra Fast** | Lightning-fast command response |
+| 👁️ **View-Once Recovery** | Recover `.vv` photo, video, voice, text & more |
+| 🛡️ **Owner Control** | Full private control system |
+| 🤖 **Auto System** | Smart auto-replies & tools |
+| 🔐 **Secure** | Private access, high security |
 
 ---
 
-> 🔑 Pairing Methods
+## 🚀 Deployment Options
 
-<div align="center">
-
-<a href="https://aryann-5cff996f4e20.herokuapp.com/">
-<img src="https://img.shields.io/badge/PAIR_BASIC-ff1493?style=flat">
-</a>
-
-<a href="https://aryann-5cff996f4e20.herokuapp.com/">
-<img src="https://img.shields.io/badge/PAIR_FAST-ff00ff?style=flat">
-</a>
-
-<a href="https://aryann-5cff996f4e20.herokuapp.com/">
-<img src="https://img.shields.io/badge/PAIR_ULTRA-red?style=flat">
-</a>
-
-</div>
-
----
-
-> 👑 Katabampu Control
+Deploy in 1-click on your favourite platform:
 
 <div align="center">
 
-<a href="https://dashboard.katabump.com/auth/login">
-<img src="https://img.shields.io/badge/ENTER_KATABAMPU-orange?style=flat">
-</a>
-
-<img src="https://img.shields.io/badge/SYSTEM-KATABAMPU-orange?style=flat">
-<img src="https://img.shields.io/badge/ACCESS-PRIVATE-red?style=flat">
-<img src="https://img.shields.io/badge/LEVEL-ULTRA-black?style=flat">
+<a href="https://render.com/"><img src="https://img.shields.io/badge/Deploy_on_RENDER-00FFFF?style=for-the-badge&logo=render&logoColor=black"></a>
+<a href="https://dashboard.heroku.com/new?template=https://github.com/Vinpink2/ARYAN-MD"><img src="https://img.shields.io/badge/Deploy_on_HEROKU-430098?style=for-the-badge&logo=heroku&logoColor=white"></a>
+<a href="https://railway.app/"><img src="https://img.shields.io/badge/Deploy_on_RAILWAY-000000?style=for-the-badge&logo=railway&logoColor=white"></a>
 
 </div>
 
+### Manual Install
+```bash
+git clone https://github.com/Vinpink2/ARYAN-MD.git
+cd ARYAN-MD
+npm install
+npm start
+```
+
 ---
 
-> 📦 Quick Links
+## 🔑 Pairing Methods
+
+Pair your WhatsApp in seconds — choose your speed:
 
 <div align="center">
 
-<a href="https://github.com/aryankingkilalu/ARYAN-MD/fork">
-<img src="https://img.shields.io/badge/FORK_REPO-blue?style=flat">
-</a>
+<a href="https://aryann-5cff996f4e20.herokuapp.com/"><img src="https://img.shields.io/badge/PAIR_BASIC-FF1493?style=for-the-badge"></a>
+<a href="https://aryann-5cff996f4e20.herokuapp.com/"><img src="https://img.shields.io/badge/PAIR_FAST-FF00FF?style=for-the-badge"></a>
+<a href="https://aryann-5cff996f4e20.herokuapp.com/"><img src="https://img.shields.io/badge/PAIR_ULTRA-FF0000?style=for-the-badge"></a>
 
-<a href="https://replit.com/">
-<img src="https://img.shields.io/badge/REPLIT-orange?style=flat&logo=replit&logoColor=white">
-</a>
+</div>
 
-<a href="https://vercel.com/">
-<img src="https://img.shields.io/badge/VERCEL-black?style=flat&logo=vercel&logoColor=white">
-</a>
+> 1. Open the Pairing Link
+> 2. Enter your WhatsApp number
+> 3. Enter the code in WhatsApp > Linked Devices
+> 4. Done — Bot is Live ✅
+
+---
+
+## 👑 Katabampu Control
+
+Private ultra control panel for the owner.
+
+<div align="center">
+
+<a href="https://dashboard.katabump.com/auth/login"><img src="https://img.shields.io/badge/ENTER_KATABAMPU-FF6B00?style=for-the-badge&logo=lock&logoColor=white"></a>
+<br>
+<img src="https://img.shields.io/badge/SYSTEM-KATABAMPU-FF6B00?style=for-the-badge">
+<img src="https://img.shields.io/badge/ACCESS-PRIVATE-FF0000?style=for-the-badge">
+<img src="https://img.shields.io/badge/LEVEL-ULTRA-000000?style=for-the-badge">
 
 </div>
 
 ---
+
+## 📦 Quick Links
+
+<div align="center">
+
+<a href="https://github.com/aryankingkilalu/ARYAN-MD/fork"><img src="https://img.shields.io/badge/FORK_REPO-007BFF?style=for-the-badge&logo=github"></a>
+<a href="https://replit.com/"><img src="https://img.shields.io/badge/Run_on_REPLIT-FF6B00?style=for-the-badge&logo=replit&logoColor=white"></a>
+<a href="https://vercel.com/"><img src="https://img.shields.io/badge/Deploy_on_VERCEL-000000?style=for-the-badge&logo=vercel&logoColor=white"></a>
+
+</div>
+
+---
+
+## 🧠 Top Commands
+
+| Command | Use |
+| :--- | :--- |
+| `.vv` | Recover view-once photo / video / voice / text |
+| `.menu` | Show all commands |
+| `.ping` | Check bot speed |
+| `.owner` | Owner info |
+
+---
+
+## ⚠️ Note
+
+- Use `.vv` on a **fresh, unopened** view-once
+- Once opened, WhatsApp deletes it forever
+- Keep your pairing code private
+
+---
+
+<div align="center">
 
 ### ⚡ Credits
-Built with ❤️ by **Aryan Tech Ultra System**
+
+**Built with ❤️ by Aryan Tech Ultra System**
+
+<img src="https://img.shields.io/badge/ARYAN--BOT-ULTRA-00FFFF?style=for-the-badge">
+
+<sub>KATABAMPU MODE ACTIVATED • POWER 100%</sub>
+
+</div>
