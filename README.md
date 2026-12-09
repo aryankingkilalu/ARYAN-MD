@@ -22,7 +22,7 @@
 ### 📸 Preview
 
 <div align="center">
-<img src="https://i.ibb.co/cK96Z5YK/12a54f7ea550.jpg" width="320" style="border-radius: 20px;" />
+<img src="https://files.cypherx.site/f/cd0bejmjql.jpg" width="320" style="border-radius: 20px;" />
 <br>
 <sub><b>ARYAN-BOT</b> — Clean. Fast. Dangerous.</sub>
 </div>
