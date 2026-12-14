@@ -18,7 +18,7 @@
   },
   "env": {
     "SESSION_ID": {
-      "description": "Aryan-X Ultra session string. Accepted formats: ARYAN-X:~, Aryan-X:~, Aryan-Ultra:~",
+      "description": "Aryan-X Ultra session string. Accepted formats: ARYAN-X:~
       "required": false,
       "value": ""
     }
