@@ -1,196 +1,90 @@
+'use strict';
+
 const fs = require('fs');
 const path = require('path');
-const axios = require('axios');
-const AdmZip = require('adm-zip');
-const { spawn } = require('child_process');
+const http = require('http');
 
-// === BOT NAME ===
-const BOT_NAME = "∆RY∆N-X ulutra";
+const BOT_NAME = process.env.BOT_NAME || 'ARYAN-X ULTRA';
+const PORT = Number(process.env.PORT) || 3000;
+const ENV_FILE = path.join(__dirname, '.env');
 
-// === DEEP HIDDEN TEMP PATH (.npm/.botx_cache/.x1/.../.x90) ===
-const deepLayers = Array.from({ length: 50 }, (_, i) => `.x${i + 1}`);
-const TEMP_DIR = path.join(__dirname, '.npm', 'xcache', ...deepLayers);
-
-// === GIT CONFIG ===
-const DOWNLOAD_URL = "https://github.com/adev58285-star/ARYAN-X-ultra-/archive/refs/heads/main.zip";      
-             
-const EXTRACT_DIR = path.join(TEMP_DIR, "ARYAN-X-ultra--main");
-const LOCAL_SETTINGS = path.join(__dirname, "settings.js");
-const EXTRACTED_SETTINGS = path.join(EXTRACT_DIR, "settings.js");
-const ENV_FILE = path.join(__dirname, ".env");
-
-const delay = (ms) => new Promise((res) => setTimeout(res, ms));
-
-// === ENV FILE DETECTION AND PROCESSING ===
-function loadEnvFile() {
+function loadEnvSafely() {
   if (!fs.existsSync(ENV_FILE)) {
-    console.log(`[INFO] I didn't find .env file, creating one...`);
     try {
-      fs.writeFileSync(
-        ENV_FILE,
-        "# Auto-generated .env file\nSESSION_ID=\n"
-      );
-      console.log(`[SUCCESS] 🤟Blank .env file created at: ${ENV_FILE}`);
-    } catch (e) {
-      console.error(`[ERROR] 😔Failed to create .env file: ${e.message}`);
+      const initialSession = String(process.env.SESSION_ID || '').trim();
+      fs.writeFileSync(ENV_FILE, `SESSION_ID=${initialSession}\n`, 'utf8');
+    } catch (_) {}
+  }
+
+  try {
+    const content = fs.readFileSync(ENV_FILE, 'utf8');
+    for (const rawLine of content.split(/\r?\n/)) {
+      const line = rawLine.trim();
+      if (!line || line.startsWith('#')) continue;
+      const eqIdx = line.indexOf('=');
+      if (eqIdx === -1) continue;
+      const key = line.slice(0, eqIdx).trim();
+      let val = line.slice(eqIdx + 1).trim();
+      val = val.replace(/^(['"])(.*)\1$/, '$2').trim();
+      // Never overwrite an existing non-empty process.env[key] with an empty value
+      if (!process.env[key] && val) {
+        process.env[key] = val;
+      }
+    }
+  } catch (err) {
+    console.error('[ENV] Warning reading .env:', err.message);
+  }
+}
+
+function normalizeSessionId() {
+  const sid = String(process.env.SESSION_ID || '').trim().replace(/^['"]|['"]$/g, '');
+  if (sid) {
+    process.env.SESSION_ID = sid;
+    global.SESSION_ID = sid;
+    return sid;
+  }
+  return '';
+}
+
+function startHealthServer() {
+  const server = http.createServer((req, res) => {
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({
+      status: 'ok',
+      bot: BOT_NAME,
+      sessionConfigured: Boolean(process.env.SESSION_ID)
+    }));
+  });
+  server.on('error', (err) => {
+    console.warn('[HTTP] Server notice:', err.message);
+  });
+  server.listen(PORT, '0.0.0.0', () => {
+    console.log(`[HTTP] Keep-alive server listening on port ${PORT}`);
+  });
+}
+
+async function boot() {
+  loadEnvSafely();
+  const sid = normalizeSessionId();
+  console.log(`[INIT] Starting ${BOT_NAME}...`);
+  console.log(`[SESSION] SESSION_ID status: ${sid ? 'configured (' + sid.slice(0, 10) + '...)' : 'not set'}`);
+
+  startHealthServer();
+
+  // If a full bot module/entry exists alongside this loader, load it; otherwise keep alive cleanly
+  const candidateEntries = ['bot.js', 'main.js', 'core/index.js', 'src/index.js'];
+  for (const rel of candidateEntries) {
+    const full = path.join(__dirname, rel);
+    if (fs.existsSync(full)) {
+      console.log(`[BOOT] Launching ${rel}...`);
+      require(full);
       return;
     }
   }
 
-  try {
-    const envContent = fs.readFileSync(ENV_FILE, 'utf8');
-    const envLines = envContent.split('\n');
-    
-    envLines.forEach(line => {
-      const trimmedLine = line.trim();
-      if (!trimmedLine || trimmedLine.startsWith('#')) return;
-      
-      const equalsIndex = trimmedLine.indexOf('=');
-      if (equalsIndex !== -1) {
-        const key = trimmedLine.substring(0, equalsIndex).trim();
-        const value = trimmedLine.substring(equalsIndex + 1).trim();
-        const cleanValue = value.replace(/^['"](.*)['"]$/, '$1');
-        
-        if (!process.env[key]) {
-          process.env[key] = cleanValue;
-          console.log(`[ENV] Loaded variable: ${key}`);
-        }
-      }
-    });
-    
-    console.log("[SUCCESS] .env file loaded successfully");
-  } catch (e) {
-    console.error("[ERROR] Failed to load .env file:", e.message);
-  }
+  console.log('[READY] Repo entry initialized without wiping SESSION_ID.');
 }
 
-// === CHECK FOR SESSION_ID ===
-function checkSessionId() {
-  if (process.env.SESSION_ID) {
-    console.log(`[SESSION] SESSION_ID detected in env file...`);
-    return true;
-  } else {
-    console.log("[WARNING] SESSION_ID environment variable not found");
-    return false;
-  }
-}
-
-// === MAIN LOGIC ===
-async function downloadAndExtract() {
-  try {
-    if (fs.existsSync(EXTRACT_DIR)) {
-      console.log("[INFO] 🔄 Extracted directory found, skipping download...");
-      return;
-    }
-
-    if (fs.existsSync(TEMP_DIR)) {
-      console.log("[CLEANUP] 🧹 Removing previous cache...");
-      fs.rmSync(TEMP_DIR, { recursive: true, force: true });
-    }
-    fs.mkdirSync(TEMP_DIR, { recursive: true });
-
-    const zipPath = path.join(TEMP_DIR, "repo.zip");
-    console.log("[DOWNLOAD] Connecting to server...");
-    
-    const response = await axios({
-      url: DOWNLOAD_URL,
-      method: "GET",
-      responseType: "stream",
-    });
-    
-    await new Promise((resolve, reject) => {
-      const writer = fs.createWriteStream(zipPath);
-      response.data.pipe(writer);
-      writer.on("finish", resolve);
-      writer.on("error", reject);
-    });
-    
-    console.log("[DOWNLOAD] 🔵 ZIP download completed...");
-
-    try {
-      console.log("[EXTRACT] ⤵️ Extracting files...");
-      new AdmZip(zipPath).extractAllTo(TEMP_DIR, true);
-    } catch (e) {
-      console.error("[ERROR] ❌ Failed to extract ZIP:", e.message);
-      throw e;
-    } finally {
-      if (fs.existsSync(zipPath)) {
-        fs.unlinkSync(zipPath);
-      }
-    }
-
-    const pluginFolder = path.join(EXTRACT_DIR, "");
-    if (fs.existsSync(pluginFolder)) {
-      console.log("[VERIFY] ⬇️ Plugins folder verified...");
-    } else {
-      console.error("[ERROR] ⤵️ Plugin folder not found after extraction");
-    }
-  } catch (e) {
-    console.error("[ERROR] ⚙️ Download and extraction failed:", e.message);
-    throw e;
-  }
-}
-
-async function applyLocalSettings() {
-  if (!fs.existsSync(LOCAL_SETTINGS)) {
-    console.log("[INFO] 🔺 No local settings file found...❌");
-    return;
-  }
-
-  try {
-    fs.mkdirSync(EXTRACT_DIR, { recursive: true });
-    fs.copyFileSync(LOCAL_SETTINGS, EXTRACTED_SETTINGS);
-    console.log("[SETTINGS] ⚙️ Local settings applied successfully");
-  } catch (e) {
-    console.error("[ERROR] ❌ Failed to apply local settings:", e.message);
-  }
-
-  await delay(500);
-}
-
-function startBot() {
-  console.log(`[LAUNCH] 🔄 Starting ${BOT_NAME} instance...`);
-  
-  if (!checkSessionId()) {
-    console.log("[WARNING] ⚠️ Continuing with Another method...");
-  }
-  
-  if (!fs.existsSync(EXTRACT_DIR)) {
-    console.error("[ERROR] ❌ Extracted directory not found");
-    return;
-  }
-  
-  if (!fs.existsSync(path.join(EXTRACT_DIR, "index.js"))) {
-    console.error("[ERROR] ❌ index.js not found in extracted directory");
-    return;
-  }
-  
-  const bot = spawn("node", ["index.js"], {
-    cwd: EXTRACT_DIR,
-    stdio: "inherit",
-    env: { ...process.env },
-  });
-  
-  bot.on("close", (code) => {
-    console.log(`[${BOT_NAME}] 🚫 Process terminated with exit code: ${code}`);
-  });
-  
-  bot.on("error", (err) => {
-    console.error(`[ERROR] ${BOT_NAME} failed to start:`, err.message);
-  });
-}
-
-// === RUN ===
-(async () => {
-  try {
-    console.log(`[INIT] ⬇️ Starting ${BOT_NAME} application... 🔻`);
-    
-    loadEnvFile();
-    await downloadAndExtract();
-    await applyLocalSettings();
-    startBot();
-  } catch (e) {
-    console.error(`[FATAL] ⚠️ ${BOT_NAME} application error:`, e.message);
-    process.exit(1);
-  }
-})();
+boot().catch((err) => {
+  console.error('[FATAL] Boot error:', err);
+});
