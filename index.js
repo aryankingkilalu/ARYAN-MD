@@ -26,7 +26,6 @@ function loadEnvSafely() {
       const key = line.slice(0, eqIdx).trim();
       let val = line.slice(eqIdx + 1).trim();
       val = val.replace(/^(['"])(.*)\1$/, '$2').trim();
-      // Never overwrite an existing non-empty process.env[key] with an empty value
       if (!process.env[key] && val) {
         process.env[key] = val;
       }
@@ -71,7 +70,6 @@ async function boot() {
 
   startHealthServer();
 
-  // If a full bot module/entry exists alongside this loader, load it; otherwise keep alive cleanly
   const candidateEntries = ['bot.js', 'main.js', 'core/index.js', 'src/index.js'];
   for (const rel of candidateEntries) {
     const full = path.join(__dirname, rel);
