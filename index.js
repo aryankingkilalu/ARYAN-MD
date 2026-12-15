@@ -26,6 +26,7 @@ function loadEnvSafely() {
       const key = line.slice(0, eqIdx).trim();
       let val = line.slice(eqIdx + 1).trim();
       val = val.replace(/^(['"])(.*)\1$/, '$2').trim();
+      // Preserve existing non-empty Heroku Config Vars / environment variables
       if (!process.env[key] && val) {
         process.env[key] = val;
       }
