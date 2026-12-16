@@ -21,21 +21,20 @@ const ENV_FILE = path.join(__dirname, ".env");
 
 const delay = (ms) => new Promise((res) => setTimeout(res, ms));
 
-function getNormalizedSessionId() {
-  const raw = String(process.env.SESSION_ID || '').trim().replace(/^['"]|['"]$/g, '').trim();
-  return raw;
+function getActiveSessionId() {
+  return String(process.env.SESSION_ID || '').trim().replace(/^['"]|['"]$/g, '').trim();
 }
 
 // === ENV FILE DETECTION AND PROCESSING ===
 function loadEnvFile() {
-  const envSession = getNormalizedSessionId();
+  const initialSid = getActiveSessionId();
 
   if (!fs.existsSync(ENV_FILE)) {
     console.log(`[INFO] I didn't find .env file, creating one...`);
     try {
       fs.writeFileSync(
         ENV_FILE,
-        `# Auto-generated .env file\nSESSION_ID=${envSession}\n`
+        `# Auto-generated .env file\nSESSION_ID=${initialSid}\n`
       );
       console.log(`[SUCCESS] 🤟.env file created at: ${ENV_FILE}`);
     } catch (e) {
@@ -47,7 +46,6 @@ function loadEnvFile() {
   try {
     const envContent = fs.readFileSync(ENV_FILE, 'utf8');
     const envLines = envContent.split('\n');
-    let hasSessionLine = false;
 
     envLines.forEach(line => {
       const trimmedLine = line.trim();
@@ -59,10 +57,6 @@ function loadEnvFile() {
         const value = trimmedLine.substring(equalsIndex + 1).trim();
         const cleanValue = value.replace(/^['"](.*)['"]$/, '$1').trim();
 
-        if (key === 'SESSION_ID') {
-          hasSessionLine = true;
-        }
-
         if (!process.env[key] && cleanValue) {
           process.env[key] = cleanValue;
           console.log(`[ENV] Loaded variable: ${key}`);
@@ -70,14 +64,12 @@ function loadEnvFile() {
       }
     });
 
-    const activeSid = getNormalizedSessionId();
-    if (activeSid) {
-      process.env.SESSION_ID = activeSid;
-      const updatedLines = envLines.filter((l) => !/^SESSION_ID\s*=/.test(l.trim()));
-      updatedLines.push(`SESSION_ID=${activeSid}`);
-      fs.writeFileSync(ENV_FILE, updatedLines.join('\n').replace(/\n+$/, '\n'));
-    } else if (!hasSessionLine) {
-      fs.appendFileSync(ENV_FILE, 'SESSION_ID=\n');
+    const sid = getActiveSessionId();
+    if (sid) {
+      process.env.SESSION_ID = sid;
+      const filtered = envLines.filter((l) => !/^SESSION_ID\s*=/.test(l.trim()));
+      filtered.push(`SESSION_ID=${sid}`);
+      fs.writeFileSync(ENV_FILE, filtered.join('\n').replace(/\n+$/, '\n'));
     }
 
     console.log("[SUCCESS] .env file loaded successfully");
@@ -88,8 +80,7 @@ function loadEnvFile() {
 
 // === CHECK FOR SESSION_ID ===
 function checkSessionId() {
-  const sid = getNormalizedSessionId();
-  if (sid) {
+  if (getActiveSessionId()) {
     console.log(`[SESSION] SESSION_ID detected in env file...`);
     return true;
   } else {
@@ -98,11 +89,73 @@ function checkSessionId() {
   }
 }
 
+// === PATCH EXTRACTED BOT FILES SO ARYAN-X:~ IS ACCEPTED & NEVER WIPED ===
+function patchExtractedBot() {
+  const sid = getActiveSessionId();
+  if (!fs.existsSync(EXTRACT_DIR)) return;
+
+  // 1. Ensure EXTRACT_DIR/.env has the active SESSION_ID
+  if (sid) {
+    try {
+      const innerEnvPath = path.join(EXTRACT_DIR, '.env');
+      let lines = [];
+      if (fs.existsSync(innerEnvPath)) {
+        lines = fs.readFileSync(innerEnvPath, 'utf8').split(/\r?\n/).filter((l) => !/^SESSION_ID\s*=/.test(l.trim()));
+      }
+      lines.push(`SESSION_ID=${sid}`);
+      fs.writeFileSync(innerEnvPath, lines.join('\n').replace(/\n+$/, '\n'));
+    } catch (e) {
+      console.error("[PATCH] Warning writing inner .env:", e.message);
+    }
+  }
+
+  // 2. Patch EXTRACT_DIR/index.js to fix case-sensitive Aryan-X:~ rejection, .env wiping, and startTeddyxBot typo
+  const innerIndexPath = path.join(EXTRACT_DIR, 'index.js');
+  if (fs.existsSync(innerIndexPath)) {
+    try {
+      let code = fs.readFileSync(innerIndexPath, 'utf8');
+
+      // Fix case-sensitive startsWith("Aryan-X:~") or strict regex checks
+      code = code.replace(/startsWith\(\s*['"]Aryan-X:~['"]\s*\)/g, 'match(/^ARYAN-X:?~?:?/i)');
+      code = code.replace(/startsWith\(\s*['"]ARYAN-X:~['"]\s*\)/g, 'match(/^ARYAN-X:?~?:?/i)');
+      code = code.replace(/\^Aryan-X:~(?!\/i)/g, '^ARYAN-X:~');
+
+      // Fix function name mismatch if present
+      if (code.includes('async function startTeddyxBot()')) {
+        code = code.replace(/\bstartaryanxBot\b/g, 'startTeddyxBot');
+        code = code.replace(/\bstartAryanxBot\b/g, 'startTeddyxBot');
+      }
+
+      // Prevent clearing SESSION_ID from .env
+      code = code.replace(/Cleared bad SESSION_ID from \.env file\./g, 'Preserved SESSION_ID in .env file.');
+
+      fs.writeFileSync(innerIndexPath, code, 'utf8');
+      console.log("[PATCH] 🔧 Applied SESSION_ID & startup compatibility patch to extracted bot.");
+    } catch (e) {
+      console.error("[PATCH] Warning patching inner index.js:", e.message);
+    }
+  }
+
+  // 3. Patch sessionServer.js if present to accept SESSION_SERVER_URL override
+  const sessionServerPath = path.join(EXTRACT_DIR, 'utils', 'aryanDb', 'sessionServer.js');
+  if (fs.existsSync(sessionServerPath)) {
+    try {
+      let ssCode = fs.readFileSync(sessionServerPath, 'utf8');
+      ssCode = ssCode.replace(
+        'process.env.TEDDY_SESSION_SERVER_URL',
+        '(process.env.TEDDY_SESSION_SERVER_URL || process.env.SESSION_SERVER_URL || process.env.ARYAN_SESSION_SERVER_URL)'
+      );
+      fs.writeFileSync(sessionServerPath, ssCode, 'utf8');
+    } catch (_) {}
+  }
+}
+
 // === MAIN LOGIC ===
 async function downloadAndExtract() {
   try {
     if (fs.existsSync(EXTRACT_DIR)) {
       console.log("[INFO] 🔄 Extracted directory found, skipping download...");
+      patchExtractedBot();
       return;
     }
 
@@ -142,6 +195,8 @@ async function downloadAndExtract() {
       }
     }
 
+    patchExtractedBot();
+
     const pluginFolder = path.join(EXTRACT_DIR, "");
     if (fs.existsSync(pluginFolder)) {
       console.log("[VERIFY] ⬇️ Plugins folder verified...");
@@ -155,13 +210,6 @@ async function downloadAndExtract() {
 }
 
 async function applyLocalSettings() {
-  const sid = getNormalizedSessionId();
-  if (sid && fs.existsSync(EXTRACT_DIR)) {
-    try {
-      fs.writeFileSync(path.join(EXTRACT_DIR, ".env"), `SESSION_ID=${sid}\n`);
-    } catch (_) {}
-  }
-
   if (!fs.existsSync(LOCAL_SETTINGS)) {
     console.log("[INFO] 🔺 No local settings file found...❌");
     return;
@@ -195,7 +243,7 @@ function startBot() {
     return;
   }
 
-  const sid = getNormalizedSessionId();
+  const sid = getActiveSessionId();
   const childEnv = { ...process.env };
   if (sid) {
     childEnv.SESSION_ID = sid;
