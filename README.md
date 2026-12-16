@@ -1,144 +1,92 @@
-<div align="center">
+# ARYAN-X ULTRA WhatsApp Bot
 
-# 🤖 ARYAN-BOT
+<p align="center">
+<img src="https://readme-typing-svg.herokuapp.com?font=Orbitron&size=35&duration=3000&pause=1000&color=00F7FF&center=true&vCenter=true&width=600&lines=ARYAN-X+ULTRA;WhatsApp+Automation+System;787%2B+Commands;Easy+Deployment"/>
+</p>
 
-<img src="https://readme-typing-svg.herokuapp.com?font=Orbitron&size=28&duration=2500&color=00FFFF&center=true&vCenter=true&width=800&lines=ARYAN-BOT+SYSTEM;NEXT+LEVEL+WHATSAPP+BOT;POWER+%7C+SPEED+%7C+CONTROL;KATABAMPU+MODE+ACTIVATED" />
+Professional WhatsApp automation with 787+ commands, on-demand pairing, and one-click deployment.
 
-<br>
+<p align="center">
+<img src="https://files.brevo.host/f/gv2s22r1j3.png" width="350"/>
+</p>
 
-<img src="https://img.shields.io/badge/STATUS-LIVE-00ff00?style=for-the-badge&logo=whatsapp">
-<img src="https://img.shields.io/badge/MODE-BEAST-FF0000?style=for-the-badge">
-<img src="https://img.shields.io/badge/POWER-100%25-00FFFF?style=for-the-badge">
-<img src="https://img.shields.io/badge/SECURITY-HIGH-000000?style=for-the-badge">
+- Stars: [aryankingkilalu/Ultra-pair-x2](../../stargazers) · Forks: [aryankingkilalu/Ultra-pair-x2](../../network/members)
+- License: MIT · Maintainer: [aryankingkilalu](https://github.com/aryankingkilalu)
 
-> **Next-Level WhatsApp Bot — Power | Speed | Control**
+## Quick start
 
-[🚀 Deploy](#-deployment-options) • [🔑 Pair](#-pairing-methods) • [👑 Katabampu](#-katabampu-control) • [📦 Quick Links](#-quick-links)
+| Step | Where |
+| ---- | ----- |
+| Pair a device | [ultra-pair-x2.herokuapp.com](https://ultra-pair-x2.herokuapp.com) — visit ultra-pair-x2.herokuapp.com to continue |
+| Pairing direct link | [pair.ultra-pair-x2.herokuapp.com](https://pair.ultra-pair-x2.herokuapp.com) |
+| Download the latest release | [ultra-pair-x2.herokuapp.com/download](https://ultra-pair-x2.herokuapp.com/download) |
+| Install script (VPS) | [ultra-pair-x2.herokuapp.com/install](https://ultra-pair-x2.herokuapp.com/install) |
+| Source code | [aryankingkilalu/Ultra-pair-x2](https://github.com/aryankingkilalu/Ultra-pair-x2) |
+| Releases | [All releases](https://github.com/aryankingkilalu/Ultra-pair-x2/releases) |
+| Support group | [t.me/aryanx_ultra_support](https://t.me/aryanx_ultra_support) |
 
-</div>
+## Latest release — v1.9.1
 
----
+Update from inside the bot with any of:
 
-### 📸 Preview
-
-<div align="center">
-<img src="https://files.cypherx.site/f/cd0bejmjql.jpg" width="320" style="border-radius: 20px;" />
-<br>
-<sub><b>ARYAN-BOT</b> — Clean. Fast. Dangerous.</sub>
-</div>
-
----
-
-## ⚡ What is ARYAN-BOT?
-
-**ARYAN-BOT** is a high-performance WhatsApp bot built for speed, control, and style.
-
-| Feature | Description |
-| :--- | :--- |
-| ⚡ **Ultra Fast** | Lightning-fast command response |
-| 👁️ **View-Once Recovery** | Recover `.vv` photo, video, voice, text & more |
-| 🛡️ **Owner Control** | Full private control system |
-| 🤖 **Auto System** | Smart auto-replies & tools |
-| 🔐 **Secure** | Private access, high security |
-
----
-
-## 🚀 Deployment Options
-
-Deploy in 1-click on your favourite platform:
-
-<div align="center">
-
-<a href="https://render.com/"><img src="https://img.shields.io/badge/Deploy_on_RENDER-00FFFF?style=for-the-badge&logo=render&logoColor=black"></a>
-<a href="https://dashboard.heroku.com/new?template=https://github.com/Vinpink2/ARYAN-MD"><img src="https://img.shields.io/badge/Deploy_on_HEROKU-430098?style=for-the-badge&logo=heroku&logoColor=white"></a>
-<a href="https://railway.app/"><img src="https://img.shields.io/badge/Deploy_on_RAILWAY-000000?style=for-the-badge&logo=railway&logoColor=white"></a>
-
-</div>
-
-### Manual Install
-```bash
-git clone https://github.com/Vinpink2/ARYAN-MD.git
-cd ARYAN-MD
-npm install
-npm start
+```
+.update
+.restart
 ```
 
----
+Or deploy a fresh copy (see [Deploy](#deploy) below). Full changelog lives on the
+[releases page](https://github.com/aryankingkilalu/Ultra-pair-x2/releases).
 
-## 🔑 Pairing Methods
+Highlights:
 
-Pair your WhatsApp in seconds — choose your speed:
+- Usernames (`.setusername`, `.myusername`, `.delusername`, `.checkusername`)
+- Native group and channel status (`.togroupstatus`, `.tochannelstatus`)
+- Scheduled messages (`.schedulemsg`, `.schedules`, `.unschedule`)
+- vCards and reports (`.report`, `.reportuser`, `.reportgroup`, `.reportcontact`, `.reportblock`)
+- Sticker packs (`.stickerpack`)
+- Antiban protection and presence tracker (`.antiban`, `.groupguard`, `.presence`)
 
-<div align="center">
+## Pairing
 
-<a href="https://aryann-5cff996f4e20.herokuapp.com/"><img src="https://img.shields.io/badge/PAIR_BASIC-FF1493?style=for-the-badge"></a>
-<a href="https://aryann-5cff996f4e20.herokuapp.com/"><img src="https://img.shields.io/badge/PAIR_FAST-FF00FF?style=for-the-badge"></a>
-<a href="https://aryann-5cff996f4e20.herokuapp.com/"><img src="https://img.shields.io/badge/PAIR_ULTRA-FF0000?style=for-the-badge"></a>
+To pair your device, **visit [ultra-pair-x2.herokuapp.com](https://ultra-pair-x2.herokuapp.com) to continue**.
 
-</div>
+- QR or 8-digit pairing code, both on the same page.
+- Sessions expire automatically; nothing is stored.
 
-> 1. Open the Pairing Link
-> 2. Enter your WhatsApp number
-> 3. Enter the code in WhatsApp > Linked Devices
-> 4. Done — Bot is Live ✅
+## Download
 
----
+- Latest build: [ultra-pair-x2.herokuapp.com/download](https://ultra-pair-x2.herokuapp.com/download)
+- The server always serves a flat ZIP (no nested folders to rearrange).
+- Past builds and changelog: [releases page](https://github.com/aryankingkilalu/Ultra-pair-x2/releases)
 
-## 👑 Katabampu Control
+## <a id="deploy"></a>Deploy
 
-Private ultra control panel for the owner.
+| Platform | How |
+| -------- | --- |
+| Heroku | [Deploy with template](https://dashboard.heroku.com/new?template=https://github.com/aryankingkilalu/Ultra-pair-x2) |
+| Replit | [Run on Replit](https://repl.it/github/aryankingkilalu/Ultra-pair-x2) |
+| Railway | Coming soon |
+| Martian | [dashboard.heroku.com](https://dashboard.heroku.com/) |
+| JuneX | [https://github.com/aryankingkilalu/Ultra-pair-x2](https://https://github.com/aryankingkilalu/Ultra-pair-x2) |
+| VPS / panel | [Install script](https://ultra-pair-x2.herokuapp.com/install) — tab per platform (Windows, VPS, Termux, PM2, Panel) |
 
-<div align="center">
+## Requirements
 
-<a href="https://dashboard.katabump.com/auth/login"><img src="https://img.shields.io/badge/ENTER_KATABAMPU-FF6B00?style=for-the-badge&logo=lock&logoColor=white"></a>
-<br>
-<img src="https://img.shields.io/badge/SYSTEM-KATABAMPU-FF6B00?style=for-the-badge">
-<img src="https://img.shields.io/badge/ACCESS-PRIVATE-FF0000?style=for-the-badge">
-<img src="https://img.shields.io/badge/LEVEL-ULTRA-000000?style=for-the-badge">
+- Session ID (from the [pairing site](https://ultra-pair-x2.herokuapp.com))
+- Bot name
+- Bot repository link or bot file
+- Minimum **30 Coins Balance**
 
-</div>
+## Tutorials
 
----
+- Pairing tutorial: https://youtube.com/shorts/oi1Er4M2gbY
+- Deploy on Pterodactyl panel: https://youtube.com/shorts/Ds-hn6jYij8
+- Deploy on ARYAN-X ULTRA platform: https://youtu.be/lMheAzhjd24?si=8-vcXJLCrD0djKRB
 
-## 📦 Quick Links
+## Developer
 
-<div align="center">
-
-<a href="https://github.com/aryankingkilalu/ARYAN-MD/fork"><img src="https://img.shields.io/badge/FORK_REPO-007BFF?style=for-the-badge&logo=github"></a>
-<a href="https://replit.com/"><img src="https://img.shields.io/badge/Run_on_REPLIT-FF6B00?style=for-the-badge&logo=replit&logoColor=white"></a>
-<a href="https://vercel.com/"><img src="https://img.shields.io/badge/Deploy_on_VERCEL-000000?style=for-the-badge&logo=vercel&logoColor=white"></a>
-
-</div>
-
----
-
-## 🧠 Top Commands
-
-| Command | Use |
-| :--- | :--- |
-| `.vv` | Recover view-once photo / video / voice / text |
-| `.menu` | Show all commands |
-| `.ping` | Check bot speed |
-| `.owner` | Owner info |
+[aryankingkilalu](https://github.com/aryankingkilalu) — ARYAN-X ULTRA developer.
 
 ---
 
-## ⚠️ Note
-
-- Use `.vv` on a **fresh, unopened** view-once
-- Once opened, WhatsApp deletes it forever
-- Keep your pairing code private
-
----
-
-<div align="center">
-
-### ⚡ Credits
-
-**Built with ❤️ by Aryan Tech Ultra System**
-
-<img src="https://img.shields.io/badge/ARYAN--BOT-ULTRA-00FFFF?style=for-the-badge">
-
-<sub>KATABAMPU MODE ACTIVATED • POWER 100%</sub>
-
-</div>
+If you like this project, please star the repository.
