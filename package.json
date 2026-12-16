@@ -2,7 +2,7 @@
   "name": "aryan-x-ultra",
   "version": "1.9.1",
   "description": "ARYAN-X ULTRA WhatsApp Bot",
-  "main": "cypher.js",
+  "main": "index.js",
   "engines": {
     "node": ">=20 <25"
   },
