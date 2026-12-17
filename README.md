@@ -1,92 +1,83 @@
-# TEDDY-XMD WhatsApp Bot
+# TEDDY-XMD-ULTRA Session Server
 
-<p align="center">
-<img src="https://readme-typing-svg.herokuapp.com?font=Orbitron&size=35&duration=3000&pause=1000&color=00F7FF&center=true&vCenter=true&width=600&lines=TEDDY-XMD;WhatsApp+Automation+System;787%2B+Commands;Easy+Deployment"/>
-</p>
+WhatsApp session server for the **TEDDY-XMD** fleet — pairing-code + QR login, short session IDs only (`TEDDY-XMD~` + 6 chars), MongoDB or PostgreSQL storage.
 
-Professional WhatsApp automation with 787+ commands, on-demand pairing, and one-click deployment.
+> Forked from [mrfr8nk/sessions-server](https://github.com/mrfr8nk/sessions-server) (MIT). Rebranded for TEDDY-XMD — pairing UI retained and WhatsApp transport updated for LID-aware messaging.
 
-<p align="center">
-<img src="https://files.brevo.host/f/gv2s22r1j3.png" width="350"/>
-</p>
+## Endpoints
 
-- Stars: [Teddyxmd/TEDDY-XMD](../../stargazers) · Forks: [Teddyxmd/TEDDY-XMD](../../network/members)
-- License: MIT · Maintainer: [Teddyxmd](https://github.com/Teddyxmd)
+| Route | What it does |
+|---|---|
+| `GET /` | Landing page |
+| `GET /pair` | Pair-code login page |
+| `GET /qr` | QR login page |
+| `GET /code?number=2547xxxxxxx` | Request a pairing code → `{ code }` |
+| `GET /qr/session` | Server-rendered QR page |
+| `GET /session/:id` | Fetch the stored session blob for a short ID |
+| `GET /health` | Health + active storage backend |
 
-## Quick start
+## Env vars
 
-| Step | Where |
-| ---- | ----- |
-| Pair a device | [ultra-pair-x2.herokuapp.com](https://ultra-pair-x2.herokuapp.com) — visit ultra-pair-x2.herokuapp.com to continue |
-| Pairing direct link | [pair.ultra-pair-x2.herokuapp.com](https://pair.ultra-pair-x2.herokuapp.com) |
-| Download the latest release | [ultra-pair-x2.herokuapp.com/download](https://ultra-pair-x2.herokuapp.com/download) |
-| Install script (VPS) | [ultra-pair-x2.herokuapp.com/install](https://ultra-pair-x2.herokuapp.com/install) |
-| Source code | [Teddyxmd/TEDDY-XMD](https://github.com/Teddyxmd/TEDDY-XMD) |
-| Releases | [All releases](https://github.com/Teddyxmd/TEDDY-XMD/releases) |
-| Support group | [t.me/aryanx_ultra_support](https://t.me/aryanx_ultra_support) |
+| Var | Default | Notes |
+|---|---|---|
+| `DATABASE_URL` | **required** | `postgresql://…` (Neon/Supabase/…) or `mongodb(srv)://…` (Atlas). Without it pairing is refused — there is no long-session fallback. |
+| `SESSION_PREFIX` | `TEDDY-XMD~` | Session ID prefix |
+| `SESSION_ID_LENGTH` | `6` | Random part length of short IDs (4–20). Default gives 13-char handles (`TEDDY-XMD~abcdef`) |
+| `GC_JID` | `FiJ0HpoqKOS0llgeS1uydN` | WhatsApp group invite code auto-joined on pair. Empty = disabled. |
+| `BOT_REPO` | this repo | Sent in a separate follow-up WhatsApp message |
+| `WA_CHANNEL` | TEDDY-XMD channel | Sent in a separate follow-up WhatsApp message |
+| `MSG_FOOTER` | `> *TEDDY-XMD-ULTRA SESSIONS*` | Footer on delivered messages |
+| `DEBUG` | `false` | `true` = full per-event pairing logs. Default logs ~4 lines per pairing (code issued, complete, sent, errors). |
+| `INTAKE_URL` | *(empty)* | Optional: main TEDDY-XMD session server intake endpoint (`https://…/v1/intake/session`). When set (with `INTAKE_KEY`), fresh sessions are pushed to the fleet vault and the returned handle works on **any** TEDDY-XMD pairing site. |
+| `INTAKE_KEY` | *(empty)* | The main server's `INTAKE_KEY` (sent as Bearer). |
+| `PORT` | `50900` | Listen port |
 
-## Latest release — v1.9.1
+## Deploy
 
-Update from inside the bot with any of:
+### Render
+1. New → Web Service → connect this repo
+2. Build `npm install` · Start `npm start` · Health check `/health`
+3. Env vars: set `DATABASE_URL` (the rest have TEDDY-XMD defaults)
+4. Or import `render.yaml` (Blueprint) — everything pre-filled
+
+### Koyeb
+1. Create Service → GitHub → this repo
+2. Builder: Buildpack · Run: `npm start` · Port: `50900` (or leave auto)
+3. Env vars: same as above (`DATABASE_URL` is the only required one)
+
+### Heroku
+Deploy button in `app.json`, or:
+```
+heroku create
+heroku config:set DATABASE_URL=postgres://… SESSION_PREFIX=TEDDY-XMD~
+git push heroku main
+```
+
+**Free-tier tip:** Render/Koyeb free instances sleep after ~15 min idle. Add an uptime monitor pinging `/health` every 10 minutes so pairing never hits a cold start.
+
+## Multi-site intake (how the fleet stays connected)
+
+When `INTAKE_URL` + `INTAKE_KEY` are configured, pairing on **this** site
+registers the session in the **main** TEDDY-XMD session server's vault and delivers
+the canonical `TEDDY-XMD~xxxxxx` handle — the same handle a pairing done on the
+main site would produce. Bots fetch it by handle exactly as usual, so it does
+not matter which pairing site a user visited. If intake is unset or unreachable,
+the site falls back to its own database IDs.
+
+## WhatsApp transport and delivery
+
+This build pins `@innovatorssoft/baileys` 7.4.11, a CommonJS-compatible Baileys 7 fork whose release notes include a fix for user-to-user message delivery failures caused by invalid `biz_bot` node injection. It also includes LID-aware self-recipient resolution. The session ID is sent as a plain-text WhatsApp message; developer, GitHub, and channel links are sent in a second, separate message. Both sends request server acknowledgement.
+
+Node.js 22 is required. Existing v6 pairing sessions should not be reused for a fresh link; create a new pairing after deployment. Back up your current database before upgrading.
+
+## Local run
 
 ```
-.update
-.restart
+cp .env.example .env   # add your DATABASE_URL
+npm install
+npm start              # or: node index.js
 ```
 
-Or deploy a fresh copy (see [Deploy](#deploy) below). Full changelog lives on the
-[releases page](https://github.com/Teddyxmd/TEDDY-XMD/releases).
+## License
 
-Highlights:
-
-- Usernames (`.setusername`, `.myusername`, `.delusername`, `.checkusername`)
-- Native group and channel status (`.togroupstatus`, `.tochannelstatus`)
-- Scheduled messages (`.schedulemsg`, `.schedules`, `.unschedule`)
-- vCards and reports (`.report`, `.reportuser`, `.reportgroup`, `.reportcontact`, `.reportblock`)
-- Sticker packs (`.stickerpack`)
-- Antiban protection and presence tracker (`.antiban`, `.groupguard`, `.presence`)
-
-## Pairing
-
-To pair your device, **visit [ultra-pair-x2.herokuapp.com](https://ultra-pair-x2.herokuapp.com) to continue**.
-
-- QR or 8-digit pairing code, both on the same page.
-- Sessions expire automatically; nothing is stored.
-
-## Download
-
-- Latest build: [ultra-pair-x2.herokuapp.com/download](https://ultra-pair-x2.herokuapp.com/download)
-- The server always serves a flat ZIP (no nested folders to rearrange).
-- Past builds and changelog: [releases page](https://github.com/Teddyxmd/TEDDY-XMD/releases)
-
-## <a id="deploy"></a>Deploy
-
-| Platform | How |
-| -------- | --- |
-| Heroku | [Deploy with template](https://dashboard.heroku.com/new?template=https://github.com/Teddyxmd/TEDDY-XMD) |
-| Replit | [Run on Replit](https://repl.it/github/Teddyxmd/TEDDY-XMD) |
-| Railway | Coming soon |
-| Martian | [dashboard.heroku.com](https://dashboard.heroku.com/) |
-| JuneX | [https://github.com/Teddyxmd/TEDDY-XMD](https://https://github.com/Teddyxmd/TEDDY-XMD) |
-| VPS / panel | [Install script](https://ultra-pair-x2.herokuapp.com/install) — tab per platform (Windows, VPS, Termux, PM2, Panel) |
-
-## Requirements
-
-- Session ID (from the [pairing site](https://ultra-pair-x2.herokuapp.com))
-- Bot name
-- Bot repository link or bot file
-- Minimum **30 Coins Balance**
-
-## Tutorials
-
-- Pairing tutorial: https://youtube.com/shorts/oi1Er4M2gbY
-- Deploy on Pterodactyl panel: https://youtube.com/shorts/Ds-hn6jYij8
-- Deploy on TEDDY-XMD platform: https://youtu.be/lMheAzhjd24?si=8-vcXJLCrD0djKRB
-
-## Developer
-
-[Teddyxmd](https://github.com/Teddyxmd) — TEDDY-XMD developer.
-
----
-
-If you like this project, please star the repository.
+MIT — see LICENSE (original copyright retained per MIT).

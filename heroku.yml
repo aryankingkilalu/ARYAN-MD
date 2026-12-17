@@ -1,7 +1,5 @@
 build:
-  docker:
-    web:
-      dockerfile: Dockerfile
-
+  languages:
+    - nodejs
 run:
   web: npm start
