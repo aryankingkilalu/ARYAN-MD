@@ -1,32 +1,29 @@
 {
-  "name": "teddy-xmd-ultra",
-  "version": "3.0.0",
-  "description": "TEDDY-XMD-ULTRA WhatsApp automation bot launcher",
-  "main": "index.js",
+  "name": "teddy-xmd-ultra-session-server",
+  "main": "./index.js",
+  "type": "commonjs",
   "scripts": {
     "start": "node index.js",
-    "start:optimized": "node --max-old-space-size=512 index.js",
-    "test": "node --check index.js"
+    "stop": "pm2 stop teddyxmd-session",
+    "restart": "pm2 restart teddyxmd-session",
+    "test": "node --test"
   },
-  "keywords": [
-    "whatsapp",
-    "baileys",
-    "teddy-xmd-ultra",
-    "bot"
-  ],
-  "author": "Teddy Tech",
+  "author": "eminentboy11",
   "license": "MIT",
   "engines": {
-    "node": ">=20.0.0 <21.0.0",
-    "npm": ">=10.0.0"
+    "node": "22.x"
   },
   "dependencies": {
-    "adm-zip": "^0.5.16",
-    "axios": "^1.8.4",
-    "dotenv": "^17.4.2"
+    "body-parser": "^2.2.2",
+    "dotenv": "^17.3.1",
+    "express": "*",
+    "mongoose": "^9.3.0",
+    "pg": "^8.20.0",
+    "pino": "^10.3.1",
+    "pm2": "^6.0.14",
+    "qrcode": "^1.5.4",
+    "@innovatorssoft/baileys": "7.4.11"
   },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/Teddyxmd/TEDDY-XMD.git"
-  }
+  "version": "2.0.0",
+  "description": "TEDDY-XMD-ULTRA WhatsApp session generator with LID-aware delivery"
 }
