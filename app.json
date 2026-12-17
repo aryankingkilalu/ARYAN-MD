@@ -1,40 +1,33 @@
 {
-  "name": "ARYAN-X ULTRA",
-  "description": "ARYAN-X ULTRA WhatsApp Bot",
-  "logo": "https://i.ibb.co/nqsRcKDB/Xploader4.jpg",
+  "name": "Teddy X Ultra",
+  "description": "Teddy X Ultra - WhatsApp MD Multi-Device Bot powered by Baileys",
+  "repository": "",
+  "logo": "",
   "keywords": [
     "whatsapp",
+    "baileys",
     "bot",
     "node",
-    "heroku",
-    "aryan-x-ultra"
+    "md",
+    "teddy-ultra"
   ],
-  "repository": "https://github.com/aryankingkilalu/Ultra-pair-x2",
   "stack": "heroku-24",
-  "addons": [
+  "buildpacks": [
     {
-      "plan": "heroku-postgresql:essential-0"
+      "url": "https://github.com/heroku/heroku-buildpack-nodejs.git"
     }
   ],
-  "scripts": {
-    "start": "node index.js"
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "basic"
+    }
   },
   "env": {
     "SESSION_ID": {
-      "description": "ARYAN-X:~ session ID",
-      "value": "",
-      "required": true
+      "description": "TEDDY-XMD~<handle>  use session like this.",
+      "required": true,
+      "value": ""
     }
-  },
-  "buildpacks": [
-    {
-      "url": "heroku/nodejs"
-    },
-    {
-      "url": "https://github.com/heroku/heroku-buildpack-activestorage-preview"
-    },
-    {
-      "url": "https://github.com/clhuang/heroku-buildpack-webp-binaries.git"
-    }
-  ]
+  }
 }

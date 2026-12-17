@@ -1,25 +1,17 @@
-FROM node:lts
+FROM node:20-bookworm-slim
 
-# Install dependencies
-RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg imagemagick webp && apt-get clean
-
-# Set working directory
 WORKDIR /app
 
-# Copy package files
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ffmpeg imagemagick webp python3 make g++ \
+    && rm -rf /var/lib/apt/lists/*
+
 COPY package*.json ./
+RUN npm install --omit=dev --no-audit --no-fund
 
-# Install dependencies
-RUN npm install && npm cache clean --force
-
-# Copy application code
 COPY . .
 
-# Expose port
+ENV NODE_ENV=production
 EXPOSE 3000
 
-# Set environment
-ENV NODE_ENV production
-
-# Run command
-CMD ["npm", "run", "start"]
+CMD ["npm", "start"]
