@@ -1,27 +1,15 @@
+
 services:
   - type: web
-    name: teddy-xmd-ultra-sessions
+    name: teddy-x-ultra
     runtime: node
-    plan: free
+    plan: starter
     buildCommand: npm install
     startCommand: npm start
-    healthCheckPath: /health
+    autoDeploy: true
+
     envVars:
-      - key: DATABASE_URL
-        sync: false      # set in Render dashboard (Postgres or Mongo URI)
-      - key: SESSION_PREFIX
-        value: TEDDY-XMD~
-      - key: GC_JID
-        value: FiJ0HpoqKOS0llgeS1uydN
-      - key: BOT_REPO
-        value: https://github.com/Teddyxmd/TEDDY-XMD
-      - key: WA_CHANNEL
-        value: https://whatsapp.com/channel/0029Vb6NveDBPzjPa4vIRt3n
-      - key: MSG_FOOTER
-        value: "> *TEDDY-XMD-ULTRA SESSIONS*"
-      - key: SESSION_ID_LENGTH
-        value: "6"
-      - key: INTAKE_URL
-        sync: false   # optional: https://your-dbapi/v1/intake/session
-      - key: INTAKE_KEY
-        sync: false   # optional: the dbapi TEDDY_INTAKE_KEY
+      - key: SESSION_ID
+        value: ""
+        sync: false
+        

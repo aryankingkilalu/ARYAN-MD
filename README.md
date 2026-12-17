@@ -1,83 +1,193 @@
-# TEDDY-XMD-ULTRA Session Server
 
-WhatsApp session server for the **TEDDY-XMD** fleet — pairing-code + QR login, short session IDs only (`TEDDY-XMD~` + 6 chars), MongoDB or PostgreSQL storage.
+<p align="center">
+  <img src="https://url.bmbxmd.workers.dev/1JNK9.jpg" alt="TEDDY-XMD ULTRA" width="300"/>
+</p>
 
-> Forked from [mrfr8nk/sessions-server](https://github.com/mrfr8nk/sessions-server) (MIT). Rebranded for TEDDY-XMD — pairing UI retained and WhatsApp transport updated for LID-aware messaging.
+<h1 align="center">🧸 TEDDY-XMD ULTRA</h1>
+<h3 align="center">👑 KING OF AUTOMATION</h3>
+<p align="center"><b>Powered by Teddy Tech.</b></p>
 
-## Endpoints
+<p align="center">
+  <img src="https://img.shields.io/badge/TEDDY--XMD_ULTRA-BOT-00C853?style=for-the-badge&logo=github&logoColor=white" alt="TEDDY-XMD"/>
+  <img src="https://img.shields.io/badge/STATUS-ONLINE-22C55E?style=for-the-badge" alt="Online"/>
+  <img src="https://img.shields.io/badge/POWERED_BY-TEDDY_TECH-8B5CF6?style=for-the-badge" alt="Teddy Tech"/>
+</p>
 
-| Route | What it does |
-|---|---|
-| `GET /` | Landing page |
-| `GET /pair` | Pair-code login page |
-| `GET /qr` | QR login page |
-| `GET /code?number=2547xxxxxxx` | Request a pairing code → `{ code }` |
-| `GET /qr/session` | Server-rendered QR page |
-| `GET /session/:id` | Fetch the stored session blob for a short ID |
-| `GET /health` | Health + active storage backend |
+**A powerful WhatsApp Multi-Device automation bot powered by Teddy Tech and Baileys.**
 
-## Env vars
+---
 
-| Var | Default | Notes |
-|---|---|---|
-| `DATABASE_URL` | **required** | `postgresql://…` (Neon/Supabase/…) or `mongodb(srv)://…` (Atlas). Without it pairing is refused — there is no long-session fallback. |
-| `SESSION_PREFIX` | `TEDDY-XMD~` | Session ID prefix |
-| `SESSION_ID_LENGTH` | `6` | Random part length of short IDs (4–20). Default gives 13-char handles (`TEDDY-XMD~abcdef`) |
-| `GC_JID` | `FiJ0HpoqKOS0llgeS1uydN` | WhatsApp group invite code auto-joined on pair. Empty = disabled. |
-| `BOT_REPO` | this repo | Sent in a separate follow-up WhatsApp message |
-| `WA_CHANNEL` | TEDDY-XMD channel | Sent in a separate follow-up WhatsApp message |
-| `MSG_FOOTER` | `> *TEDDY-XMD-ULTRA SESSIONS*` | Footer on delivered messages |
-| `DEBUG` | `false` | `true` = full per-event pairing logs. Default logs ~4 lines per pairing (code issued, complete, sent, errors). |
-| `INTAKE_URL` | *(empty)* | Optional: main TEDDY-XMD session server intake endpoint (`https://…/v1/intake/session`). When set (with `INTAKE_KEY`), fresh sessions are pushed to the fleet vault and the returned handle works on **any** TEDDY-XMD pairing site. |
-| `INTAKE_KEY` | *(empty)* | The main server's `INTAKE_KEY` (sent as Bearer). |
-| `PORT` | `50900` | Listen port |
+## 🌐 GENERAL WEBSITE
 
-## Deploy
+<p align="center">
+  <a href="https://teddyxmd-bot-mac8.vercel.app/">
+    <img src="https://img.shields.io/badge/OPEN-GENERAL_WEBSITE-06B6D4?style=for-the-badge&logo=vercel&logoColor=white" alt="General Website"/>
+  </a>
+</p>
 
-### Render
-1. New → Web Service → connect this repo
-2. Build `npm install` · Start `npm start` · Health check `/health`
-3. Env vars: set `DATABASE_URL` (the rest have TEDDY-XMD defaults)
-4. Or import `render.yaml` (Blueprint) — everything pre-filled
+Visit the official TEDDY-XMD general website.
 
-### Koyeb
-1. Create Service → GitHub → this repo
-2. Builder: Buildpack · Run: `npm start` · Port: `50900` (or leave auto)
-3. Env vars: same as above (`DATABASE_URL` is the only required one)
+---
 
-### Heroku
-Deploy button in `app.json`, or:
-```
-heroku create
-heroku config:set DATABASE_URL=postgres://… SESSION_PREFIX=TEDDY-XMD~
-git push heroku main
-```
+## 🔑 GET YOUR WHATSAPP SESSION
 
-**Free-tier tip:** Render/Koyeb free instances sleep after ~15 min idle. Add an uptime monitor pinging `/health` every 10 minutes so pairing never hits a cold start.
+<p align="center">
+  <a href="https://teddyxmdpair-60b69f1c4cee.herokuapp.com/">
+    <img src="https://img.shields.io/badge/GET-WHATSAPP_SESSION-EA580C?style=for-the-badge&logo=whatsapp&logoColor=white" alt="Get Session"/>
+  </a>
+</p>
 
-## Multi-site intake (how the fleet stays connected)
+1. Open the pairing website.
+2. Enter your WhatsApp number.
+3. Follow the pairing instructions.
+4. Copy your generated session ID.
+5. Add it to your hosting environment variables as `SESSION_ID`.
 
-When `INTAKE_URL` + `INTAKE_KEY` are configured, pairing on **this** site
-registers the session in the **main** TEDDY-XMD session server's vault and delivers
-the canonical `TEDDY-XMD~xxxxxx` handle — the same handle a pairing done on the
-main site would produce. Bots fetch it by handle exactly as usual, so it does
-not matter which pairing site a user visited. If intake is unset or unreachable,
-the site falls back to its own database IDs.
+> ⚠️ Keep your session ID private. Never share it publicly.
 
-## WhatsApp transport and delivery
+---
 
-This build pins `@innovatorssoft/baileys` 7.4.11, a CommonJS-compatible Baileys 7 fork whose release notes include a fix for user-to-user message delivery failures caused by invalid `biz_bot` node injection. It also includes LID-aware self-recipient resolution. The session ID is sent as a plain-text WhatsApp message; developer, GitHub, and channel links are sent in a second, separate message. Both sends request server acknowledgement.
+## 🍴 FORK THE OFFICIAL REPOSITORY
 
-Node.js 22 is required. Existing v6 pairing sessions should not be reused for a fresh link; create a new pairing after deployment. Back up your current database before upgrading.
+<p align="center">
+  <a href="https://github.com/aryankingkilalu/ARYAN-MD/fork">
+    <img src="https://img.shields.io/badge/FORK-REPOSITORY-7C3AED?style=for-the-badge&logo=github&logoColor=white" alt="Fork Repository"/>
+  </a>
+  <a href="https://github.com/aryankingkilalu/ARYAN-MD">
+    <img src="https://img.shields.io/badge/VIEW-SOURCE_CODE-2563EB?style=for-the-badge&logo=github&logoColor=white" alt="View Source"/>
+  </a>
+</p>
 
-## Local run
+Create your own copy of TEDDY-XMD before deploying.
 
-```
-cp .env.example .env   # add your DATABASE_URL
-npm install
-npm start              # or: node index.js
-```
+---
 
-## License
+## 🚀 DEPLOYMENT OPTIONS
 
-MIT — see LICENSE (original copyright retained per MIT).
+Choose your preferred hosting platform and deploy TEDDY-XMD ULTRA.
+
+### 🟣 HEROKU
+
+<p align="center">
+  <a href="https://dashboard.heroku.com/new?template=https://github.com/aryankingkilalu/ARYAN-MD">
+    <img src="https://img.shields.io/badge/DEPLOY_ON-HEROKU-7952B3?style=for-the-badge&logo=heroku&logoColor=white" alt="Deploy on Heroku"/>
+  </a>
+</p>
+
+### ⚫ KOYEB
+
+<p align="center">
+  <a href="https://app.koyeb.com/">
+    <img src="https://img.shields.io/badge/DEPLOY_ON-KOYEB-121212?style=for-the-badge&logo=koyeb&logoColor=white" alt="Deploy on Koyeb"/>
+  </a>
+</p>
+
+### 🚂 RAILWAY
+
+<p align="center">
+  <a href="https://railway.app/new">
+    <img src="https://img.shields.io/badge/DEPLOY_ON-RAILWAY-111827?style=for-the-badge&logo=railway&logoColor=white" alt="Deploy on Railway"/>
+  </a>
+</p>
+
+### 🟢 RENDER
+
+<p align="center">
+  <a href="https://render.com/">
+    <img src="https://img.shields.io/badge/DEPLOY_ON-RENDER-46E3B7?style=for-the-badge&logo=render&logoColor=black" alt="Deploy on Render"/>
+  </a>
+</p>
+
+### 🟠 REPLIT
+
+<p align="center">
+  <a href="https://replit.com/">
+    <img src="https://img.shields.io/badge/DEPLOY_ON-REPLIT-F26207?style=for-the-badge&logo=replit&logoColor=white" alt="Deploy on Replit"/>
+  </a>
+</p>
+
+### 🔵 PTERODACTYL
+
+<p align="center">
+  <a href="https://pterodactyl.io/">
+    <img src="https://img.shields.io/badge/DEPLOY_ON-PTERODACTYL-0EA5E9?style=for-the-badge&logo=pterodactyl&logoColor=white" alt="Deploy on Pterodactyl"/>
+  </a>
+</p>
+
+### 🟡 KATABUMP
+
+<p align="center">
+  <a href="https://katabump.com/">
+    <img src="https://img.shields.io/badge/DEPLOY_ON-KATABUMP-F59E0B?style=for-the-badge" alt="Deploy on KataBump"/>
+  </a>
+</p>
+
+### 🩷 BOT-HOSTING
+
+<p align="center">
+  <a href="https://bot-hosting.net/">
+    <img src="https://img.shields.io/badge/DEPLOY_ON-BOT--HOSTING-EC4899?style=for-the-badge" alt="Deploy on Bot-Hosting"/>
+  </a>
+</p>
+
+### 🖥️ LINUX VPS
+
+<p align="center">
+  <a href="https://ubuntu.com/server">
+    <img src="https://img.shields.io/badge/SELF_HOST-LINUX_VPS-14B8A6?style=for-the-badge&logo=linux&logoColor=white" alt="Linux VPS"/>
+  </a>
+</p>
+
+> ⚠️ Some buttons open the hosting provider's dashboard rather than automatically deploying the bot. Follow the provider's setup instructions and configure your `SESSION_ID` environment variable.
+
+---
+
+## 📲 JOIN OUR WHATSAPP CHANNEL
+
+<p align="center">
+  <a href="https://whatsapp.com/channel/0029Vb6NveDBPzjPa4vIRt3n">
+    <img src="https://img.shields.io/badge/JOIN-WHATSAPP_CHANNEL-16A34A?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp Channel"/>
+  </a>
+</p>
+
+Get TEDDY-XMD updates, announcements and news.
+
+---
+
+## 👨‍💻 CONTACT THE DEVELOPER
+
+**Developer:** Teddy / Teddy Tech
+
+<p align="center">
+  <a href="https://wa.me/254799963583">
+    <img src="https://img.shields.io/badge/CHAT-WITH_TEDDY-DB2777?style=for-the-badge&logo=whatsapp&logoColor=white" alt="Contact Teddy"/>
+  </a>
+</p>
+
+**WhatsApp:** +254799963583
+
+---
+
+## ☕ SUPPORT TEDDY TECH
+
+Support TEDDY-XMD development, maintenance and future updates.
+
+<p align="center">
+  <a href="https://support-teddytech.zone.id/">
+    <img src="https://img.shields.io/badge/SUPPORT-TEDDY-F97316?style=for-the-badge&logo=buymeacoffee&logoColor=white" alt="Support Teddy"/>
+  </a>
+</p>
+
+**Every bit of support is appreciated! ❤️**
+
+---
+
+<p align="center">
+  <img src="https://img.shields.io/badge/MADE_WITH-LOVE-EC4899?style=for-the-badge" alt="Made with Love"/>
+  <img src="https://img.shields.io/badge/KING_OF_AUTOMATION-06B6D4?style=for-the-badge" alt="King of Automation"/>
+  <img src="https://img.shields.io/badge/DEVELOPER-TEDDY-22C55E?style=for-the-badge" alt="Developer Teddy"/>
+</p>
+
+<h1 align="center">🧸 TEDDY-XMD ULTRA</h1>
+<h3 align="center">👑 KING OF AUTOMATION</h3>
+<p align="center"><b>Powered by Teddy Tech.</b></p>
