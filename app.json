@@ -9,7 +9,7 @@
     "heroku",
     "teddy-xmd"
   ],
-  "repository": "https://github.com/aryankingkilalu/ARYAN-MD",
+  "repository": "https://github.com/Teddyxmd/TEDDY-XMD",
   "stack": "heroku-24",
   "addons": [
     {

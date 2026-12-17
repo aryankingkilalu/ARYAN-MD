@@ -10,8 +10,8 @@ Professional WhatsApp automation with 787+ commands, on-demand pairing, and one-
 <img src="https://files.brevo.host/f/gv2s22r1j3.png" width="350"/>
 </p>
 
-- Stars: [aryankingkilalu/Ultra-pair-x2](../../stargazers) · Forks: [aryankingkilalu/Ultra-pair-x2](../../network/members)
-- License: MIT · Maintainer: [aryankingkilalu](https://github.com/aryankingkilalu)
+- Stars: [Teddyxmd/TEDDY-XMD](../../stargazers) · Forks: [Teddyxmd/TEDDY-XMD](../../network/members)
+- License: MIT · Maintainer: [Teddyxmd](https://github.com/Teddyxmd)
 
 ## Quick start
 
@@ -21,8 +21,8 @@ Professional WhatsApp automation with 787+ commands, on-demand pairing, and one-
 | Pairing direct link | [pair.ultra-pair-x2.herokuapp.com](https://pair.ultra-pair-x2.herokuapp.com) |
 | Download the latest release | [ultra-pair-x2.herokuapp.com/download](https://ultra-pair-x2.herokuapp.com/download) |
 | Install script (VPS) | [ultra-pair-x2.herokuapp.com/install](https://ultra-pair-x2.herokuapp.com/install) |
-| Source code | [aryankingkilalu/Ultra-pair-x2](https://github.com/aryankingkilalu/ARYAN-MD) |
-| Releases | [All releases](https://github.com/aryankingkilalu/ARYAN-MD/releases) |
+| Source code | [Teddyxmd/TEDDY-XMD](https://github.com/Teddyxmd/TEDDY-XMD) |
+| Releases | [All releases](https://github.com/Teddyxmd/TEDDY-XMD/releases) |
 | Support group | [t.me/aryanx_ultra_support](https://t.me/aryanx_ultra_support) |
 
 ## Latest release — v1.9.1
@@ -35,7 +35,7 @@ Update from inside the bot with any of:
 ```
 
 Or deploy a fresh copy (see [Deploy](#deploy) below). Full changelog lives on the
-[releases page](https://github.com/aryankingkilalu/ARYAN-MD/releases).
+[releases page](https://github.com/Teddyxmd/TEDDY-XMD/releases).
 
 Highlights:
 
@@ -57,17 +57,17 @@ To pair your device, **visit [ultra-pair-x2.herokuapp.com](https://ultra-pair-x2
 
 - Latest build: [ultra-pair-x2.herokuapp.com/download](https://ultra-pair-x2.herokuapp.com/download)
 - The server always serves a flat ZIP (no nested folders to rearrange).
-- Past builds and changelog: [releases page](https://github.com/aryankingkilalu/ARYAN-MD/releases)
+- Past builds and changelog: [releases page](https://github.com/Teddyxmd/TEDDY-XMD/releases)
 
 ## <a id="deploy"></a>Deploy
 
 | Platform | How |
 | -------- | --- |
-| Heroku | [Deploy with template](https://dashboard.heroku.com/new?template=https://github.com/aryankingkilalu/ARYAN-MD) |
-| Replit | [Run on Replit](https://repl.it/github/aryankingkilalu/Ultra-pair-x2) |
+| Heroku | [Deploy with template](https://dashboard.heroku.com/new?template=https://github.com/Teddyxmd/TEDDY-XMD) |
+| Replit | [Run on Replit](https://repl.it/github/Teddyxmd/TEDDY-XMD) |
 | Railway | Coming soon |
 | Martian | [dashboard.heroku.com](https://dashboard.heroku.com/) |
-| JuneX | [https://github.com/aryankingkilalu/ARYAN-MD](https://https://github.com/aryankingkilalu/ARYAN-MD) |
+| JuneX | [https://github.com/Teddyxmd/TEDDY-XMD](https://https://github.com/Teddyxmd/TEDDY-XMD) |
 | VPS / panel | [Install script](https://ultra-pair-x2.herokuapp.com/install) — tab per platform (Windows, VPS, Termux, PM2, Panel) |
 
 ## Requirements
@@ -85,7 +85,7 @@ To pair your device, **visit [ultra-pair-x2.herokuapp.com](https://ultra-pair-x2
 
 ## Developer
 
-[aryankingkilalu](https://github.com/aryankingkilalu) — TEDDY-XMD developer.
+[Teddyxmd](https://github.com/Teddyxmd) — TEDDY-XMD developer.
 
 ---
 

@@ -23,7 +23,7 @@
     "smoke": "node scripts/regression.js",
     "test": "echo \"no tests\""
   },
-  "author": "aryankingkilalu",
+  "author": "Teddyxmd",
   "allowScripts": {
     "@google/genai": true,
     "@whiskeysockets/baileys": true,
