@@ -1,7 +1,7 @@
 {
-  "name": "teddy-xmd-ultra",
+  "name": "ARYAN-xmd-ultra",
   "version": "3.0.0",
-  "description": "TEDDY-XMD-ULTRA WhatsApp automation bot launcher",
+  "description": "ARYAN-XMD-ULTRA WhatsApp automation bot launcher",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
@@ -14,7 +14,7 @@
     "teddy-xmd-ultra",
     "bot"
   ],
-  "author": "Teddy Tech",
+  "author": "Aryan Tech",
   "license": "MIT",
   "engines": {
     "node": ">=20.0.0 <21.0.0",
