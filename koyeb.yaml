@@ -1,8 +1,8 @@
 
-name: teddy-x-ultra
+name: aryan-x-ultra
 
 services:
-  - name: teddy-x-ultra
+  - name: aryan-x-ultra
     type: WEB
     instance_type: nano
     regions:
