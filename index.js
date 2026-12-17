@@ -19,7 +19,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.get('/', (req, res) => {
-  res.status(200).send('ARYAN-MD / ARYAN-X ULTRA Bot is running with MongoDB!');
+  res.status(200).send('ARYAN-MD / TEDDY-XMD-ULTRA Bot is running with PostgreSQL!');
 });
 
 app.get('/health', (req, res) => {
@@ -113,7 +113,7 @@ async function startBot() {
         await sock.sendMessage(me, {
           text: '*ARYAN-MD Connected!*
 
-Bot is online on Heroku with MongoDB.',
+Bot is online on Heroku with PostgreSQL (Neon).',
         });
       } catch (_) {}
     }

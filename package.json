@@ -1,7 +1,7 @@
 {
   "name": "aryan-x-ultra",
   "version": "1.9.1",
-  "description": "ARYAN-X ULTRA WhatsApp Bot (MongoDB Ready)",
+  "description": "ARYAN-X ULTRA WhatsApp Bot (PostgreSQL Neon Ready)",
   "main": "index.js",
   "engines": {
     "node": ">=20 <25"
@@ -17,7 +17,7 @@
     "axios": "^1.10.0",
     "dotenv": "^16.5.0",
     "express": "^4.19.2",
-    "mongoose": "^8.9.5",
+    "pg": "^8.13.1",
     "pino": "^8.14.1"
   }
 }
