@@ -1,19 +1,19 @@
 
 <p align="center">
-  <img src="https://url.bmbxmd.workers.dev/1JNK9.jpg" alt="TEDDY-XMD ULTRA" width="300"/>
+  <img src="https://files.catbox.moe/lbzcmc.jpg" alt="ARYAN-XMD ULTRA" width="300"/>
 </p>
 
-<h1 align="center">🧸 TEDDY-XMD ULTRA</h1>
+<h1 align="center">🧸 ARYAN-XMD ULTRA</h1>
 <h3 align="center">👑 KING OF AUTOMATION</h3>
-<p align="center"><b>Powered by Teddy Tech.</b></p>
+<p align="center"><b>Powered by Aryan Tech.</b></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/TEDDY--XMD_ULTRA-BOT-00C853?style=for-the-badge&logo=github&logoColor=white" alt="TEDDY-XMD"/>
+  <img src="https://img.shields.io/badge/ARYAN--XMD_ULTRA-BOT-00C853?style=for-the-badge&logo=github&logoColor=white" alt="ARYAN-XMD"/>
   <img src="https://img.shields.io/badge/STATUS-ONLINE-22C55E?style=for-the-badge" alt="Online"/>
-  <img src="https://img.shields.io/badge/POWERED_BY-TEDDY_TECH-8B5CF6?style=for-the-badge" alt="Teddy Tech"/>
+  <img src="https://img.shields.io/badge/POWERED_BY-ARYAN_TECH-8B5CF6?style=for-the-badge" alt="Aryan Tech"/>
 </p>
 
-**A powerful WhatsApp Multi-Device automation bot powered by Teddy Tech and Baileys.**
+**A powerful WhatsApp Multi-Device automation bot powered by Aryan Tech and Baileys.**
 
 ---
 
@@ -25,7 +25,7 @@
   </a>
 </p>
 
-Visit the official TEDDY-XMD general website.
+Visit the official ARYAN-XMD general website.
 
 ---
 
@@ -58,13 +58,13 @@ Visit the official TEDDY-XMD general website.
   </a>
 </p>
 
-Create your own copy of TEDDY-XMD before deploying.
+Create your own copy of ARYAN-XMD before deploying.
 
 ---
 
 ## 🚀 DEPLOYMENT OPTIONS
 
-Choose your preferred hosting platform and deploy TEDDY-XMD ULTRA.
+Choose your preferred hosting platform and deploy ARYAN-XMD ULTRA.
 
 ### 🟣 HEROKU
 
@@ -150,21 +150,21 @@ Choose your preferred hosting platform and deploy TEDDY-XMD ULTRA.
   </a>
 </p>
 
-Get TEDDY-XMD updates, announcements and news.
+Get ARYAN-XMD updates, announcements and news.
 
 ---
 
 ## 👨‍💻 CONTACT THE DEVELOPER
 
-**Developer:** Teddy / Teddy Tech
+**Developer:** Aryan / Aryan Tech
 
 <p align="center">
-  <a href="https://wa.me/254799963583">
+  <a href="https://wa.me/255637518095">
     <img src="https://img.shields.io/badge/CHAT-WITH_TEDDY-DB2777?style=for-the-badge&logo=whatsapp&logoColor=white" alt="Contact Teddy"/>
   </a>
 </p>
 
-**WhatsApp:** +254799963583
+**WhatsApp:** +255637518095
 
 ---
 
@@ -185,9 +185,9 @@ Support TEDDY-XMD development, maintenance and future updates.
 <p align="center">
   <img src="https://img.shields.io/badge/MADE_WITH-LOVE-EC4899?style=for-the-badge" alt="Made with Love"/>
   <img src="https://img.shields.io/badge/KING_OF_AUTOMATION-06B6D4?style=for-the-badge" alt="King of Automation"/>
-  <img src="https://img.shields.io/badge/DEVELOPER-TEDDY-22C55E?style=for-the-badge" alt="Developer Teddy"/>
+  <img src="https://img.shields.io/badge/DEVELOPER-ARYAN-22C55E?style=for-the-badge" alt="Developer Teddy"/>
 </p>
 
-<h1 align="center">🧸 TEDDY-XMD ULTRA</h1>
+<h1 align="center">🧸 ARYAN-XMD ULTRA</h1>
 <h3 align="center">👑 KING OF AUTOMATION</h3>
-<p align="center"><b>Powered by Teddy Tech.</b></p>
+<p align="center"><b>Powered by aryan Tech.</b></p>
