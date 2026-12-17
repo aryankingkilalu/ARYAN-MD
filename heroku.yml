@@ -1,6 +1,7 @@
 build:
-  buildpacks:
-    - heroku/nodejs
+  docker:
+    web:
+      dockerfile: Dockerfile
 
 run:
   web: npm start

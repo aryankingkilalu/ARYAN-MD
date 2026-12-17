@@ -1,29 +1,40 @@
 {
-  "name": "TEDDY-XMD Session Server",
-  "description": "TEDDY-XMD WhatsApp session generator and session storage API",
-  "logo": "https://files.teddytech.store/f/3dff61ed-4b51-4725-b8e3-1eaa92b594fb.png",
-  "repository": "https://github.com/Teddyxmd/TEDDY-XMD",
+  "name": "TEDDY-XMD",
+  "description": "TEDDY-XMD WhatsApp Bot",
+  "logo": "https://files.catbox.moe/52699c.jpg",
   "keywords": [
-    "TEDDY-XMD",
     "whatsapp",
-    "session"
+    "bot",
+    "node",
+    "heroku",
+    "teddy-xmd"
   ],
-  "success_url": "/",
-  "buildpacks": [
+  "repository": "https://github.com/aryankingkilalu/ARYAN-MD",
+  "stack": "heroku-24",
+  "addons": [
     {
-      "url": "https://github.com/heroku/heroku-buildpack-nodejs#latest"
+      "plan": "heroku-postgresql:essential-0"
     }
   ],
+  "scripts": {
+    "start": "node index.js"
+  },
   "env": {
-    "PORT": {
-      "description": "Port for web app.4000,5000,3000... any!",
-      "value": "50900",
-      "required": false
-    },
-    "DATABASE_URL": {
-      "description": "MongoDB Atlas or PostgreSQL connection URL used to persist sessions",
+    "SESSION_ID": {
+      "description": "TEDDY-XMD~ session ID",
+      "value": "",
       "required": true
     }
   },
-  "stack": "heroku-24"
+  "buildpacks": [
+    {
+      "url": "heroku/nodejs"
+    },
+    {
+      "url": "https://github.com/heroku/heroku-buildpack-activestorage-preview"
+    },
+    {
+      "url": "https://github.com/clhuang/heroku-buildpack-webp-binaries.git"
+    }
+  ]
 }
