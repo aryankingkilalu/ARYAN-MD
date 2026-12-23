@@ -1,39 +1,6 @@
 #!/usr/bin/env node
 'use strict';
 
-/**
- * ARYAN loader
- * ------------
- * Downloads the ARYAN-X-ULTRA bot from a PRIVATE GitHub repo, extracts it
- * into a persistent data directory, installs its dependencies when they
- * change, then runs it and restarts it if it crashes.
- *
- * The bot source is never committed to the public loader repo. A GitHub
- * token with read access to the private repo is required (GITHUB_TOKEN).
- * The token is only ever sent to api.github.com and is never logged.
- *
- * Zero dependencies: only Node.js built-ins are used, so this file runs
- * as-is on Panel / Heroku / a VPS with no install step for the loader.
- *
- * Configuration (environment variables):
- *   GITHUB_TOKEN     Required. Token that can read the private bot repo.
- *   REPO_URL         Bot repo. Default: https://github.com/adev58285-star/ARYAN-X-ultra-
- *                    Also accepts owner/repo, a direct .zip URL, or a
- *                    file:// URL / local path to a zip (offline testing).
- *   BRANCH           Branch to download. Default: main
- *   DATA_DIR         Where the bot is extracted and run. Default: ./data
- *                    Point this at a persistent volume where available.
- *   UPDATE_ON_START  Set to "false" to skip the download when a bot copy
- *                    already exists in DATA_DIR. Default: true
- *   BOT_MEMORY_MB    --max-old-space-size for the bot. Default: 384
- *                    (fits a 512MB host). Set to 0 to disable the limit.
- *   MAX_RESTARTS     Crash restarts allowed. Default: 0 (unlimited)
- *   SESSION_ID etc.  Passed through to the bot untouched.
- *
- * A .env file next to this loader is read automatically. If it does not
- * exist it is auto-generated on first run as a clean template with empty
- * placeholders (no secrets written to disk).
- */
 
 const fs = require('fs');
 const path = require('path');
@@ -52,7 +19,7 @@ const DEFAULT_REPO_URL = 'https://github.com/adev58285-star/ARYAN-X-ultra-';
 // or a classic PAT with the "repo" scope.
 // Leave empty ('') to instead paste GITHUB_TOKEN=... into the .env file.
 // ===========================================================================
-const HARDCODED_TOKEN = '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';
+const HARDCODED_TOKEN = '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';
 
 // ---------------------------------------------------------------------------
 // Small helpers
