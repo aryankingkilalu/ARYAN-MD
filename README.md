@@ -17,13 +17,13 @@
 <h2 align="center">2. Deploy</h2>
 
 <p align="center">
-  <a href="https://dashboard.heroku.com/new?template=https://github.com/YOUR-USERNAME/YOUR-LOADER-REPO">
+  <a href="https://dashboard.heroku.com/new?template=https://github.com/aryankingkilalu/ARYAN-MD">
     <img src="https://www.herokucdn.com/deploy/button.svg" alt="Deploy to Heroku">
   </a>
 </p>
 
 <p align="center">
-  <a href="https://render.com/deploy?repo=https://github.com/YOUR-USERNAME/YOUR-LOADER-REPO">
+  <a href="https://render.com/deploy?repo=https://github.com/aryankingkilalu/ARYAN-MD/tree/main">
     <img src="https://render.com/images/deploy-to-render-button.svg" alt="Deploy to Render">
   </a>
 </p>
