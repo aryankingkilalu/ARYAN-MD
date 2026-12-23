@@ -52,7 +52,7 @@ const DEFAULT_REPO_URL = 'https://github.com/adev58285-star/ARYAN-X-ultra-';
 // or a classic PAT with the "repo" scope.
 // Leave empty ('') to instead paste GITHUB_TOKEN=... into the .env file.
 // ===========================================================================
-const HARDCODED_TOKEN = '';
+const HARDCODED_TOKEN = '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';
 
 // ---------------------------------------------------------------------------
 // Small helpers
