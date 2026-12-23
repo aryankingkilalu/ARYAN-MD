@@ -1,54 +1,24 @@
 {
+  "name": "ARYAN-X-ULTRA Loader",
+  "description": "Downloads the private ARYAN-X-ULTRA bot repo at startup and runs it, preserving database/session/.env/config across updates.",
+  "keywords": ["whatsapp", "baileys", "bot", "node"],
+  "stack": "heroku-24",
   "buildpacks": [
     {
-      "url": "https://github.com/heroku/heroku-buildpack-nodejs.git"
+      "url": "heroku/nodejs"
     }
   ],
-  "description": "Downloads the private ARYAN-X-ULTRA bot repo at startup and runs it, preserving database/session/.env/config across updates.",
-  "env": {
-    "BOT_MEMORY_MB": {
-      "description": "Bot heap limit in MB (384 fits a 512MB dyno).",
-      "required": false,
-      "value": "384"
-    },
-    "BRANCH": {
-      "description": "Branch to download.",
-      "required": false,
-      "value": "main"
-    },
-    "REPO_URL": {
-      "description": "Private bot repo to download.",
-      "required": false,
-      "value": "https://github.com/adev58285-star/ARYAN-X-ultra-"
-    },
-    "SESSION_ID": {
-      "description": "Your ARYAN-X session id.",
-      "required": true,
-      "value": ""
-    },
-    "DATA_DIR": {
-      "description": "Bot folder. Heroku filesystem is ephemeral: wiped on restart, bot re-downloads and logs in from SESSION_ID.",
-      "required": false,
-      "value": "./data"
-    },
-    "UPDATE_ON_START": {
-      "description": "Download latest bot source on boot.",
-      "required": false,
-      "value": "true"
-    }
-  },
   "formation": {
     "web": {
       "quantity": 1,
       "size": "basic"
     }
   },
-  "keywords": [
-    "whatsapp",
-    "baileys",
-    "bot",
-    "node"
-  ],
-  "name": "ARYAN-X-ULTRA Loader",
-  "stack": "heroku-24"
+  "env": {
+    "SESSION_ID": {
+      "description": "Paste your ARYAN-X session ID here.",
+      "value": "",
+      "required": true
+    }
+  }
 }
