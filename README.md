@@ -1,3 +1,6 @@
+<p align="center">
+  <img src="logo.png" alt="ARYAN-X-ULTRA logo" width="220">
+</p>
 
 <h1 align="center">ARYAN-X-ULTRA</h1>
 
