@@ -8,6 +8,11 @@
       "url": "heroku/nodejs"
     }
   ],
+  "addons": [
+    {
+      "plan": "heroku-postgresql:essential-0"
+    }
+  ],
   "formation": {
     "web": {
       "quantity": 1,
