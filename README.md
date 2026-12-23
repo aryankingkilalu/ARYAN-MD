@@ -1,193 +1,185 @@
+# ARYAN Loader
 
-<p align="center">
-  <img src="https://files.catbox.moe/lbzcmc.jpg" alt="ARYAN-XMD ULTRA" width="300"/>
-</p>
+Public loader for **ARYAN-X-ULTRA**. The bot source stays in its private
+repo; this loader downloads it at startup, keeps your data safe across
+restarts and updates, installs dependencies only when they change, and
+restarts the bot if it crashes.
 
-<h1 align="center">🧸 ARYAN-XMD ULTRA</h1>
-<h3 align="center">👑 KING OF AUTOMATION</h3>
-<p align="center"><b>Powered by Aryan Tech.</b></p>
+Zero dependencies — the loader itself needs no `npm install`. Just Node.js
+(the bot needs **Node 20**).
 
-<p align="center">
-  <img src="https://img.shields.io/badge/ARYAN--XMD_ULTRA-BOT-00C853?style=for-the-badge&logo=github&logoColor=white" alt="ARYAN-XMD"/>
-  <img src="https://img.shields.io/badge/STATUS-ONLINE-22C55E?style=for-the-badge" alt="Online"/>
-  <img src="https://img.shields.io/badge/POWERED_BY-ARYAN_TECH-8B5CF6?style=for-the-badge" alt="Aryan Tech"/>
-</p>
+## How it works
 
-**A powerful WhatsApp Multi-Device automation bot powered by Aryan Tech and Baileys.**
+1. Downloads the bot zip from the private GitHub repo using the GitHub API
+   zipball endpoint with your `GITHUB_TOKEN`.
+2. Extracts it into `DATA_DIR` (default `./data`) and syncs the source in.
+   These are **never overwritten or deleted** by an update:
+   - `database/` — SQLite database, backups, settings
+   - `session/` — WhatsApp login state
+   - `data/` — ffmpeg cache, notes, other runtime data
+   - `.env` — `SESSION_ID` and local settings
+   - `config.js` — seeded once on first install, then yours
+   - root `*.db` files and `node_modules/`
+3. Runs `npm install` in the bot folder only when `package.json` changed
+   (or on first install).
+4. Starts the bot with a memory limit (`--max-old-space-size`, default
+   384MB, fits a 512MB host) and restarts it on crash with backoff.
+   Panel/Heroku stop signals are forwarded so the bot can flush its
+   database and exit cleanly.
 
----
+If a download fails (for example an expired token) but a bot copy already
+exists in `DATA_DIR`, the loader logs the error clearly and starts the
+existing copy instead of staying offline.
 
-## 🌐 GENERAL WEBSITE
+## Required: GitHub token
 
-<p align="center">
-  <a href="https://teddyxmd-bot-mac8.vercel.app/">
-    <img src="https://img.shields.io/badge/OPEN-GENERAL_WEBSITE-06B6D4?style=for-the-badge&logo=vercel&logoColor=white" alt="General Website"/>
-  </a>
-</p>
+The bot repo is **private**, so the loader needs a token that can read it.
+Never hardcode the token in code, never commit it, and never share it.
 
-Visit the official ARYAN-XMD general website.
+Create one of these (GitHub → Settings → Developer settings →
+Personal access tokens):
 
----
+- **Fine-grained token (recommended):** Repository access = *Only select
+  repositories* → the bot repo. Permissions → Repository permissions →
+  **Contents: Read-only**. Nothing else.
+- **Classic token:** scope **`repo`** (full control of private
+  repositories — broader than needed, so prefer fine-grained).
 
-## 🔑 GET YOUR WHATSAPP SESSION
+The token owner must have access to the private repo (be the owner or an
+accepted collaborator). If the repo belongs to an organization with SSO,
+authorize the token for that organization too.
 
-<p align="center">
-  <a href="https://teddyxmdpair-60b69f1c4cee.herokuapp.com/">
-    <img src="https://img.shields.io/badge/GET-WHATSAPP_SESSION-EA580C?style=for-the-badge&logo=whatsapp&logoColor=white" alt="Get Session"/>
-  </a>
-</p>
+Then set it **manually as an environment variable on your host only**
+(Heroku Config Vars, Render/Railway/Koyeb Environment/Variables, Panel
+variables, or a local `.env`). It is deliberately **not** in `app.json`,
+`render.yaml`, `koyeb.yaml`, or any other deployment config file, and
+must never be committed or put in code/zip:
 
-1. Open the pairing website.
-2. Enter your WhatsApp number.
-3. Follow the pairing instructions.
-4. Copy your generated session ID.
-5. Add it to your hosting environment variables as `SESSION_ID`.
+```
+GITHUB_TOKEN=<set-manually-in-host-env>
+SESSION_ID=<set-manually-in-host-env>
+```
 
-> ⚠️ Keep your session ID private. Never share it publicly.
+Errors you may see, and what they mean:
 
----
+| Error | Meaning |
+|---|---|
+| `GITHUB_TOKEN is not set` | Set the variable above and restart. |
+| `401 Unauthorized` | Token invalid, expired, or revoked. Create a new one. |
+| `403 Forbidden` | Token lacks access, needs SSO authorization, or rate-limited. |
+| `404` | Repo/branch not found — for a private repo this usually means the token cannot see the repo. Check the repo name, branch, and token repository access. |
 
-## 🍴 FORK THE OFFICIAL REPOSITORY
+## Environment variables
 
-<p align="center">
-  <a href="https://github.com/aryankingkilalu/ARYAN-MD/fork">
-    <img src="https://img.shields.io/badge/FORK-REPOSITORY-7C3AED?style=for-the-badge&logo=github&logoColor=white" alt="Fork Repository"/>
-  </a>
-  <a href="https://github.com/aryankingkilalu/ARYAN-MD">
-    <img src="https://img.shields.io/badge/VIEW-SOURCE_CODE-2563EB?style=for-the-badge&logo=github&logoColor=white" alt="View Source"/>
-  </a>
-</p>
+| Variable | Default | Purpose |
+|---|---|---|
+| `GITHUB_TOKEN` | — (required) | Token that can read the private bot repo |
+| `SESSION_ID` | — (required by bot) | Your ARYAN-X session id |
+| `REPO_URL` | `https://github.com/adev58285-star/ARYAN-X-ultra-` | Bot repo (`owner/repo`, a direct `.zip` URL, or `file://` zip for offline testing also work) |
+| `BRANCH` | `main` | Branch to download |
+| `DATA_DIR` | `./data` | Where the bot is extracted and run; point at a persistent volume if you have one |
+| `UPDATE_ON_START` | `true` | `false` skips the download when a bot copy already exists |
+| `BOT_MEMORY_MB` | `384` | Bot heap limit in MB; `0` disables |
+| `MAX_RESTARTS` | `0` | Crash restarts allowed; `0` = unlimited |
 
-Create your own copy of ARYAN-XMD before deploying.
+All other variables (`PREFIX`, `OWNER_NUMBER`, `BOT_MODE`, …) are passed
+through to the bot untouched. A `.env` file next to the loader is also
+read (real environment variables win); see `.env.example`.
 
----
+## Deploy on Panel (Pterodactyl)
 
-## 🚀 DEPLOYMENT OPTIONS
+1. Upload this loader's files (`index.js`, `package.json`, …) to your
+   server and unzip. No install step is needed for the loader.
+2. Set the startup command to `node index.js` (Node 20 egg/image).
+3. In the panel variables (or a `.env` file next to `index.js`), set
+   `GITHUB_TOKEN` and `SESSION_ID`.
+4. Start the server. First boot downloads the bot into `./data`, installs
+   its dependencies (this can take a few minutes), and starts it.
+5. Restarts re-download the latest bot source but keep `data/database`,
+   `data/session`, `data/.env` and `data/config.js`, so your login and
+   settings survive. Keep the whole `data/` folder when moving servers.
 
-Choose your preferred hosting platform and deploy ARYAN-XMD ULTRA.
+## Deploy on Heroku
 
-### 🟣 HEROKU
+1. Push **this loader** (not the bot source) to Heroku, or use the
+   `app.json` in this repo for a one-click style deploy.
+2. After deploy, manually add Config Vars in Heroku Settings:
+   `GITHUB_TOKEN` (not in `app.json`), `SESSION_ID` (and optionally
+   `REPO_URL`, `BRANCH`, `BOT_MEMORY_MB`), then restart the dyno.
+3. The `Procfile` runs `web: node index.js`. Use one web dyno.
 
-<p align="center">
-  <a href="https://dashboard.heroku.com/new?template=https://github.com/aryankingkilalu/ARYAN-MD">
-    <img src="https://img.shields.io/badge/DEPLOY_ON-HEROKU-7952B3?style=for-the-badge&logo=heroku&logoColor=white" alt="Deploy on Heroku"/>
-  </a>
-</p>
+> **Persistence warning:** Heroku's filesystem is ephemeral — `DATA_DIR`
+> is wiped on every dyno restart/deploy. The bot re-downloads itself and
+> re-installs dependencies on each boot, and it can log back in from
+> `SESSION_ID`, but local database/session files do not survive. For
+> durable data on Heroku, use the bot's remote database options
+> (`DATABASE_URL` / MongoDB) — or host on Panel/VPS where `data/`
+> persists. The same applies to any host without a persistent disk.
 
-### ⚫ KOYEB
+## Updating
 
-<p align="center">
-  <a href="https://app.koyeb.com/">
-    <img src="https://img.shields.io/badge/DEPLOY_ON-KOYEB-121212?style=for-the-badge&logo=koyeb&logoColor=white" alt="Deploy on Koyeb"/>
-  </a>
-</p>
+- **Bot updates:** just restart. The loader downloads the latest `main`
+  and syncs it in, preserving your data. To refresh `config.js` from
+  upstream, delete `data/config.js` and restart.
+- **Skip updates:** set `UPDATE_ON_START=false` to boot the existing copy
+  in `DATA_DIR` without downloading.
+- **Loader updates:** replace `index.js` (your `data/` folder is
+  untouched).
 
-### 🚂 RAILWAY
+## Notes
 
-<p align="center">
-  <a href="https://railway.app/new">
-    <img src="https://img.shields.io/badge/DEPLOY_ON-RAILWAY-111827?style=for-the-badge&logo=railway&logoColor=white" alt="Deploy on Railway"/>
-  </a>
-</p>
+- The token is only sent to `api.github.com` (the zipball redirect target
+  is a signed URL that needs no token) and is never written to logs or
+  disk by the loader.
+- Downloads are capped at 200MB (`MAX_DOWNLOAD_MB`) and archives are
+  checked for path traversal, symlinks, and CRC corruption before use.
+- First dependency install needs network access and may compile native
+  modules (for example `better-sqlite3`); on minimal images that can need
+  `python3`, `make`, and `g++` if no prebuilt binary matches.
 
-### 🟢 RENDER
+## Deploy on Render
 
-<p align="center">
-  <a href="https://render.com/">
-    <img src="https://img.shields.io/badge/DEPLOY_ON-RENDER-46E3B7?style=for-the-badge&logo=render&logoColor=black" alt="Deploy on Render"/>
-  </a>
-</p>
+Use the included `render.yaml` (Blueprint) or create a Web Service:
+build `npm install --omit=dev`, start `node index.js`, Node 20.
+Manually add `GITHUB_TOKEN` (not in `render.yaml`) and `SESSION_ID`
+in Render Environment after deploy, then redeploy/restart. The blueprint mounts a 1GB disk at
+`/var/data` (`DATA_DIR=/var/data`) so database/session survive restarts;
+without a disk the filesystem is ephemeral like Heroku. Free instances
+spin down when idle — use Starter or above for a 24/7 bot.
 
-### 🟠 REPLIT
+## Deploy on Railway
 
-<p align="center">
-  <a href="https://replit.com/">
-    <img src="https://img.shields.io/badge/DEPLOY_ON-REPLIT-F26207?style=for-the-badge&logo=replit&logoColor=white" alt="Deploy on Replit"/>
-  </a>
-</p>
+`railway.json` is included (Nixpacks, start `node index.js`, restart on
+failure). Manually set `GITHUB_TOKEN` and `SESSION_ID` in Railway Variables. Add a Volume
+mounted at `/data` and set `DATA_DIR=/data` for persistent data;
+Railway injects `PORT` automatically — do not set it yourself.
 
-### 🔵 PTERODACTYL
+## Deploy on Koyeb
 
-<p align="center">
-  <a href="https://pterodactyl.io/">
-    <img src="https://img.shields.io/badge/DEPLOY_ON-PTERODACTYL-0EA5E9?style=for-the-badge&logo=pterodactyl&logoColor=white" alt="Deploy on Pterodactyl"/>
-  </a>
-</p>
+`koyeb.yaml` + `Dockerfile` are included. `GITHUB_TOKEN` is not in
+`koyeb.yaml` — manually add it (and `SESSION_ID`) as environment
+variables/secrets in Koyeb after deploy, then redeploy. Attach a volume at `/data` for persistent data.
 
-### 🟡 KATABUMP
+## Deploy on VPS / Docker
 
-<p align="center">
-  <a href="https://katabump.com/">
-    <img src="https://img.shields.io/badge/DEPLOY_ON-KATABUMP-F59E0B?style=for-the-badge" alt="Deploy on KataBump"/>
-  </a>
-</p>
+```bash
+docker build -t aryan-loader .
+docker run -d --restart unless-stopped \
+  --env-file .env -e PORT=5000 -p 5000:5000 \  # .env holds GITHUB_TOKEN/SESSION_ID, never commit it
+  -v aryan-data:/data aryan-loader
+```
 
-### 🩷 BOT-HOSTING
+Or without Docker: Node 20, `node index.js` under pm2/systemd
+(`pm2 start index.js --name aryan-loader`). `data/` persists on disk.
 
-<p align="center">
-  <a href="https://bot-hosting.net/">
-    <img src="https://img.shields.io/badge/DEPLOY_ON-BOT--HOSTING-EC4899?style=for-the-badge" alt="Deploy on Bot-Hosting"/>
-  </a>
-</p>
+## Persistence by host
 
-### 🖥️ LINUX VPS
+| Host | Data survives restart? |
+|---|---|
+| Panel / VPS / Docker volume | Yes (`data/` or `/data`) |
+| Render with disk, Railway volume, Koyeb volume | Yes |
+| Heroku, Render/Railway/Koyeb without disk/volume | No — re-downloads, logs in from `SESSION_ID`; use remote `DATABASE_URL`/Mongo for durable data |
 
-<p align="center">
-  <a href="https://ubuntu.com/server">
-    <img src="https://img.shields.io/badge/SELF_HOST-LINUX_VPS-14B8A6?style=for-the-badge&logo=linux&logoColor=white" alt="Linux VPS"/>
-  </a>
-</p>
-
-> ⚠️ Some buttons open the hosting provider's dashboard rather than automatically deploying the bot. Follow the provider's setup instructions and configure your `SESSION_ID` environment variable.
-
----
-
-## 📲 JOIN OUR WHATSAPP CHANNEL
-
-<p align="center">
-  <a href="https://whatsapp.com/channel/0029Vb6NveDBPzjPa4vIRt3n">
-    <img src="https://img.shields.io/badge/JOIN-WHATSAPP_CHANNEL-16A34A?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp Channel"/>
-  </a>
-</p>
-
-Get ARYAN-XMD updates, announcements and news.
-
----
-
-## 👨‍💻 CONTACT THE DEVELOPER
-
-**Developer:** Aryan / Aryan Tech
-
-<p align="center">
-  <a href="https://wa.me/255637518095">
-    <img src="https://img.shields.io/badge/CHAT-WITH_TEDDY-DB2777?style=for-the-badge&logo=whatsapp&logoColor=white" alt="Contact Teddy"/>
-  </a>
-</p>
-
-**WhatsApp:** +255637518095
-
----
-
-## ☕ SUPPORT TEDDY TECH
-
-Support TEDDY-XMD development, maintenance and future updates.
-
-<p align="center">
-  <a href="https://support-teddytech.zone.id/">
-    <img src="https://img.shields.io/badge/SUPPORT-TEDDY-F97316?style=for-the-badge&logo=buymeacoffee&logoColor=white" alt="Support Teddy"/>
-  </a>
-</p>
-
-**Every bit of support is appreciated! ❤️**
-
----
-
-<p align="center">
-  <img src="https://img.shields.io/badge/MADE_WITH-LOVE-EC4899?style=for-the-badge" alt="Made with Love"/>
-  <img src="https://img.shields.io/badge/KING_OF_AUTOMATION-06B6D4?style=for-the-badge" alt="King of Automation"/>
-  <img src="https://img.shields.io/badge/DEVELOPER-ARYAN-22C55E?style=for-the-badge" alt="Developer Teddy"/>
-</p>
-
-<h1 align="center">🧸 ARYAN-XMD ULTRA</h1>
-<h3 align="center">👑 KING OF AUTOMATION</h3>
-<p align="center"><b>Powered by aryan Tech.</b></p>
+The loader binds `PORT` (or Panel `SERVER_PORT`) immediately with a
+"starting" page while downloading/installing, then hands the port to the
+bot dashboard — so Heroku/Render boot checks pass on first install.

@@ -1,0 +1,10 @@
+# Downloaded bot + user data (database/, session/, .env live in here)
+data/
+
+# Secrets — never commit a token or session
+.env
+.env.*
+!.env.example
+
+node_modules/
+*.log

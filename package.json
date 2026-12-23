@@ -1,32 +1,15 @@
 {
-  "name": "ARYAN-xmd-ultra",
-  "version": "3.0.0",
-  "description": "ARYAN-XMD-ULTRA WhatsApp automation bot launcher",
-  "main": "index.js",
-  "scripts": {
-    "start": "node index.js",
-    "start:optimized": "node --max-old-space-size=512 index.js",
-    "test": "node --check index.js"
-  },
-  "keywords": [
-    "whatsapp",
-    "baileys",
-    "teddy-xmd-ultra",
-    "bot"
-  ],
-  "author": "Aryan Tech",
-  "license": "MIT",
+  "description": "Loader for ARYAN-X-ULTRA: downloads the private bot repo, preserves user data across restarts, installs deps when they change, runs and restarts the bot.",
   "engines": {
-    "node": ">=20.0.0 <21.0.0",
-    "npm": ">=10.0.0"
+    "node": "20.x",
+    "npm": ">=10"
   },
-  "dependencies": {
-    "adm-zip": "^0.5.16",
-    "axios": "^1.8.4",
-    "dotenv": "^17.4.2"
+  "license": "MIT",
+  "main": "index.js",
+  "name": "aryan-loader",
+  "scripts": {
+    "start": "node index.js"
   },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/aryankingkilalu/ARYAN-MD.git"
-  }
+  "type": "commonjs",
+  "version": "1.0.0"
 }

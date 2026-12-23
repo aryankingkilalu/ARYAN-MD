@@ -1,1 +1,818 @@
-var redact,loadEnvFile,run,downloadAndExtract,applyLocalSettings,installBackendDependencies,startBot;const vmv3_8d5da1=(function vmON(vmOl,vmOW){let vmOI,vmOf;let vmOq={__proto__:null,['redact']:function(Z){return vme_de3b24({'_$wcNqSV':[ARCHIVE_ROOT_NAME,DOWNLOAD_URL,REPOSITORY_URL],'_$fnAQXO':undefined,'_$i13vnX':0x0,'_$hIHjwN':[0x1,0x1,0x1]},this,arguments,0x1,new.target,typeof redact!=='undefined'?redact:undefined,0x4a,0xab,0xc);},['loadEnvFile']:function(){return vme_de3b24({'_$wcNqSV':[ENV_FILE,fs,redact],'_$fnAQXO':undefined,'_$i13vnX':0x0,'_$hIHjwN':[0x1,0x1,0x0]},this,arguments,0x2,new.target,typeof loadEnvFile!=='undefined'?loadEnvFile:undefined,0x4a,0xab,0xc);},['run']:function(Z,H){return vme_de3b24({'_$wcNqSV':[spawn],'_$fnAQXO':undefined,'_$i13vnX':0x0,'_$hIHjwN':[0x1]},this,arguments,0x3,new.target,typeof run!=='undefined'?run:undefined,0x4a,0xab,0xc);},['downloadAndExtract']:function downloadAndExtract(){if(new.target)throw new TypeError();return vme_de3b24({'_$wcNqSV':[ARCHIVE_ROOT_NAME,AdmZip,BOT_NAME,DOWNLOAD_URL,EXTRACT_DIR,TEMP_DIR,axios,fs,path],'_$fnAQXO':undefined,'_$i13vnX':0x0,'_$hIHjwN':[0x1,0x1,0x1,0x1,0x1,0x1,0x1,0x1,0x1]},this,arguments,0x4,new.target,undefined,0x4a,0xab,0xc);},['applyLocalSettings']:function applyLocalSettings(){if(new.target)throw new TypeError();return vme_de3b24({'_$wcNqSV':[EXTRACTED_SETTINGS,LOCAL_SETTINGS,delay,fs],'_$fnAQXO':undefined,'_$i13vnX':0x0,'_$hIHjwN':[0x1,0x1,0x1,0x1]},this,arguments,0x5,new.target,undefined,0x4a,0xab,0xc);},['installBackendDependencies']:function installBackendDependencies(){if(new.target)throw new TypeError();return vme_de3b24({'_$wcNqSV':[BOT_NAME,EXTRACT_DIR,fs,path,run],'_$fnAQXO':undefined,'_$i13vnX':0x0,'_$hIHjwN':[0x1,0x1,0x1,0x1,0x0]},this,arguments,0x6,new.target,undefined,0x4a,0xab,0xc);},['startBot']:function startBot(){if(new.target)throw new TypeError();return vme_de3b24({'_$wcNqSV':[BOT_NAME,EXTRACT_DIR,fs,path,redact,spawn],'_$fnAQXO':undefined,'_$i13vnX':0x0,'_$hIHjwN':[0x1,0x1,0x1,0x1,0x0,0x1]},this,arguments,0x7,new.target,undefined,0x4a,0xab,0xc);}},vmOQ=typeof globalThis!=='undefined'?globalThis:typeof self!=='undefined'?self:typeof window!=='undefined'?window:typeof global!=='undefined'?global:void 0,vmOi,vmOM=vmOl===vmOQ&&vmOW;if(vmOM){const vmv0={__proto__:null,["redact"]:()=>redact,["loadEnvFile"]:()=>loadEnvFile,["run"]:()=>run,["downloadAndExtract"]:()=>downloadAndExtract,["applyLocalSettings"]:()=>applyLocalSettings,["installBackendDependencies"]:()=>installBackendDependencies,["startBot"]:()=>startBot};for(const vmv2 in vmOq){vmOi=Object.getOwnPropertyDescriptor(vmOQ,vmv2);if(!vmOi||'value'in vmOi&&vmOi.value!==vmv0[vmv2]()){vmOM=false;}}}if(vmOM){for(const vmv2 in vmOq){vmOi=Object.getOwnPropertyDescriptor(vmOQ,vmv2);if(vmOi&&vmOi.configurable&&('get'in vmOi||vmOi.value!==void 0)){Object.defineProperty(vmOQ,vmv2,{value:vmOq[vmv2],writable:true,enumerable:true,configurable:false});}else if(vmOi&&!vmOi.configurable&&!(vmOi.writable&&vmOi.enumerable)){throw new SyntaxError("Identifier '"+vmv2+"' has already been declared");}else{vmOQ[vmv2]=vmOq[vmv2];}}}else{const vmv1=()=>{redact=vmOq["redact"];loadEnvFile=vmOq["loadEnvFile"];run=vmOq["run"];downloadAndExtract=vmOq["downloadAndExtract"];applyLocalSettings=vmOq["applyLocalSettings"];installBackendDependencies=vmOq["installBackendDependencies"];startBot=vmOq["startBot"];};vmv1();}const vmx=typeof globalThis!=='undefined'?globalThis:typeof self!=='undefined'?self:typeof window!=='undefined'?window:typeof global!=='undefined'?global:void 0x0;const vmO_c61868={__proto__:null};const _$XV5cK5=vmO_c61868['_$GW56sc']||(vmO_c61868['_$GW56sc']={['_$HOOrYl']:undefined,['_$dY8kzK']:undefined,['_$5Sb2eO']:undefined,['_$OzDWIF']:undefined,['_$KXJLdL']:undefined,['_$6ykLeN']:undefined,['_$eRuEhA']:undefined,['_$xO9JD5']:undefined});const _$hx650k=vmOl===vmx?vmx:vmO_c61868;const _$zmugdh=function(Z,H,y){Z[H]=y;};const _$gm3J0x=function(Z,H){return delete Z[H];};const _$JwEYbM=function(Z,H,y,G){if(y===''){if(H)switch(G){case 0x1:return{'':function(O){'use strict';return Z(this,arguments,new.target);}}[''];case 0x2:return{'':function(O,v){'use strict';return Z(this,arguments,new.target);}}[''];case 0x3:return{'':function(O,v,p){'use strict';return Z(this,arguments,new.target);}}[''];default:return{'':function(){'use strict';return Z(this,arguments,new.target);}}[''];}switch(G){case 0x1:return{'':function(O,v=void 0x0){return Z(this,arguments,new.target);}}[''];case 0x2:return{'':function(O,v,p=void 0x0){return Z(this,arguments,new.target);}}[''];case 0x3:return{'':function(O,v,p,x=void 0x0){return Z(this,arguments,new.target);}}[''];default:return{'':function(O=void 0x0){return Z(this,arguments,new.target);}}[''];}}if(H)switch(G){case 0x1:return{[y]:function(O){'use strict';return Z(this,arguments,new.target);}}[y];case 0x2:return{[y]:function(O,v){'use strict';return Z(this,arguments,new.target);}}[y];case 0x3:return{[y]:function(O,v,p){'use strict';return Z(this,arguments,new.target);}}[y];default:return{[y]:function(){'use strict';return Z(this,arguments,new.target);}}[y];}switch(G){case 0x1:return{[y]:function(O,v=void 0x0){return Z(this,arguments,new.target);}}[y];case 0x2:return{[y]:function(O,v,p=void 0x0){return Z(this,arguments,new.target);}}[y];case 0x3:return{[y]:function(O,v,p,x=void 0x0){return Z(this,arguments,new.target);}}[y];default:return{[y]:function(O=void 0x0){return Z(this,arguments,new.target);}}[y];}};const _$23dzzl=function(Z,H,y,G){if(y===''){if(H)switch(G){case 0x1:return{''(O){'use strict';return Z(this,arguments);}}[''];case 0x2:return{''(O,v){'use strict';return Z(this,arguments);}}[''];case 0x3:return{''(O,v,p){'use strict';return Z(this,arguments);}}[''];default:return{''(){'use strict';return Z(this,arguments);}}[''];}switch(G){case 0x1:return{''(O,v=void 0x0){return Z(this,arguments);}}[''];case 0x2:return{''(O,v,p=void 0x0){return Z(this,arguments);}}[''];case 0x3:return{''(O,v,p,x=void 0x0){return Z(this,arguments);}}[''];default:return{''(O=void 0x0){return Z(this,arguments);}}[''];}}if(H)switch(G){case 0x1:return{[y](O){'use strict';return Z(this,arguments);}}[y];case 0x2:return{[y](O,v){'use strict';return Z(this,arguments);}}[y];case 0x3:return{[y](O,v,p){'use strict';return Z(this,arguments);}}[y];default:return{[y](){'use strict';return Z(this,arguments);}}[y];}switch(G){case 0x1:return{[y](O,v=void 0x0){return Z(this,arguments);}}[y];case 0x2:return{[y](O,v,p=void 0x0){return Z(this,arguments);}}[y];case 0x3:return{[y](O,v,p,x=void 0x0){return Z(this,arguments);}}[y];default:return{[y](O=void 0x0){return Z(this,arguments);}}[y];}};const _$wchZUJ=function(Z,H,y,G){if(H)switch(G){case 0x1:return{async[y](O){'use strict';let v=Z(this,arguments);while(v['a']){let p=0x1,x;try{x=await v['v'];}catch(k){p=0x2,x=k;}v['s'](p,x);}return v['v'];}}[y];case 0x2:return{async[y](O,v){'use strict';let p=Z(this,arguments);while(p['a']){let x=0x1,k;try{k=await p['v'];}catch(D){x=0x2,k=D;}p['s'](x,k);}return p['v'];}}[y];case 0x3:return{async[y](O,v,p){'use strict';let x=Z(this,arguments);while(x['a']){let k=0x1,D;try{D=await x['v'];}catch(X){k=0x2,D=X;}x['s'](k,D);}return x['v'];}}[y];default:return{async[y](){'use strict';let O=Z(this,arguments);while(O['a']){let v=0x1,p;try{p=await O['v'];}catch(x){v=0x2,p=x;}O['s'](v,p);}return O['v'];}}[y];}switch(G){case 0x1:return{async[y](O,v=void 0x0){let p=Z(this,arguments);while(p['a']){let x=0x1,k;try{k=await p['v'];}catch(D){x=0x2,k=D;}p['s'](x,k);}return p['v'];}}[y];case 0x2:return{async[y](O,v,p=void 0x0){let x=Z(this,arguments);while(x['a']){let k=0x1,D;try{D=await x['v'];}catch(X){k=0x2,D=X;}x['s'](k,D);}return x['v'];}}[y];case 0x3:return{async[y](O,v,p,x=void 0x0){let k=Z(this,arguments);while(k['a']){let D=0x1,X;try{X=await k['v'];}catch(K){D=0x2,X=K;}k['s'](D,X);}return k['v'];}}[y];default:return{async[y](O=void 0x0){let v=Z(this,arguments);while(v['a']){let p=0x1,x;try{x=await v['v'];}catch(k){p=0x2,x=k;}v['s'](p,x);}return v['v'];}}[y];}};const _$rlhT2X=function(Z,H,y,G){if(H)return(function(){'use strict';switch(G){case 0x1:return{*[y](O,v=void 0x0,...{[(v=Z(this,arguments),'length')]:p}){return yield*v;}}[y];case 0x2:return{*[y](O,v,p=void 0x0,...{[(p=Z(this,arguments),'length')]:x}){return yield*p;}}[y];case 0x3:return{*[y](O,v,p,x=void 0x0,...{[(x=Z(this,arguments),'length')]:k}){return yield*x;}}[y];default:return{*[y](O=void 0x0,...{[(O=Z(this,arguments),'length')]:v}){return yield*O;}}[y];}}());switch(G){case 0x1:return{*[y](O,v=void 0x0,...{[(v=Z(this,arguments),'length')]:p}){return yield*v;}}[y];case 0x2:return{*[y](O,v,p=void 0x0,...{[(p=Z(this,arguments),'length')]:x}){return yield*p;}}[y];case 0x3:return{*[y](O,v,p,x=void 0x0,...{[(x=Z(this,arguments),'length')]:k}){return yield*x;}}[y];default:return{*[y](O=void 0x0,...{[(O=Z(this,arguments),'length')]:v}){return yield*O;}}[y];}};const vme_de3b24=(function(){'use strict';var Z=WeakMap['prototype']['has'],H=Reflect['deleteProperty'],y=WeakMap['prototype']['get'],G=Reflect['construct'],O=WeakSet['prototype']['add'],v=Reflect['defineProperty'],p=Object['create'],x=WeakMap['prototype']['set'],k=Reflect['ownKeys'],D=Object['setPrototypeOf'],X=Reflect['get'],K=Object['defineProperty'],B=Object['getOwnPropertyDescriptor'],t=Array['prototype'][Symbol['iterator']],Y=Proxy,b=Object['getPrototypeOf'],C=Object['getOwnPropertyNames'],j=Reflect['apply'],m=WeakSet['prototype']['has'],P=Object['getOwnPropertySymbols'],F=Function['prototype']['call'],u=Function['prototype']['apply'],U=Reflect['set'];let L=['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'];var n=Uint8Array,s=DataView,c=String['fromCharCode'];let S=['+x4BKM4PffQ0CH9F2CXuwrsA2+T0cFbaIDc49kT8STcPD03qfxhb/7fDnfT/ffcf/ffffTf/fvcP/a==','+xQBKM4Pf/f/ffQB+R/490CFQg5a/xiyjHvRSDqd7rc0P6sdGKld/vf0cFbaIDq1SV6RjTQ6q0s4e+XF7P/te+XEq09A705vfTcdfTPqfvcfzf5JC8dWfv2M/ffffTfefTDb/Tcf6fjH4fcHUvjcfTf/f/E/fgv//qfc/ffffafe/dfJCxdWfvc0vfTJCxdWfvcf3fqHqfLrHOEPfTyb/Tc/2vcHzf5/f7fD/Uf//fQBcDq=','+xQB6M4cfvTv/xiyjHvnQrsk7Vf0cFbaIDj4jkiFQTQOGt/x2g40cFbaIDq1SV6RjTQB+R/4jgQRSVvn/xiyjHx39R/37Dj0DKFpe0sde+T0PZ9n70FA/vYaGKlk7+9R/v7FwZQ/faQqwgYk7TQO7+idwtq/fvQOQg8AGg5/fsa/ffcPfTf/ffc/fTccfffDffTfffqf/fcffvfH/fqffvf/fvc0fTGHfTv/PTcP/fqffvf/PTGH/aG/fTcifTE/facPfTqHfTL/Dfc/fTn/fvG/fvG/PacSfTbHfTn/fvGEuv0qfuf/3fOTfXEe0EQC0LqPvfBefQQCejQCavqe8vsfvfHvfQQCavOefyaC6fSWfMTPTjQCvfTezf534f06f6D0/Qfczf+5fyaCqpf/f3Ea','+x4BKM4PffT0CKFRX0Fd7r9nwtiYfTfj3fq/fcfH8v5/fNaCfTc3fTDT/fG=','+x4BKM4Pf/Q0DK9AwZ9Aw050PKsdGKld/viw/x/PV1XyV6C9XTQ6+B/0QrFL7rTv20bvGtXxGZTM/v8d7rXxQtT0DK1FGt9x7g5/fTcP/vYaGKlk7+9R/x/FI0FnTgl67B4/ffcffTfHfTc/fvTfffjf/aLrHfccP8QG/fTffaf/ffc0fTG/fTcqfTqHfT6//acO/d3Kfrxf8vrf//EvWvOf/OEP0EvP8v+b/7fDzf534fCEzfrnfIf/','+xQBKM4Pf/T0DK9AwZ9Aw050PKsdGKld/viw/x/PV1XyV6C9XT70+B/57rX6IB14wrTvGtXAGH/F7P/te+XEq0s4e+TvQgl67Bf0f34/fTQSGHiAQgsRGacf/x/FI0FnTgl67VQ/fPv/fOQ/fT/E/nf/fGQCfTOf/fTfffjf0vGvP8QGWvq//qfcP8QGWvq/fqvP/dfJCxdWfvcCvfTJCxdWfvc0zf5/fBqH4fc//gv/fqvP/nfHvfcH4fc/PNaCfTKnfTyvfTqLjv=='],z={'0':0x29,'1':0x1c9,'2':0x165,'3':0x14,'4':0x19d,'5':0x1e2,'6':0x1f,'7':0xc9,'8':0xbf,'9':0xa6,'10':0x188,'11':0x49,'12':0xf1,'13':0x19c,'14':0x154,'15':0xd4,'16':0x7d,'17':0x53,'18':0x36,'19':0xd5,'20':0x67,'21':0x171,'22':0x50,'23':0x112,'24':0x17a,'25':0x1a4,'26':0x162,'27':0x1a0,'28':0x133,'29':0x58,'32':0x86,'40':0x80,'41':0x7f,'42':0x16b,'43':0x87,'44':0xe8,'45':0x4d,'46':0x77,'47':0xb4,'50':0x10d,'51':0x1dd,'52':0x1d8,'53':0x1da,'54':0x12e,'55':0x151,'56':0x19f,'57':0x70,'58':0xeb,'59':0xef,'60':0xa9,'61':0x6a,'62':0x1bd,'63':0x109,'64':0x48,'70':0x149,'71':0x19,'72':0x31,'73':0xf9,'74':0x18,'75':0xe1,'76':0x1c,'77':0xbe,'79':0x10c,'81':0x135,'83':0xaa,'84':0x11e,'90':0x74,'91':0x18e,'93':0x1d,'94':0x17d,'95':0x16e,'100':0x180,'104':0x38,'105':0x4b,'106':0x56,'107':0x177,'110':0xed,'111':0x1aa,'112':0x12f,'120':0xd8,'121':0x1f4,'122':0x120,'123':0x15c,'124':0x1b3,'127':0x1f1,'128':0x129,'129':0xe9,'130':0x1a5,'131':0x1f5,'132':0x121,'140':0x8b,'141':0x16f,'142':0xe4,'143':0xd1,'144':0x131,'145':0x1ea,'146':0x10f,'147':0x15d,'148':0x6b,'149':0x1a,'160':0xfc,'161':0x13a,'162':0x1b8,'163':0x3b,'164':0xce,'165':0x11f,'166':0x1f0,'167':0x148,'168':0x156,'169':0x8f,'170':0x194,'180':0x17f,'181':0xc1,'182':0x88,'183':0xb1,'184':0x21,'185':0x1c1,'200':0xfa,'201':0x6e,'210':0xac,'213':0xa3,'214':0x73,'220':0x1c7,'250':0x93,'251':0x1be,'252':0x64,'253':0x1bb,'254':0xcb,'255':0x144,'256':0x1af,'262':0x45,'263':0x22,'264':0x15a,'265':0x1e9,'266':0x193,'267':0x3,'268':0x14f,'269':0xc5,'270':0x1bf,'272':0x102,'273':0xe6,'274':0x1db,'275':0x17,'276':0x59,'277':0xaf,'278':0x2,'279':0x47,'280':0x1a3,'281':0x32,'282':0xf8,'283':0x13e,'284':0xd6,'285':0x65,'286':0x1ee,'287':0x1cd,'288':0x8a,'293':0x0,'294':0xd3,'295':0x9e,'296':0x172,'297':0x130,'298':0xa4,'299':0xb7,'300':0x152,'301':0xda,'302':0x1d5,'303':0xc6,'304':0x42,'305':0xab,'306':0xa,'307':0x2d,'308':0xb3,'309':0xcc,'310':0x190,'311':0x12a,'312':0x1ad,'320':0x124,'321':0x117,'322':0x153,'323':0xde,'325':0x25,'326':0x136,'327':0x9a,'328':0x176,'329':0x150,'330':0x100,'332':0x1b9,'333':0x11d,'334':0x167,'339':0x11a,'340':0x128,'341':0x1ce,'342':0x104,'343':0xc8,'344':0x33,'345':0xb6,'346':0x127,'347':0x1a1,'348':0x6d,'349':0x5d,'350':0x5f,'351':0x96,'352':0xae,'353':0x161,'354':0x18f,'355':0x4c,'356':0x173,'357':0x61,'358':0x1df,'359':0x2f,'360':0x10,'361':0xf2,'362':0x1e4,'363':0x1c0,'364':0x57,'365':0x17e,'366':0x1b1,'367':0x66,'368':0x134,'369':0x1b5,'370':0xd7,'371':0x12,'372':0x10b,'373':0x8c,'374':0xdd,'375':0xd2,'376':0x83,'377':0x1f3,'378':0x197,'379':0xa1,'380':0x1e7,'381':0x39,'382':0xec,'383':0x16a,'384':0x14b,'385':0xd};const w=0x1,o=0x2,h=0x3,a=0x4,r=0x5,R=0x1a,d=0xff,V=typeof 0x0n,E=[];let T=0x0;const g=function(){'use strict';return arguments;},J=function(Hd){if(typeof Hd!=='string')return NaN;let HV=+Hd;return HV>=0x0&&HV%0x1===0x0&&String(HV)===Hd?HV:NaN;},N=function(Hd){return!isNaN(Hd)&&Hd>=0x0;},l=function(Hd,HV){if(HV in Hd['deletedArgs'])return undefined;if(HV in Hd['extraArgs'])return Hd['extraArgs'][HV];if(HV>=Hd['entryArgCount'])return undefined;let HE=Hd['paramSlotOf']!==null?Hd['paramSlotOf'][HV]:undefined;return HE>=0x0?Hd['paramEnv']['_$wcNqSV'][HE]:Hd['args'][HV];},W=function(Hd,HV){if(HV in Hd['deletedArgs'])return![];if(HV in Hd['extraArgs'])return!![];return HV<Hd['entryArgCount']?HV in Hd['args']:![];},A=function(Hd,HV,HE){if(HV==='length')return this['argsLength'];if(HV==='callee')return this['calleeDeleted']?undefined:this['calleeValue'];if(HV===Symbol['toStringTag'])return'Arguments';let HT=J(HV);if(N(HT)){if(HT in this['unmappedIndices'])return X(Hd,HV,HE);return l(this,HT);}return X(Hd,HV,HE);},I=function(Hd,HV,HE){if(HV==='length'){if(!this['lengthWritable'])return![];return this['argsLength']=HE,Hd['length']=HE,!![];}if(HV==='callee'){if(!U(Hd,HV,HE))return![];return this['calleeValue']=HE,this['calleeDeleted']=![],!![];}let HT=J(HV);if(N(HT)){if(HT in this['unmappedIndices'])return U(Hd,HV,HE);let Hg=B(Hd,String(HT));if(Hg&&!Hg['writable'])return![];if(HT in this['deletedArgs'])delete this['deletedArgs'][HT],this['extraArgs'][HT]=HE;else{if(HT<this['entryArgCount']){let HJ=this['paramSlotOf']!==null?this['paramSlotOf'][HT]:undefined;HJ>=0x0?this['paramEnv']['_$wcNqSV'][HJ]=HE:this['args'][HT]=HE;}else this['extraArgs'][HT]=HE;}return!![];}return U(Hd,HV,HE);},f=function(Hd,HV){if(HV==='length')return!![];if(HV==='callee')return!this['calleeDeleted'];if(HV===Symbol['toStringTag'])return![];let HE=J(HV);if(N(HE)){if(String(HE)in Hd)return!![];return W(this,HE);}return HV in Hd;},q=function(Hd,HV,HE){if(HV==='length')return'value'in HE&&(this['argsLength']=HE['value']),'writable'in HE&&(this['lengthWritable']=HE['writable']),K(Hd,HV,HE),!![];if(HV==='callee')return'value'in HE&&(this['calleeValue']=HE['value']),this['calleeDeleted']=![],K(Hd,HV,HE),!![];let HT=J(HV);if(N(HT)){let Hg='get'in HE||'set'in HE,HJ=B(Hd,String(HT)),HN=HT in this['unmappedIndices']?HJ?HJ['value']:undefined:l(this,HT),Hl=HJ?HJ['writable']!==![]:!![],HW=HJ?HJ['enumerable']!==![]:!![],HA=HJ?HJ['configurable']!==![]:!![],HI;if(Hg)HI=HE,this['unmappedIndices'][HT]=0x1,HT in this['extraArgs']&&delete this['extraArgs'][HT],HT in this['deletedArgs']&&delete this['deletedArgs'][HT];else{let Hf='value'in HE?HE['value']:HN,Hq='writable'in HE?HE['writable']:Hl,HQ='enumerable'in HE?HE['enumerable']:HW,Hi='configurable'in HE?HE['configurable']:HA;HI={'value':Hf,'writable':Hq,'enumerable':HQ,'configurable':Hi};if('value'in HE){if(!(HT in this['unmappedIndices'])){if(HT<this['entryArgCount']&&!(HT in this['deletedArgs'])){let HM=this['paramSlotOf']!==null?this['paramSlotOf'][HT]:undefined;HM>=0x0?this['paramEnv']['_$wcNqSV'][HM]=HE['value']:this['args'][HT]=HE['value'];}else this['extraArgs'][HT]=HE['value'],HT in this['deletedArgs']&&delete this['deletedArgs'][HT];}}'writable'in HE&&HE['writable']===![]&&(this['unmappedIndices'][HT]=0x1,HT in this['extraArgs']&&delete this['extraArgs'][HT],HT in this['deletedArgs']&&delete this['deletedArgs'][HT]);}return K(Hd,String(HT),HI),!![];}return K(Hd,HV,HE),!![];},Q=function(Hd,HV){if(HV==='callee'){if(!H(Hd,HV))return![];return this['calleeDeleted']=!![],!![];}let HE=J(HV);if(N(HE)){let Hg=B(Hd,String(HE));if(Hg&&Hg['configurable']===![])return![];return HE in this['unmappedIndices']&&delete this['unmappedIndices'][HE],HE<this['entryArgCount']?this['deletedArgs'][HE]=0x1:delete this['extraArgs'][HE],delete Hd[HV],!![];}let HT=B(Hd,HV);if(HT&&HT['configurable']===![])return![];return delete Hd[HV],!![];},i=function(Hd){let HV=this['entryArgCount'];for(let HE=0x0;HE<HV;HE++){!(HE in this['deletedArgs'])&&!B(Hd,String(HE))&&K(Hd,String(HE),{'value':l(this,HE),'writable':!![],'enumerable':!![],'configurable':!![]});}for(let HT in this['extraArgs']){!B(Hd,HT)&&K(Hd,HT,{'value':this['extraArgs'][HT],'writable':!![],'enumerable':!![],'configurable':!![]});}return Object['preventExtensions'](Hd),!![];},M=function(Hd,HV){if(HV==='callee'){if(this['calleeDeleted'])return undefined;return B(Hd,'callee');}if(HV==='length')return B(Hd,'length');let HE=J(HV);if(N(HE)){if(HE in this['unmappedIndices'])return B(Hd,HV);if(W(this,HE)){let Hg=B(Hd,String(HE));return{'value':l(this,HE),'writable':Hg?Hg['writable']:!![],'enumerable':Hg?Hg['enumerable']:!![],'configurable':Hg?Hg['configurable']:!![]};}return B(Hd,HV);}let HT=B(Hd,HV);if(HT)return HT;return undefined;},Z0=function(Hd,HV){for(let HE=0x0;HE<Hd['length'];HE++){if(Hd[HE]===HV)return!![];}return![];},Z1=function(Hd){let HV=[],HE=this['entryArgCount'];for(let Hg=0x0;Hg<HE;Hg++){!(Hg in this['deletedArgs'])&&(HV[HV['length']]=String(Hg));}for(let HJ in this['extraArgs']){!Z0(HV,HJ)&&(HV[HV['length']]=HJ);}HV[HV['length']]='length';!this['calleeDeleted']&&(HV[HV['length']]='callee');let HT=k(Hd);for(let HN=0x0;HN<HT['length'];HN++){!Z0(HV,HT[HN])&&(HV[HV['length']]=HT[HN]);}return HV;},Z2=function(Hd){throw Hd;};var Z3=[0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x1e,0x0,0x0,0x0,0x0,0x5,0x0,0x1,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x1d,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x19,0x0,0x0,0x23,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x25,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x1f,0x0,0x0,0x7,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x17,0x0,0x0,0x0,0x0,0x11,0x0,0x0,0x0,0x0,0x0,0xd,0x0,0x0,0x0,0x0,0x0,0x0,0x8,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x10,0x0,0x0,0x0,0x0,0x22,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x3,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x13,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0xf,0x0,0x0,0x1c,0x0,0x0,0x1b,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x28,0x0,0x0,0x29,0x24,0x0,0x0,0x0,0x9,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x27,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x6,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x14,0x0,0x0,0xe,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x2a,0x0,0x0,0xc,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0xb,0x0,0x0,0x0,0x0,0x0,0x26,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x2,0x0,0x0,0x0,0x0,0x4,0x0,0x15,0x0,0x0,0x0,0x18,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x12,0xa,0x0,0x0,0x0,0x0,0x20,0x16,0x0,0x0,0x1a,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x21,0x0,0x0,0x0];let Z4={'__proto__':WeakMap['prototype']},Z5={'__proto__':WeakSet['prototype']};function Z6(){K(Z4,'get',{'__proto__':null,'value':y}),K(Z4,'set',{'__proto__':null,'value':x}),K(Z4,'has',{'__proto__':null,'value':Z}),K(Z5,'add',{'__proto__':null,'value':O}),K(Z5,'has',{'__proto__':null,'value':m});}let Z7=function(){},Z8=function(){},Z9=WeakMap,ZZ=WeakSet;Z7['prototype']=Z4,Z8['prototype']=Z5;function ZH(){return G(Z9,[],Z7);}function Zy(){return G(ZZ,[],Z8);}let ZG=Zy(),Ze=0x0,ZO=Zy();const Zv=ZH();function Zp(Hd,HV){Zv['set'](Hd,HV);}function Zx(Hd,HV){return Hd['_$M03rDQ']=HV,HV;}function Zk(Hd){return Zv['get'](Hd);}function ZD(Hd){return Zv['has'](Hd);}let ZX=ZH(),ZK=[],ZB=Array['prototype'][Symbol['iterator']],Zt=Symbol['iterator'],ZY=null;try{let Hd=async function*(){};ZY=b(Hd)['prototype'];}catch(HV){}let Zb=ZY&&ZY['next'],ZC=ZY&&ZY['return'],Zj=ZY&&ZY['throw'];function Zm(HE){return{[Symbol['asyncIterator']]:function(){return this;},'next':function(HT){return j(Zb,HE,[HT]);},'return':function(HT){return j(ZC,HE,[HT]);},'throw':function(HT){return j(Zj,HE,[HT]);}};}function ZP(HE,HT,Hg){try{K(HE,HT,Hg);}catch(HJ){}}function ZF(HE,HT,Hg,HJ){let HN=new Array(Hg),Hl=![];for(let HA=0x0;HA<Hg;HA++){let HI=HJ===undefined?HE[HT+HA]:HJ(HE[HT+HA]);Ze!==0x0&&HI&&typeof HI==='object'&&ZG['has'](HI)&&(Hl=!![]),HN[HA]=HI;}if(!Hl)return HN;let HW=[];for(let Hf=0x0;Hf<Hg;Hf++){let Hq=HN[Hf];if(Hq&&typeof Hq==='object'&&ZG['has'](Hq)){Ze--;let HQ=Hq['value'];if(Array['isArray'](HQ)){for(let Hi=0x0;Hi<HQ['length'];Hi++)HW[HW['length']]=HQ[Hi];}}else HW[HW['length']]=Hq;}return HW;}function Zu(HE){return typeof HE==='object'||typeof HE==='function';}function ZU(HE,HT){return HE&&Zu(HE)?HE:HT;}function ZL(HE){if(HE===null||typeof HE!=='object'&&typeof HE!=='function')throw new TypeError('Iterator\x20result\x20'+HE+'\x20is\x20not\x20an\x20object');}function Zn(HE){let HT=HE['done'];return{'done':HT,'value':HT?HE['value']:undefined};}function Zs(HE){let HT=[];for(let Hg in HE){HT[HT['length']]=Hg;}return HT;}const Zc=Array['isArray'];function ZS(HE){let HT=HE['length'],Hg=new Array(HT);for(let HJ=0x0;HJ<HT;HJ++){Hg[HJ]=HE[HJ];}return Hg;}function Zz(HE){return typeof HE==='function'&&HE['prototype']?HE['prototype']:HE;}function Zw(HE,HT,Hg,HJ,HN){if(!HE||HT[0x17*HJ+HN&0x1f]||HT[0x19*HJ+HN&0x1f]||HT[0x3*HJ+HN&0x1f])return;if(!ZD(HE)){if(Hg&&Hg['_$i13vnX'])return;Zp(HE,{['_$9QviDw']:HT,['_$P8ZweU']:Hg,['_$M03rDQ']:HT,['_$m5Uq7N']:undefined});}}function Zo(HE,HT,Hg,HJ,HN,Hl,HW,HA){let HI,Hf=function(Hq,HQ,Hi){let HM=Hi!==undefined?Hi:_$XV5cK5['_$OzDWIF'];return Hi===undefined&&_$XV5cK5['_$OzDWIF']!==undefined&&_$XV5cK5['_$KXJLdL']===undefined&&(_$XV5cK5['_$OzDWIF']=undefined),HE(HM,Hg,HI,HQ,HT,Hq);};if(Hl){HI=_$23dzzl(Hf,HJ,HW,HA);try{delete HI['prototype'];}catch(Hq){}}else HI=_$JwEYbM(Hf,HJ,HW,HA);return Zp(HI,{['_$9QviDw']:HT,['_$P8ZweU']:Hg,['_$M03rDQ']:undefined,['_$m5Uq7N']:undefined}),HI;}function Zh(HE,HT,Hg,HJ,HN,Hl,HW){let HA=function(Hf,Hq,HQ){let Hi=HQ!==undefined?HQ:_$XV5cK5['_$OzDWIF'];return HQ===undefined&&_$XV5cK5['_$OzDWIF']!==undefined&&_$XV5cK5['_$KXJLdL']===undefined&&(_$XV5cK5['_$OzDWIF']=undefined),HE(Hi,undefined,Hg,HI,Hq,HT,Hf);},HI=_$wchZUJ(HA,HJ,Hl,HW);return HI;}function Za(HE,HT,Hg,HJ,HN,Hl,HW,HA,HI){let Hf=function(HQ,Hi){return HE(HW,_$XV5cK5['_$HOOrYl'],Hg,Hq,Hi,HT,HQ);},Hq=_$rlhT2X(Hf,HN,HA,HI);return HJ['add'](Hq),Hq;}function Zr(HE,HT,Hg,HJ,HN,Hl){let HW=_$XV5cK5['_$HOOrYl'],HA,HI=function(Hf,Hq){if(HW===undefined)return HE(undefined,Hg,HA,Hq,HT,HJ);let HQ=_$XV5cK5['_$HOOrYl'];_$XV5cK5['_$dY8kzK']=!![],_$XV5cK5['_$HOOrYl']=HW;try{return HE(undefined,Hg,HA,Hq,HT,HJ);}finally{_$XV5cK5['_$HOOrYl']=HQ;}};return HA=_$23dzzl(HI,!![],HN,Hl),HA;}function ZR(HE,HT,Hg,HJ,HN,Hl){let HW=function(HI,Hf){return HE(undefined,undefined,Hg,HA,Hf,HT,HJ);},HA=_$wchZUJ(HW,!![],HN,Hl);return HA;}function Zd(HE,HT,Hg,HJ,HN,Hl,HW,HA,HI){var Hf=0x0,Hq,HQ,Hi,HM,y0,y1,y2,y3,y4,y5=0x0,y6,y7,y8,y9,yZ,yH,yy,yG,ye,yO,yv,yp,yx,yk,yD,yX,yK,yB,yt,yY,yb,yC,yj,ym,yP,yF,yu,yU,yL,yn,ys,yc;if(HW===undefined){Hf=0x0,Hq=(HN[0x20]||0x0)+(HN[0x21]||0x0),HQ=Hq<=0x8?[undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined]:Hq<=0x18?[undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined]:new Array(Hq+0x8)['fill'](undefined),Hf=Hq,Hi=Hu(HN[0x20],HN[0x21]),HM=HU(HN[0x20],HN[0x21]);switch(HM&0x3){case 0x0:y1=HN[0x13*Hi+HM&0x1f],y0=HN[0x14*Hi+HM&0x1f],y2=HN[0xa*Hi+HM&0x1f]||E,y3=HN[0x9*Hi+HM&0x1f]||E;break;case 0x1:y0=HN[0x14*Hi+HM&0x1f],y2=HN[0xa*Hi+HM&0x1f]||E,y3=HN[0x9*Hi+HM&0x1f]||E,y1=HN[0x13*Hi+HM&0x1f];break;case 0x2:y2=HN[0xa*Hi+HM&0x1f]||E,y3=HN[0x9*Hi+HM&0x1f]||E,y1=HN[0x13*Hi+HM&0x1f],y0=HN[0x14*Hi+HM&0x1f];break;default:y3=HN[0x9*Hi+HM&0x1f]||E,y1=HN[0x13*Hi+HM&0x1f],y0=HN[0x14*Hi+HM&0x1f],y2=HN[0xa*Hi+HM&0x1f]||E;break;}y4=HQ,y5=0x0,y6=y1['length']>>0x1,y7=(HN[0x20]*0x3d2f^HN[0x21]*0xc53d^y6*0xa621^y0['length']*0x8363)>>>0x0&0x3;switch(y7){case 0x1:y8=y6,y9=0x0,yZ=0x0;break;case 0x2:y8=0x1,y9=0x0,yZ=0x1;break;case 0x3:y8=0x0,y9=0x1,yZ=0x1;break;default:y8=0x0,y9=y6,yZ=0x0;break;}yH=null,yy=null,yG=![],ye=undefined,yO=![],yv=0x0,yp=undefined,yx=![],yk=0x0,yD=undefined,yX=-0x1,yK=-0x1,yB=!!HN[0xd*Hi+HM&0x1f],yt=!!HN[0x0*Hi+HM&0x1f],yY=!!HN[0x8*Hi+HM&0x1f],yb=!!HN[0x10*Hi+HM&0x1f],yC=Hl,yj=!!HN[0x3*Hi+HM&0x1f];!yB&&!yj&&(Hl===undefined||Hl===null)&&(Hl=vmx);ym=HN[0x1*Hi+HM&0x1f]||0x0,yP={'_$wcNqSV':ym?new Array(ym)['fill'](undefined):E,'_$hIHjwN':null,'_$1gktcK':-0x1,'_$fnAQXO':HT};if(HJ){let yd=HN[0x20]||0x0;for(let yV=0x0,yE=HJ['length']<yd?HJ['length']:yd;yV<yE;yV++){y4[yV]=HJ[yV];}}yF=HJ?HJ['length']:0x0,yu=null,yU=null,yL=![],yn=(HN[0x20]||0x0)+(HN[0x21]||0x0),ys=null,yc=0x0;}else Hq=HW[0x1c],Hi=HW[0x1d]>>>0x0,HM=HW[0x1e]>>>0x0,y0=HW[0x1f],y1=HW[0x20],y2=HW[0x21],y3=HW[0x22],y6=HW[0x23]|0x0,y7=HW[0x24]|0x0,y8=HW[0x25]|0x0,y9=HW[0x26]|0x0,yZ=HW[0x27]|0x0,yB=!!HW[0x28],yt=!!HW[0x29],yY=!!HW[0x2a],yb=!!HW[0x2b],yj=!!HW[0x2c],ym=HW[0x2d]|0x0,yn=HW[0x2e]|0x0;if(HW!==undefined){HJ=HW[0x0],Hl=HW[0x1],yC=HW[0x2],HQ=HW[0x3],Hf=HW[0x4],y4=HW[0x5],y5=HW[0x6],yH=HW[0x7],yP=HW[0x8],yF=HW[0x9],yu=HW[0xa],yU=HW[0xb],yL=HW[0xc],ys=HW[0xd],yc=HW[0xe];HW[0x10]?(yy=HW[0x11],yG=HW[0x12],ye=HW[0x13],yO=HW[0x14],yv=HW[0x15],yp=HW[0x16],yx=HW[0x17],yk=HW[0x18],yD=HW[0x19],yX=HW[0x1a],yK=HW[0x1b]):(yy=null,yG=![],ye=undefined,yO=![],yv=0x0,yp=undefined,yx=![],yk=0x0,yD=undefined,yX=-0x1,yK=-0x1);if(HA===0x1)HQ[Hf++]=HI;else{if(HA===0x2){if(yH){let yT=yH;Hf=yT['_$vskewO'];yT['_$UtZJSU']!==undefined&&(yP=yT['_$UtZJSU']);if(yT['_$kNUHZC']!==undefined){HQ[Hf++]=HI,y5=yT['_$kNUHZC'],yT['_$kNUHZC']=undefined;if(yT['_$GaU1Aj']===undefined){if(yH)yH=yH['_$WlBELd'];}}else{if(yT['_$GaU1Aj']!==undefined)y5=yT['_$GaU1Aj'],yT['_$2Y0Rq9']=HI;else{y5=yT['_$323geJ'];if(yH)yH=yH['_$WlBELd'];}}}else throw Z2(HI);}else{if(HA===0x3){let yg=HI;while(yH){let yJ=yH;if(yJ['_$GaU1Aj']!==undefined)break;if(yH)yH=yH['_$WlBELd'];}if(yH){let yN=yH;if(yN['_$GaU1Aj']!==undefined)yy=null,yO=![],yv=0x0,yp=undefined,yx=![],yk=0x0,yD=undefined,yG=!![],ye=yg,yX=yN['_$8QTxTe'],yK=yN['_$323geJ'],y5=yN['_$GaU1Aj'];else return yg;}else return yg;}}}}var yS,yz,yw,yo,yh,ya,yr;yr=HQ,yo=Z3,yz=function(yl,yW){let yA=yh,yI=ya,yf=yr;try{switch(yl){case 0x4b:{let yq=yf[--yI],yQ=yf[--yI];yf[yI++]=yQ==yq,yA++;break;}case 0x3b:{let yi=yf[--yI],yM=ZF(yf,yI-=yi,yi),G0=yf[--yI];if(typeof G0!=='function')throw new TypeError(G0+'\x20is\x20not\x20a\x20constructor');if(ZO['has'](G0))throw new TypeError(G0['name']+'\x20is\x20not\x20a\x20constructor');let G1=_$XV5cK5['_$HOOrYl'];_$XV5cK5['_$HOOrYl']=undefined;let G2;try{G2=G(G0,yM);}finally{_$XV5cK5['_$HOOrYl']=G1;}yf[yI++]=G2,yA++;break;}case 0x5d:{let G3=yf[--yI],G4=yf[--yI];yf[yI++]=G4-G3,yA++;break;}case 0x1c:{yA++;break;}case 0x81:{let G5=yf[--yI],G6=typeof G5;if(G5!==null&&(G6==='object'||G6==='function')){let G7=p(null);G7[G5]=0x0,G5=k(G7)[0x0];}else G6!=='symbol'&&(G5=String(G5));yf[yI++]=G5,yA++;break;}case 0x19:{yf[yI++]=vmD[yW],yA++;break;}case 0x4d:{let G8=yf[--yI],G9=yf[yI-0x1],GZ=y0[yW&0xffffff];GZ in G9?K(G9,GZ,{'value':G8,'writable':!![],'enumerable':!![],'configurable':!![]}):G9[GZ]=G8;yW&0x1000000&&(!_$XV5cK5['_$5Sb2eO']&&(_$XV5cK5['_$5Sb2eO']=ZH()),_$XV5cK5['_$5Sb2eO']['set'](G8,G9));yA++;break;}case 0x2c:{let GH=yf[--yI],Gy=yf[yI-0x1];(GH===null||Zu(GH))&&D(Gy,GH);yA++;break;}case 0x48:{let GG=yW,Ge=yf[--yI];yP['_$wcNqSV'][GG]=Ge,yA++;break;}case 0x6b:{yf[yI-0x1]=-yf[yI-0x1],yA++;break;}case 0x28:{let GO=yf[--yI];if((typeof GO==='object'||typeof GO==='function')&&GO!==null){const Gv=GO[Symbol['toPrimitive']];if(Gv!=null){GO=j(Gv,GO,['number']);if(GO!==null&&(typeof GO==='object'||typeof GO==='function'))throw new TypeError('Cannot\x20convert\x20object\x20to\x20primitive\x20value');}else{const Gp=GO['valueOf'];let Gx=typeof Gp==='function'?j(Gp,GO,[]):GO;if(Gx!==null&&(typeof Gx==='object'||typeof Gx==='function')){const Gk=GO['toString'];Gx=typeof Gk==='function'?j(Gk,GO,[]):Gx;if(Gx!==null&&(typeof Gx==='object'||typeof Gx==='function'))throw new TypeError('Cannot\x20convert\x20object\x20to\x20primitive\x20value');}GO=Gx;}}yf[yI++]=typeof GO===V?GO+0x1n:+GO+0x1,yA++;break;}case 0x3a:{let GD=yf[--yI],GX=y0[yW];if(yB&&!(GX in vmx)&&!(GX in vmO_c61868))throw new ReferenceError(GX+'\x20is\x20not\x20defined');vmO_c61868[GX]=GD;yB?vmx[GX]=GD:_$zmugdh(vmx,GX,GD);yf[yI++]=GD,yA++;break;}case 0x90:{let GK=yf[--yI],GB=yf[--yI],Gt=yf[yI-0x1],GY=Zz(Gt);!(yW===0x1)&&ZP(GK,'name',{'value':'get\x20'+(typeof GB==='symbol'?GB['description']===undefined?'':'['+GB['description']+']':''+GB),'writable':![],'enumerable':![],'configurable':!![]});K(GY,GB,{'get':GK,'enumerable':GY===Gt,'configurable':!![]}),yA++;break;}case 0x6:{yf[yI-0x1]=+yf[yI-0x1],yA++;break;}case 0x5a:{let Gb=yf[--yI],GC=yf[--yI],Gj=y0[yW];if(GC===null||GC===undefined)throw new TypeError('Cannot\x20set\x20properties\x20of\x20'+GC+'\x20(setting\x20'+'\x27'+String(Gj)+'\x27'+')');yB?GC[Gj]=Gb:_$zmugdh(GC,Gj,Gb);yf[yI++]=Gb,yA++;break;}case 0x6f:{let Gm=y0[yW],GP=!![];Gm in vmx&&(GP=_$gm3J0x(vmx,Gm));GP&&Gm in vmO_c61868&&(GP=_$gm3J0x(vmO_c61868,Gm));yf[yI++]=GP,yA++;break;}case 0x95:{let GF=yf[--yI],Gu=yf[--yI],GU=(yW^0x1c1e)>>>0x0,GL;GU<0x10?GU<0x8?GU<0x4?GU<0x2?GL=GU<0x1?Gu**GF:Gu<=GF:GL=GU<0x3?Gu==GF:Gu%GF:GU<0x6?GL=GU<0x5?Gu>=GF:Gu<GF:GL=GU<0x7?Gu*GF:Gu/GF:GU<0xc?GU<0xa?GL=GU<0x9?Gu+GF:Gu==null?GF===Gu:Gu===GF:GL=GU<0xb?Gu-GF:Gu|GF:GU<0xe?GL=GU<0xd?Gu<<GF:Gu>>>GF:GL=GU<0xf?Gu>GF:Gu>>GF:GU<0x14?GU<0x12?GL=GU<0x11?Gu^GF:Gu==null?GF!==Gu:Gu!==GF:GL=GU<0x13?Gu!=GF:Gu&GF:GU<0x18?GL=GU<0x16?Gu|GF:Gu&GF:GL=GU<0x1c?Gu^GF:GF-Gu;yf[yI++]=GL,yA++;break;}case 0x32:{let Gn=yf[--yI],Gs=yf[--yI];yf[yI++]=Gs/Gn,yA++;break;}case 0x47:{let Gc=yf[--yI],GS=yf[--yI];yf[yI++]=GS==null?Gc===GS:GS===Gc,yA++;break;}case 0x12:{let Gz=yf[--yI],Gw=yf[--yI];if(Gw===null||Gw===undefined){if(Gz===Symbol['iterator'])throw new TypeError((Gw===null?'object\x20null':'undefined')+'\x20is\x20not\x20iterable\x20(cannot\x20read\x20property\x20Symbol(Symbol.iterator))');throw new TypeError('Cannot\x20read\x20properties\x20of\x20'+Gw+'\x20(reading\x20'+(typeof Gz==='symbol'?'\x27'+Gz['toString']()+'\x27':typeof Gz==='string'?'\x27'+Gz+'\x27':typeof Gz==='object'||typeof Gz==='function'?'\x27<computed\x20key>\x27':'\x27'+String(Gz)+'\x27')+')');}yf[yI++]=Gw[Gz],yA++;break;}case 0x3d:{!yf[--yI]?yA=y2[yA]:yA++;break;}case 0x93:{let Go=yf[--yI],Gh=yf[--yI];yf[yI++]=Gh|Go,yA++;break;}case 0x14:{yf[yI++]=yP,yA++;break;}case 0x70:{yf[--yI],yA++;break;}case 0x34:{let Ga=y0[yW],Gr;if(_$XV5cK5['_$xO9JD5']&&Ga in _$XV5cK5['_$xO9JD5'])throw new ReferenceError('Cannot\x20access\x20\x27'+Ga+'\x27\x20before\x20initialization');if(Ga in vmO_c61868)Gr=vmO_c61868[Ga];else{if(Ga in vmx)Gr=vmx[Ga];else throw new ReferenceError(Ga+'\x20is\x20not\x20defined');}yf[yI++]=Gr,yA++;break;}case 0x33:{let GR=yf[--yI],Gd=yf[--yI];yf[yI++]=Gd^GR,yA++;break;}case 0x40:{yf[--yI]?yA=y2[yA]:yA++;break;}case 0x10:{if(typeof yf[yI-0x1]==='symbol')throw new TypeError('Cannot\x20convert\x20a\x20Symbol\x20value\x20to\x20a\x20string');yf[yI-0x1]=String(yf[yI-0x1]),yA++;break;}case 0x8f:{throw Z2(yf[--yI]);break;}case 0x11:{let GV=yf[--yI],GE;if(GV===0x0)GE=E;else{if(GV===0x1){let GA=yf[--yI];GE=Ze!==0x0&&GA&&typeof GA==='object'&&ZG['has'](GA)?(Ze--,GA['value']):[GA];}else GE=ZF(yf,yI-=GV,GV);}let GT=yf[--yI],Gg=yf[--yI];if(typeof GT!=='function')throw new TypeError(GT+'\x20is\x20not\x20a\x20function');let GJ=_$XV5cK5['_$5Sb2eO'],GN=GJ&&GJ['get'](GT);!GN&&GJ&&(GT===F||GT===u)&&(GN=GJ['get'](Gg));let Gl=_$XV5cK5['_$HOOrYl'];GN&&(_$XV5cK5['_$dY8kzK']=!![],_$XV5cK5['_$HOOrYl']=GN);let GW;try{GW=j(GT,Gg,GE),yf[yI++]=GW;}finally{GN&&(_$XV5cK5['_$dY8kzK']=![]),_$XV5cK5['_$HOOrYl']=Gl;}yA++;break;}case 0x84:{yf[yI++]=HJ[yW],yA++;break;}case 0x79:{yu===null&&(yB||!yt)&&HJ&&(yu=ZS(HJ));HJ&&yW>=HJ['length']&&!Zc(HJ)&&(HJ=ZS(HJ));HJ[yW]=yf[--yI],yA++;break;}case 0x92:{yf[yI++]=y4[yW],yA++;break;}case 0x2:{let GI=yf[--yI],Gf=yf[--yI];yf[yI++]=Gf**GI,yA++;break;}case 0x6e:{let Gq=y3[yA];yH={'_$WlBELd':yH,'_$kNUHZC':Gq[0x0]>=0x0?Gq[0x0]:undefined,'_$GaU1Aj':Gq[0x1]>=0x0?Gq[0x1]:undefined,'_$323geJ':Gq[0x2]>=0x0?Gq[0x2]:undefined,'_$vskewO':yI,'_$8QTxTe':yA,'_$UtZJSU':yP},yA++;break;}case 0x46:{let GQ=yf[--yI],Gi=yf[--yI];yf[yI++]=Gi!=GQ,yA++;break;}case 0x36:{let GM=yf[--yI],e0=yf[--yI],e1=yf[yI-0x1],e2=Zz(e1);!(yW===0x1)&&ZP(GM,'name',{'value':'set\x20'+(typeof e0==='symbol'?e0['description']===undefined?'':'['+e0['description']+']':''+e0),'writable':![],'enumerable':![],'configurable':!![]});K(e2,e0,{'set':GM,'enumerable':e2===e1,'configurable':!![]}),yA++;break;}case 0x83:{let e3=yW&0xffff,e4=yW>>>0x10,e5=y0[e3],e6=y0[e4];yf[yI++]=new RegExp(e5,e6),yA++;break;}case 0x20:{let e7=yf[yI-0x1];yf[yI++]=e7,yA++;break;}case 0xd:{let e8=yW&0xffff,e9=yW>>>0x10,eZ=yP;for(let eG=0x0;eG<e9;eG++){eZ=eZ['_$fnAQXO'];}let eH=eZ['_$wcNqSV'],ey=eH[e8];if(ey===eH){let ee=eZ['_$3YAIZh'];throw new ReferenceError('Cannot\x20access\x20\x27'+(ee&&ee[e8]||'variable')+'\x27\x20before\x20initialization');}yf[yI++]=ey,yA++;break;}case 0x94:{let eO=yf[--yI];if(eO==null)throw new TypeError(eO+'\x20is\x20not\x20iterable');let ev=eO[Zt];if(Array['isArray'](eO)&&ev===ZB)yf[yI++]={'_$iXO6WD':eO,'_$qdUKr0':0x0},yA++;else{if(typeof ev!=='function')throw new TypeError(eO+'\x20is\x20not\x20iterable');let ep=j(ev,eO,[]);ZL(ep);let ex=ep['next'];yf[yI++]={'i':ep,'n':ex},yA++;}break;}case 0x2a:{let ek=yf[--yI],eD=y0[yW];if(_$XV5cK5['_$xO9JD5']&&eD in _$XV5cK5['_$xO9JD5'])throw new ReferenceError('Cannot\x20access\x20\x27'+eD+'\x27\x20before\x20initialization');let eX=!(eD in vmO_c61868)&&!(eD in vmx);vmO_c61868[eD]=ek;(eX||eD in vmx)&&(yB?_$hx650k[eD]=ek:_$zmugdh(_$hx650k,eD,ek));yf[yI++]=ek,yA++;break;}case 0x7c:{let eK=yP['_$wcNqSV'];eK[yW]=eK,yP['_$1gktcK']=yW,yA++;break;}case 0x2d:{yf[yI++]=yC,yA++;break;}case 0x18:{let eB=yf[--yI],et=yf[--yI];yf[yI++]=et<=eB,yA++;break;}case 0x2b:{yf[yI-0x1]=~yf[yI-0x1],yA++;break;}case 0x91:{let eY=yf[yI-0x1];eY['length']++,yA++;break;}case 0x16:{if(yH)yH=yH['_$WlBELd'];yA++;break;}case 0x6a:{let eb=yf[--yI],eC=eb,ej=0x0&&typeof eb!=='object'?Hc(eb,0x1):undefined,em,eP,eF,eu,eU,eL,en,es;if(ej)eP=ej[0x0]&0x1,eF=ej[0x0]&0x2,eu=ej[0x0]&0x4,eU=ej[0x0]&0x8,en=ej[0x0]&0x10,eL=ej[0x1]||0x0,es=ej[0x2]||undefined,em={'n':eb};else{em=typeof eb==='object'?eb:Hc(eb);let eo=em?Hu(em[0x20],em[0x21]):undefined,eh=em?HU(em[0x20],em[0x21]):undefined;eP=em&&em[0x3*eo+eh&0x1f],eF=em&&em[0x17*eo+eh&0x1f],eu=em&&em[0x19*eo+eh&0x1f],eU=em&&em[0x11*eo+eh&0x1f],eL=em&&em[0x20]||0x0,en=em&&em[0xd*eo+eh&0x1f];let ea=em&&em[0xb*eo+eh&0x1f];es=ea!==undefined?em[0x14*eo+eh&0x1f][ea]:undefined;}eb=0x0&&typeof eC!=='object'?{'n':eC}:em;let ec=eP?yC:undefined,eS=yP,ez=es===undefined?'':es,ew;if(eu)ew=Za(Hr,eb,eS,ZO,en,vmx,eF,ez,eL);else{if(eF)eP?ew=ZR(Ho,eb,eS,ec,ez,eL):ew=Zh(Ho,eb,eS,en,vmx,ez,eL);else{if(eP){ew=Zr(ZT,eb,eS,ec,ez,eL);let er=_$XV5cK5['_$KXJLdL'];er===undefined&&Hg&&ZX['has'](Hg)&&(er=ZX['get'](Hg)),er!==undefined&&ZX['set'](ew,er);}else ew=Zo(ZT,eb,eS,en,vmx,eU,ez,eL);}}eL>0x3&&ZP(ew,'length',{'value':eL,'writable':![],'enumerable':![],'configurable':!![]});yf[yI++]=ew,yA++;break;}case 0x49:{if(yU===null){if(yB||!yt){let eR=yu||HJ||E;if(eR['length']<=0x2000)yU=j(g,undefined,eR);else{yU=g();for(let ed=0x0;ed<eR['length'];ed++){yU[ed]=eR[ed];}yU['length']=eR['length'];}}else{HJ&&!Zc(HJ)&&(HJ=ZS(HJ));let eV=null,eE=null;if(yW!==0x0){eV=yP;for(let eN=yW&0xff;eN>0x0;eN--){eV=eV['_$fnAQXO'];}let eg=(yW>>>0x8)-0x1,eJ=y0[eg];eE=[];for(let el=0x0;el<eJ;el++){eE[el]=y0[eg+0x1+el];}}let eT={};K(eT,'length',{'value':yF,'writable':!![],'enumerable':![],'configurable':!![]}),K(eT,'callee',{'value':Hg,'writable':!![],'enumerable':![],'configurable':!![]}),K(eT,Symbol['iterator'],{'value':t,'writable':!![],'enumerable':![],'configurable':!![]}),yU=new Y(eT,{'get':A,'set':I,'has':f,'defineProperty':q,'deleteProperty':Q,'preventExtensions':i,'getOwnPropertyDescriptor':M,'ownKeys':Z1,'argsLength':yF,'entryArgCount':yF,'args':HJ,'extraArgs':{},'deletedArgs':{},'unmappedIndices':{},'calleeValue':Hg,'calleeDeleted':![],'lengthWritable':!![],'paramEnv':eV,'paramSlotOf':eE});}}yf[yI++]=yU,yA++;break;}case 0x2f:{let eW=yf[--yI],eA=eW&&eW['_$iXO6WD'];if(eA!==undefined){let eI=eW['_$qdUKr0'],ef;eI>=eA['length']?ef={'value':undefined,'done':!![]}:(eW['_$qdUKr0']=eI+0x1,ef={'value':eA[eI],'done':![]}),yf[yI++]=ef,yA++;}else{let eq=eW&&eW['i']?eW['i']:eW,eQ=eW&&eW['n']?eW['n']:eq&&eq['next'];if(typeof eQ!=='function')throw new TypeError('iterator.next\x20is\x20not\x20a\x20function');let ei=j(eQ,eq,[]);ZL(ei),yf[yI++]=ei,yA++;}break;}case 0x0:{let eM=yW;yP['_$wcNqSV'][eM]=Hg;let O0=yP['_$hIHjwN'];!O0&&(O0=p(null),yP['_$hIHjwN']=O0);O0[eM]=0x2,yA++;break;}case 0xa1:{let O1=yf[--yI],O2=yf[yI-0x1];if(yW===0x2)yf[yI-0x1]={...O1};else{if(yW===0x1)yf[yI-0x1]={...O2,...O1};else{if(O1!==null&&O1!==undefined){let O3=Object(O1),O4=k(O3);for(let O5=0x0;O5<O4['length'];O5++){let O6=O4[O5],O7=B(O3,O6);O7!==undefined&&O7['enumerable']&&K(O2,O6,{'value':O3[O6],'writable':!![],'enumerable':!![],'configurable':!![]});}}}}yA++;break;}case 0x3c:{yf[yI++]=vmk[yW],yA++;break;}case 0x53:{let O8=yf[--yI],O9={'_$wcNqSV':new Array(yW),'_$hIHjwN':null,'_$1gktcK':-0x1,'_$fnAQXO':O8};yP=O9,yA++;break;}}}finally{yh=yA,ya=yI;}},yw=function(yl,yW){let yA=yh,yI=ya,yf=yr;try{switch(yl){case 0x157:{Z:{let yq=y2[yA];while(yH){let yQ=yH;if(yQ['_$GaU1Aj']!==undefined||!(yq>=yQ['_$323geJ']||yq<=yQ['_$8QTxTe']))break;if(yH)yH=yH['_$WlBELd'];}if(yH){let yi=yH;if(yi['_$GaU1Aj']!==undefined&&(yq>=yi['_$323geJ']||yq<=yi['_$8QTxTe'])){yy=null,yG=![],ye=undefined,yx=![],yk=0x0,yD=undefined,yO=!![],yv=yq,yp=yP,yX=yi['_$8QTxTe'],yK=yi['_$323geJ'],yA=yi['_$GaU1Aj'];break Z;}}(yG||yO||yx||yy!==null)&&(yq>=yK||yq<=yX)&&(yG=![],ye=undefined,yO=![],yv=0x0,yp=undefined,yx=![],yk=0x0,yD=undefined,yy=null),yA=yq;}break;}case 0x149:{let yM=yf[--yI],G0=yf[--yI];yf[yI++]=G0>yM,yA++;break;}case 0x12d:{let G1=yf[yI-0x3],G2=yf[yI-0x2],G3=yf[yI-0x1];yf[yI-0x3]=G2,yf[yI-0x2]=G3,yf[yI-0x1]=G1,yA++;break;}case 0x116:{let G4=yf[--yI],G5=yf[--yI];yf[yI++]=G5&G4,yA++;break;}case 0xb6:{yf[yI++]=[],yA++;break;}case 0x134:{let G6=yf[--yI],G7=G6&&G6['i']?G6['i']:G6;if(yy!==null)try{G7&&typeof G7['return']==='function'?yf[yI++]=async function(G8){try{await G8;}catch(G9){}}(G7['return']()):yf[yI++]=undefined;}catch(G8){yf[yI++]=undefined;}else{let G9=G7!=null?G7['return']:undefined;if(G9==null)yf[yI++]=undefined;else typeof G9!=='function'?yf[yI++]=(async function(){throw new TypeError('iterator\x20\x27return\x27\x20is\x20not\x20callable');}()):yf[yI++]=j(G9,G7,[]);}yA++;break;}case 0xc8:{H:{let GZ=yf[--yI],GH,Gy;if(GZ===0x1)GH=yf[--yI];else GZ>0x1&&(Gy=ZF(yf,yI-=GZ,GZ));let GG=yf[--yI];if(typeof GG!=='function')throw new TypeError(GG+'\x20is\x20not\x20a\x20function');if(GG===Hg&&yc<0x100&&HN[0x12*Hi+HM&0x1f]&&(yj||yC===(yB?undefined:vmx))&&!_$XV5cK5['_$HOOrYl']&&!_$XV5cK5['_$OzDWIF']&&!(_$XV5cK5['_$5Sb2eO']&&_$XV5cK5['_$5Sb2eO']['get'](GG))){let GD=GZ===0x0?[]:GZ===0x1?Ze!==0x0&&GH&&typeof GH==='object'&&ZG['has'](GH)?(Ze--,GH['value']):[GH]:Gy;!ys&&(ys=[]);ys[yc++]=HJ,ys[yc++]=yu,ys[yc++]=yA,ys[yc++]=yU,ys[yc++]=yP,ys[yc++]=yI;for(let GX=0x0;GX<yn;GX++){ys[yc++]=y4[GX];}HJ=GD,yU=null,yu=null,yP={'_$wcNqSV':ym?new Array(ym)['fill'](undefined):E,'_$hIHjwN':null,'_$1gktcK':-0x1,'_$fnAQXO':HT};for(let GK=0x0,GB=HN[0x20]||0x0;GK<yn;GK++){y4[GK]=GK<GB&&GK<GD['length']?GD[GK]:undefined;}yA=0x0;break H;}let Ge=_$XV5cK5['_$5Sb2eO'],GO=!_$XV5cK5['_$HOOrYl']&&!_$XV5cK5['_$OzDWIF']&&!(Ge&&Ge['get'](GG))&&Zk(GG);if(GO&&GO['_$m5Uq7N']!==![]){let Gt=GO['_$M03rDQ']||Zx(GO,typeof GO['_$9QviDw']==='object'?GO['_$9QviDw']['n']!==undefined?0x0?Hc(GO['_$9QviDw']['n']):GO['_$9QviDw']['d']||(GO['_$9QviDw']['d']=Hc(GO['_$9QviDw']['n'])):GO['_$9QviDw']:Hs(GO['_$9QviDw']));if(Gt){let GY;if(GZ===0x0)GY=[];else GZ===0x1?GY=Ze!==0x0&&GH&&typeof GH==='object'&&ZG['has'](GH)?(Ze--,GH['value']):[GH]:GY=Gy;let Gb=Gt===HN?Hi:Hu(Gt[0x20],Gt[0x21]),GC=Gt===HN?HM:HU(Gt[0x20],Gt[0x21]);_$XV5cK5['_$dY8kzK']?_$XV5cK5['_$dY8kzK']=![]:_$XV5cK5['_$HOOrYl']=undefined;yf[yI++]=Zd(undefined,GO['_$P8ZweU'],GG,GY,Gt,Gt[0xd*Gb+GC&0x1f]?undefined:vmx),yA++;break H;}}let Gv=_$XV5cK5['_$HOOrYl'],Gp=_$XV5cK5['_$5Sb2eO'],Gx=Gp&&Gp['get'](GG);Gx?(_$XV5cK5['_$dY8kzK']=!![],_$XV5cK5['_$HOOrYl']=Gx):_$XV5cK5['_$HOOrYl']=undefined;let Gk;try{if(GZ===0x0)Gk=GG();else GZ===0x1?Gk=Ze!==0x0&&GH&&typeof GH==='object'&&ZG['has'](GH)?(Ze--,j(GG,undefined,GH['value'])):GG(GH):Gk=j(GG,undefined,Gy);yf[yI++]=Gk;}finally{Gx&&(_$XV5cK5['_$dY8kzK']=![]),_$XV5cK5['_$HOOrYl']=Gv;}yA++;}break;}case 0x142:{let Gj,Gm;yW>=0x0?(Gm=yf[--yI],Gj=y0[yW]):(Gj=yf[--yI],Gm=yf[--yI]);let GP=yB?delete Gm[Gj]:_$gm3J0x(Gm,Gj);yf[yI++]=GP,yA++;break;}case 0x136:{let GF=yf[--yI],Gu=yf[--yI];yf[yI++]=Gu>>>GF,yA++;break;}case 0x10d:{let GU=yf[--yI];GU!==null&&GU!==undefined?yA=y2[yA]:yA++;break;}case 0x180:{let GL=yf[--yI],Gn=yf[--yI];yf[yI++]=Gn instanceof GL,yA++;break;}case 0x181:{let Gs=yf[--yI],Gc=yf[--yI],GS=yf[--yI];if(yW&0x1&&typeof Gs==='function'){let Gz=typeof Gc==='symbol'?Gc['description']===undefined?'':'['+Gc['description']+']':''+Gc;ZP(Gs,'name',{'value':Gz,'writable':![],'enumerable':![],'configurable':!![]});}K(GS,Gc,{'value':Gs,'writable':!![],'enumerable':!![],'configurable':!![]});yW&0x2&&(!_$XV5cK5['_$5Sb2eO']&&(_$XV5cK5['_$5Sb2eO']=ZH()),_$XV5cK5['_$5Sb2eO']['set'](Gs,GS));yA++;break;}case 0x176:{let Gw=yf[--yI];yf[yI++]=Zs(Gw),yA++;break;}case 0x131:{let Go=yf[--yI],Gh=Go&&Go['i']?Go['i']:Go;try{if(Gh!=null){let Ga=Gh['return'];typeof Ga==='function'&&j(Ga,Gh,[]);}}catch(Gr){}yA++;break;}case 0x140:{if(yW===-0x2){}else yW===-0x1?yf[--yI]:yP['_$wcNqSV'][yW]=yf[--yI];yA++;break;}case 0x143:{yf[yI++]={},yA++;break;}case 0x159:{let GR=yf[--yI],Gd=yf[--yI];yf[yI++]=Gd+GR,yA++;break;}case 0x112:{if(yH){let GV=yH;if(GV['_$GaU1Aj']===yA){GV['_$2Y0Rq9']!==undefined&&(yy=GV['_$2Y0Rq9'],yX=GV['_$8QTxTe'],yK=GV['_$323geJ']);GV['_$UtZJSU']!==undefined&&(yP=GV['_$UtZJSU']);if(yH)yH=yH['_$WlBELd'];}}yA++;break;}case 0x15e:{yf[yI++]=null,yA++;break;}case 0x12a:{let GE=yf[--yI],GT=GE&&GE['i']?GE['i']:GE;if(GT!=null){if(yy!==null)try{let Gg=GT['return'];typeof Gg==='function'&&j(Gg,GT,[]);}catch(GJ){}else{let GN=GT['return'];if(GN!=null){if(typeof GN!=='function')throw new TypeError('iterator\x20\x27return\x27\x20is\x20not\x20callable');let Gl=j(GN,GT,[]);ZL(Gl);}}}yA++;break;}case 0x110:{yf[yI-0x1]=!yf[yI-0x1],yA++;break;}case 0x14e:{yf[yI-0x1]=typeof yf[yI-0x1],yA++;break;}case 0x118:{let GW=yf[--yI],GA=yf[yI-0x1],GI=y0[yW],Gf=Zz(GA);K(Gf,GI,{'get':GW,'enumerable':Gf===GA,'configurable':!![]}),yA++;break;}case 0x173:{let Gq=yf[--yI],GQ=yf[--yI];yf[yI++]=GQ>>Gq,yA++;break;}case 0x164:{yP=yP['_$fnAQXO'],yA++;break;}case 0x165:{let Gi=yu||HJ,GM=Gi?Gi['length']:0x0,e0=[];for(let e1=yW;e1<GM;e1++){e0[e1-yW]=Gi[e1];}yf[yI++]=e0,yA++;break;}case 0x100:{yf[yI++]=y0[yW],yA++;break;}case 0x132:{let e2=yf[--yI];yf[yI++]=!!e2['done'],yA++;break;}case 0xaa:{yf[yI++]=undefined,yA++;break;}case 0x15b:{let e3=yf[--yI],e4=yf[--yI],e5=y0[yW&0xffffff];K(e4,e5,{'value':e3,'writable':!![],'enumerable':!![],'configurable':!![]});yW&0x1000000&&(!_$XV5cK5['_$5Sb2eO']&&(_$XV5cK5['_$5Sb2eO']=ZH()),_$XV5cK5['_$5Sb2eO']['set'](e3,e4));yA++;break;}case 0x119:{let e6=yf[--yI],e7=yf[--yI];yf[yI++]=e7<<e6,yA++;break;}case 0x14d:{let e8=yf[--yI],e9=yf[yI-0x1];e9[e9['length']]=e8,yA++;break;}case 0xa6:{yf[--yI],yf[yI++]=undefined,yA++;break;}case 0x17b:{let eZ=yf[--yI],eH=yf[--yI];yf[yI++]=eH==null?eZ!==eH:eH!==eZ,yA++;break;}case 0x15d:{let ey=yf[--yI],eG=yf[--yI],ee=yf[--yI];if(ee===null||ee===undefined)throw new TypeError('Cannot\x20set\x20properties\x20of\x20'+ee+'\x20(setting\x20'+(typeof eG==='symbol'?'\x27'+eG['toString']()+'\x27':typeof eG==='string'?'\x27'+eG+'\x27':typeof eG==='object'||typeof eG==='function'?'\x27<computed\x20key>\x27':'\x27'+String(eG)+'\x27')+')');yB?ee[eG]=ey:_$zmugdh(ee,eG,ey);yf[yI++]=ey,yA++;break;}case 0x14a:{let eO=yW&0xffff,ev=yW>>>0x10,ep=yf[--yI],ex=yP;for(let eK=0x0;eK<ev;eK++){ex=ex['_$fnAQXO'];}let ek=ex['_$wcNqSV'];if(ek[eO]===ek){let eB=ex['_$3YAIZh'];throw new ReferenceError('Cannot\x20access\x20\x27'+(eB&&eB[eO]||'variable')+'\x27\x20before\x20initialization');}let eD=ex['_$hIHjwN'],eX=eD&&eD[eO];if(eX){if(eX!==0x2||yB)throw new TypeError('Assignment\x20to\x20constant\x20variable.');}else ek[eO]=ep;yA++;break;}case 0x128:{y:{while(yH){let eY=yH;if(eY['_$GaU1Aj']!==undefined)break;if(yH)yH=yH['_$WlBELd'];}if(yH){let eb=yH;if(eb['_$GaU1Aj']!==undefined){yy=null,yO=![],yv=0x0,yp=undefined,yx=![],yk=0x0,yD=undefined,yG=!![],ye=yf[--yI],yX=eb['_$8QTxTe'],yK=eb['_$323geJ'],yA=eb['_$GaU1Aj'];break y;}}(yG||yO||yx)&&(yG=![],ye=undefined,yO=![],yv=0x0,yp=undefined,yx=![],yk=0x0,yD=undefined);yy=null;let et=yf[--yI];if(yY&&et===undefined&&!yL)throw new ReferenceError('Must\x20call\x20super\x20constructor\x20in\x20derived\x20class\x20before\x20accessing\x20\x27this\x27\x20or\x20returning\x20from\x20derived\x20constructor');return yS=et,0x1;}break;}case 0xa2:{let eC=yW&0xffff,ej=yP['_$wcNqSV'];ej[eC]=ej;let em=yW>>>0x10;em&&((yP['_$3YAIZh']||(yP['_$3YAIZh']={}))[eC]=y0[em-0x1]);yA++;break;}case 0x17c:{let eP=yf[--yI],eF=yf[yI-0x1];if(Array['isArray'](eP)&&eP[Zt]===ZB){let eu=eF['length'],eU=eP['length'];for(let eL=0x0;eL<eU;eL++){eF[eu+eL]=eP[eL];}}else for(let en of eP){eF[eF['length']]=en;}yA++;break;}case 0x148:{let es=yf[--yI];if((typeof es==='object'||typeof es==='function')&&es!==null){const ec=es[Symbol['toPrimitive']];if(ec!=null){es=j(ec,es,['number']);if(es!==null&&(typeof es==='object'||typeof es==='function'))throw new TypeError('Cannot\x20convert\x20object\x20to\x20primitive\x20value');}else{const eS=es['valueOf'];let ez=typeof eS==='function'?j(eS,es,[]):es;if(ez!==null&&(typeof ez==='object'||typeof ez==='function')){const ew=es['toString'];ez=typeof ew==='function'?j(ew,es,[]):ez;if(ez!==null&&(typeof ez==='object'||typeof ez==='function'))throw new TypeError('Cannot\x20convert\x20object\x20to\x20primitive\x20value');}es=ez;}}yf[yI++]=typeof es===V?es:+es,yA++;break;}case 0xd6:{let eo=y4[yW],eh=eo&&eo['_$iXO6WD'];if(eh!==undefined){let ea=eo['_$qdUKr0'];ea>=eh['length']?yA=y2[yA]:(eo['_$qdUKr0']=ea+0x1,yf[yI++]=eh[ea],yA++);}else{let er=eo['i'],eR=j(eo['n'],er,[]);ZL(eR),eR['done']?yA=y2[yA]:(yf[yI++]=eR['value'],yA++);}break;}case 0x115:{G:{let ed=y2[yA];if(ed===yK){if(yy!==null){yG=![],yO=![],yx=![];let eV=yy;yy=null;throw Z2(eV);}if(yG){while(yH){let eT=yH;if(eT['_$GaU1Aj']!==undefined)break;if(yH)yH=yH['_$WlBELd'];}if(yH){let eg=yH;if(eg['_$GaU1Aj']!==undefined){yX=eg['_$8QTxTe'],yK=eg['_$323geJ'],yA=eg['_$GaU1Aj'];break G;}}let eE=ye;return yG=![],ye=undefined,yS=eE,0x1;}if(yO){while(yH){let eN=yH;if(eN['_$GaU1Aj']!==undefined||!(yv>=eN['_$323geJ']||yv<=eN['_$8QTxTe']))break;if(yH)yH=yH['_$WlBELd'];}if(yH){let el=yH;if(el['_$GaU1Aj']!==undefined&&(yv>=el['_$323geJ']||yv<=el['_$8QTxTe'])){yX=el['_$8QTxTe'],yK=el['_$323geJ'],yA=el['_$GaU1Aj'];break G;}}let eJ=yv;yO=![],yv=0x0;yp!==undefined&&(yP=yp,yp=undefined);yA=eJ;break G;}if(yx){while(yH){let eA=yH;if(eA['_$GaU1Aj']!==undefined||!(yk>=eA['_$323geJ']||yk<=eA['_$8QTxTe']))break;if(yH)yH=yH['_$WlBELd'];}if(yH){let eI=yH;if(eI['_$GaU1Aj']!==undefined&&(yk>=eI['_$323geJ']||yk<=eI['_$8QTxTe'])){yX=eI['_$8QTxTe'],yK=eI['_$323geJ'],yA=eI['_$GaU1Aj'];break G;}}let eW=yk;yx=![],yk=0x0;yD!==undefined&&(yP=yD,yD=undefined);yA=eW;break G;}}yA++;}break;}case 0x12f:{let ef=yf[--yI];if(ef==null)throw new TypeError(ef+'\x20is\x20not\x20iterable');let eq=ef[Symbol['asyncIterator']];if(typeof eq==='function')yf[yI++]=j(eq,ef,[]);else{let eQ=ef[Symbol['iterator']];if(typeof eQ!=='function')throw new TypeError(ef+'\x20is\x20not\x20iterable');let ei=j(eQ,ef,[]);if(ei===null||typeof ei!=='object')throw new TypeError('Iterator\x20method\x20returned\x20a\x20non-object\x20value');let eM=async function(O3){if(O3===null||typeof O3!=='object')throw new TypeError('Iterator\x20result\x20is\x20not\x20an\x20object');let O4=await O3['value'];return{'value':O4,'done':!!O3['done']};},O0=async function(O3){throw O3;},O1=async function(O3){return{'value':O3,'done':!![]};},O2={'next':function(O3){let O4;try{O4=ei['next'](O3);}catch(O5){return O0(O5);}return eM(O4);},'return':function(O3){if(typeof ei['return']!=='function')return O1(O3);let O4;try{O4=ei['return'](O3);}catch(O5){return O0(O5);}return eM(O4);},'throw':function(O3){if(typeof ei['throw']!=='function')return O0(O3);let O4;try{O4=ei['throw'](O3);}catch(O5){return O0(O5);}return eM(O4);},[Symbol['asyncIterator']]:function(){return this;}};yf[yI++]=O2;}yA++;break;}case 0xd5:{y4[yW]=yf[--yI],yA++;break;}case 0x130:{let O3=yf[--yI],O4=yf[--yI];yf[yI++]=O3==null||typeof O3!=='object'&&typeof O3!=='function'?!![]:O4 in O3,yA++;break;}case 0xa3:{let O5=yf[--yI],O6=yf[--yI];yf[yI++]=O6>=O5,yA++;break;}case 0x163:{let O7=yf[--yI],O8=y0[yW];if(O7===null||O7===undefined)throw new TypeError('Cannot\x20read\x20properties\x20of\x20'+O7+'\x20(reading\x20'+'\x27'+String(O8)+'\x27'+')');yf[yI++]=O7[O8],yA++;break;}case 0x16b:{let O9=yf[--yI],OZ=yf[--yI];yf[yI++]=OZ*O9,yA++;break;}case 0x15c:{let OH=yf[--yI],Oy=yf[--yI];yf[yI++]=Oy in OH,yA++;break;}case 0xb4:{O:{let OG=y2[yA];while(yH){let Oe=yH;if(Oe['_$GaU1Aj']!==undefined||!(OG>=Oe['_$323geJ']||OG<=Oe['_$8QTxTe']))break;if(yH)yH=yH['_$WlBELd'];}if(yH){let OO=yH;if(OO['_$GaU1Aj']!==undefined&&(OG>=OO['_$323geJ']||OG<=OO['_$8QTxTe'])){yy=null,yG=![],ye=undefined,yO=![],yv=0x0,yp=undefined,yx=!![],yk=OG,yD=yP,yX=OO['_$8QTxTe'],yK=OO['_$323geJ'],yA=OO['_$GaU1Aj'];break O;}}(yG||yO||yx||yy!==null)&&(OG>=yK||OG<=yX)&&(yG=![],ye=undefined,yO=![],yv=0x0,yp=undefined,yx=![],yk=0x0,yD=undefined,yy=null),yA=OG;}break;}case 0xa5:{let Ov=yf[--yI];if((typeof Ov==='object'||typeof Ov==='function')&&Ov!==null){const Op=Ov[Symbol['toPrimitive']];if(Op!=null){Ov=j(Op,Ov,['number']);if(Ov!==null&&(typeof Ov==='object'||typeof Ov==='function'))throw new TypeError('Cannot\x20convert\x20object\x20to\x20primitive\x20value');}else{const Ox=Ov['valueOf'];let Ok=typeof Ox==='function'?j(Ox,Ov,[]):Ov;if(Ok!==null&&(typeof Ok==='object'||typeof Ok==='function')){const OD=Ov['toString'];Ok=typeof OD==='function'?j(OD,Ov,[]):Ok;if(Ok!==null&&(typeof Ok==='object'||typeof Ok==='function'))throw new TypeError('Cannot\x20convert\x20object\x20to\x20primitive\x20value');}Ov=Ok;}}yf[yI++]=typeof Ov===V?Ov-0x1n:+Ov-0x1,yA++;break;}case 0xb5:{let OX=yW,OK=yf[--yI];yP['_$wcNqSV'][OX]=OK;let OB=yP['_$hIHjwN'];!OB&&(OB=p(null),yP['_$hIHjwN']=OB);OB[OX]=0x1,yA++;break;}case 0x111:{let Ot=y0[yW],OY=_$hx650k===vmx;OY&&(Ot in vmx&&(OY=_$gm3J0x(vmx,Ot)),OY&&Ot in vmO_c61868&&(OY=_$gm3J0x(vmO_c61868,Ot)));yf[yI++]=OY,yA++;break;}case 0x17d:{let Ob=yf[--yI],OC=yf[--yI];yf[yI++]=OC%Ob,yA++;break;}case 0x167:{let Oj=yf[yI-0x1];yf[yI-0x1]=yf[yI-0x2],yf[yI-0x2]=Oj,yA++;break;}case 0x17e:{yf[yI++]=y0[yW],yA++;break;}case 0xb8:{let Om=yf[--yI],OP;if(Om===null||Om===undefined)throw new TypeError(Om+'\x20is\x20not\x20iterable');let OF=Om[Zt];if(Array['isArray'](Om)&&OF===ZB){let OU=Om['length'];OP=new Array(OU);for(let OL=0x0;OL<OU;OL++){OP[OL]=Om[OL];}}else{if(OF===null||OF===undefined||typeof OF!=='function')throw new TypeError(Om+'\x20is\x20not\x20iterable');let On=j(OF,Om,[]);if(On===null||typeof On!=='object')throw new TypeError('Iterator\x20method\x20returned\x20a\x20non-object\x20value');OP=[];while(!![]){let Os=On['next']();ZL(Os);if(Os['done'])break;OP[OP['length']]=Os['value'];}}let Ou={'value':OP};ZG['add'](Ou),Ze++,yf[yI++]=Ou,yA++;break;}case 0x14c:{let Oc=y0[yW];Oc in vmO_c61868?yf[yI++]=typeof vmO_c61868[Oc]:yf[yI++]=typeof vmx[Oc];yA++;break;}case 0x114:{let OS=yf[--yI],Oz=yf[--yI];yf[yI++]=Oz<OS,yA++;break;}case 0xfd:{yA=y2[yA];break;}case 0x133:{yf[yI++]=Hl,yA++;break;}case 0x175:{let Ow=yf[--yI],Oo=yf[yI-0x1],Oh=y0[yW],Oa=Zz(Oo);K(Oa,Oh,{'set':Ow,'enumerable':Oa===Oo,'configurable':!![]}),yA++;break;}case 0x177:{let Or=yf[--yI];yf[yI++]=Or['next'](),yA++;break;}}}finally{yh=yA,ya=yI;}};while(y5<y6){try{while(y5<y6){let yl=y5<<yZ,yW=y1[y8+yl],yA=y1[y9+yl];switch(yo[yW]){case 0x1:{HQ[Hf++]=yP,y5++;continue;}case 0x2:{HQ[Hf++]={},y5++;continue;}case 0x3:{yu===null&&(yB||!yt)&&HJ&&(yu=ZS(HJ));HJ&&yA>=HJ['length']&&!Zc(HJ)&&(HJ=ZS(HJ));HJ[yA]=HQ[--Hf],y5++;continue;}case 0x4:{let yf=HQ[--Hf];if((typeof yf==='object'||typeof yf==='function')&&yf!==null){const yq=yf[Symbol['toPrimitive']];if(yq!=null){yf=j(yq,yf,['number']);if(yf!==null&&(typeof yf==='object'||typeof yf==='function'))throw new TypeError('Cannot\x20convert\x20object\x20to\x20primitive\x20value');}else{const yQ=yf['valueOf'];let yi=typeof yQ==='function'?j(yQ,yf,[]):yf;if(yi!==null&&(typeof yi==='object'||typeof yi==='function')){const yM=yf['toString'];yi=typeof yM==='function'?j(yM,yf,[]):yi;if(yi!==null&&(typeof yi==='object'||typeof yi==='function'))throw new TypeError('Cannot\x20convert\x20object\x20to\x20primitive\x20value');}yf=yi;}}HQ[Hf++]=typeof yf===V?yf:+yf,y5++;continue;}case 0x5:{let G0=HQ[--Hf],G1=HQ[--Hf];if(G1===null||G1===undefined){if(G0===Symbol['iterator'])throw new TypeError((G1===null?'object\x20null':'undefined')+'\x20is\x20not\x20iterable\x20(cannot\x20read\x20property\x20Symbol(Symbol.iterator))');throw new TypeError('Cannot\x20read\x20properties\x20of\x20'+G1+'\x20(reading\x20'+(typeof G0==='symbol'?'\x27'+G0['toString']()+'\x27':typeof G0==='string'?'\x27'+G0+'\x27':typeof G0==='object'||typeof G0==='function'?'\x27<computed\x20key>\x27':'\x27'+String(G0)+'\x27')+')');}HQ[Hf++]=G1[G0],y5++;continue;}case 0x6:{y4[yA]=HQ[--Hf],y5++;continue;}case 0x7:{HQ[--Hf]?y5=y2[y5]:y5++;continue;}case 0x8:{let G2=HQ[--Hf],G3=HQ[--Hf],G4=y0[yA];if(G3===null||G3===undefined)throw new TypeError('Cannot\x20set\x20properties\x20of\x20'+G3+'\x20(setting\x20'+'\x27'+String(G4)+'\x27'+')');yB?G3[G4]=G2:_$zmugdh(G3,G4,G2);HQ[Hf++]=G2,y5++;continue;}case 0x9:{HQ[Hf++]=undefined,y5++;continue;}case 0xa:{HQ[Hf++]=null,y5++;continue;}case 0xb:{let G5=HQ[Hf-0x3],G6=HQ[Hf-0x2],G7=HQ[Hf-0x1];HQ[Hf-0x3]=G6,HQ[Hf-0x2]=G7,HQ[Hf-0x1]=G5,y5++;continue;}case 0xc:{HQ[Hf-0x1]=!HQ[Hf-0x1],y5++;continue;}case 0xd:{let G8=HQ[--Hf],G9={'_$wcNqSV':new Array(yA),'_$hIHjwN':null,'_$1gktcK':-0x1,'_$fnAQXO':G8};yP=G9,y5++;continue;}case 0xe:{HQ[Hf++]=y0[yA],y5++;continue;}case 0xf:{throw Z2(HQ[--Hf]);continue;}case 0x10:{HQ[Hf-0x1]=-HQ[Hf-0x1],y5++;continue;}case 0x11:{let GZ=HQ[--Hf],GH=HQ[Hf-0x1],Gy=y0[yA&0xffffff];Gy in GH?K(GH,Gy,{'value':GZ,'writable':!![],'enumerable':!![],'configurable':!![]}):GH[Gy]=GZ;yA&0x1000000&&(!_$XV5cK5['_$5Sb2eO']&&(_$XV5cK5['_$5Sb2eO']=ZH()),_$XV5cK5['_$5Sb2eO']['set'](GZ,GH));y5++;continue;}case 0x12:{let GG=HQ[--Hf],Ge=HQ[--Hf],GO=HQ[--Hf];if(GO===null||GO===undefined)throw new TypeError('Cannot\x20set\x20properties\x20of\x20'+GO+'\x20(setting\x20'+(typeof Ge==='symbol'?'\x27'+Ge['toString']()+'\x27':typeof Ge==='string'?'\x27'+Ge+'\x27':typeof Ge==='object'||typeof Ge==='function'?'\x27<computed\x20key>\x27':'\x27'+String(Ge)+'\x27')+')');yB?GO[Ge]=GG:_$zmugdh(GO,Ge,GG);HQ[Hf++]=GG,y5++;continue;}case 0x13:{HQ[Hf++]=HJ[yA],y5++;continue;}case 0x14:{y5=y2[y5];continue;}case 0x15:{let Gv=yA&0xffff,Gp=yA>>>0x10,Gx=HQ[--Hf],Gk=yP;for(let GB=0x0;GB<Gp;GB++){Gk=Gk['_$fnAQXO'];}let GD=Gk['_$wcNqSV'];if(GD[Gv]===GD){let Gt=Gk['_$3YAIZh'];throw new ReferenceError('Cannot\x20access\x20\x27'+(Gt&&Gt[Gv]||'variable')+'\x27\x20before\x20initialization');}let GX=Gk['_$hIHjwN'],GK=GX&&GX[Gv];if(GK){if(GK!==0x2||yB)throw new TypeError('Assignment\x20to\x20constant\x20variable.');}else GD[Gv]=Gx;y5++;continue;}case 0x16:{yP=yP['_$fnAQXO'],y5++;continue;}case 0x17:{let GY=yA,Gb=HQ[--Hf];yP['_$wcNqSV'][GY]=Gb,y5++;continue;}case 0x18:{HQ[Hf-0x1]=typeof HQ[Hf-0x1],y5++;continue;}case 0x19:{let GC=HQ[--Hf];if((typeof GC==='object'||typeof GC==='function')&&GC!==null){const Gj=GC[Symbol['toPrimitive']];if(Gj!=null){GC=j(Gj,GC,['number']);if(GC!==null&&(typeof GC==='object'||typeof GC==='function'))throw new TypeError('Cannot\x20convert\x20object\x20to\x20primitive\x20value');}else{const Gm=GC['valueOf'];let GP=typeof Gm==='function'?j(Gm,GC,[]):GC;if(GP!==null&&(typeof GP==='object'||typeof GP==='function')){const GF=GC['toString'];GP=typeof GF==='function'?j(GF,GC,[]):GP;if(GP!==null&&(typeof GP==='object'||typeof GP==='function'))throw new TypeError('Cannot\x20convert\x20object\x20to\x20primitive\x20value');}GC=GP;}}HQ[Hf++]=typeof GC===V?GC+0x1n:+GC+0x1,y5++;continue;}case 0x1a:{let Gu=HQ[Hf-0x1];HQ[Hf-0x1]=HQ[Hf-0x2],HQ[Hf-0x2]=Gu,y5++;continue;}case 0x1b:{let GU=HQ[--Hf],GL=HQ[--Hf],Gn=(yA^0x1c1e)>>>0x0,Gs;Gn<0x10?Gn<0x8?Gn<0x4?Gn<0x2?Gs=Gn<0x1?GL**GU:GL<=GU:Gs=Gn<0x3?GL==GU:GL%GU:Gn<0x6?Gs=Gn<0x5?GL>=GU:GL<GU:Gs=Gn<0x7?GL*GU:GL/GU:Gn<0xc?Gn<0xa?Gs=Gn<0x9?GL+GU:GL==null?GU===GL:GL===GU:Gs=Gn<0xb?GL-GU:GL|GU:Gn<0xe?Gs=Gn<0xd?GL<<GU:GL>>>GU:Gs=Gn<0xf?GL>GU:GL>>GU:Gn<0x14?Gn<0x12?Gs=Gn<0x11?GL^GU:GL==null?GU!==GL:GL!==GU:Gs=Gn<0x13?GL!=GU:GL&GU:Gn<0x18?Gs=Gn<0x16?GL|GU:GL&GU:Gs=Gn<0x1c?GL^GU:GU-GL;HQ[Hf++]=Gs,y5++;continue;}case 0x1c:{HQ[Hf++]=y4[yA],y5++;continue;}case 0x1d:{let Gc=HQ[Hf-0x1];HQ[Hf++]=Gc,y5++;continue;}case 0x1e:{let GS=yA&0xffff,Gz=yA>>>0x10,Gw=yP;for(let Ga=0x0;Ga<Gz;Ga++){Gw=Gw['_$fnAQXO'];}let Go=Gw['_$wcNqSV'],Gh=Go[GS];if(Gh===Go){let Gr=Gw['_$3YAIZh'];throw new ReferenceError('Cannot\x20access\x20\x27'+(Gr&&Gr[GS]||'variable')+'\x27\x20before\x20initialization');}HQ[Hf++]=Gh,y5++;continue;}case 0x1f:{!HQ[--Hf]?y5=y2[y5]:y5++;continue;}case 0x20:{let GR=HQ[--Hf],Gd=y0[yA];if(GR===null||GR===undefined)throw new TypeError('Cannot\x20read\x20properties\x20of\x20'+GR+'\x20(reading\x20'+'\x27'+String(Gd)+'\x27'+')');HQ[Hf++]=GR[Gd],y5++;continue;}case 0x21:{HQ[Hf++]=y0[yA],y5++;continue;}case 0x22:{HQ[--Hf],y5++;continue;}case 0x23:{HQ[Hf-0x1]=~HQ[Hf-0x1],y5++;continue;}case 0x24:{HQ[--Hf],HQ[Hf++]=undefined,y5++;continue;}case 0x25:{let GV=y0[yA],GE;if(_$XV5cK5['_$xO9JD5']&&GV in _$XV5cK5['_$xO9JD5'])throw new ReferenceError('Cannot\x20access\x20\x27'+GV+'\x27\x20before\x20initialization');if(GV in vmO_c61868)GE=vmO_c61868[GV];else{if(GV in vmx)GE=vmx[GV];else throw new ReferenceError(GV+'\x20is\x20not\x20defined');}HQ[Hf++]=GE,y5++;continue;}case 0x26:{HQ[Hf++]=Hl,y5++;continue;}case 0x27:{HQ[Hf++]=[],y5++;continue;}case 0x28:{let GT=yA&0xffff,Gg=yP['_$wcNqSV'];Gg[GT]=Gg;let GJ=yA>>>0x10;GJ&&((yP['_$3YAIZh']||(yP['_$3YAIZh']={}))[GT]=y0[GJ-0x1]);y5++;continue;}case 0x29:{let GN=HQ[--Hf];if((typeof GN==='object'||typeof GN==='function')&&GN!==null){const Gl=GN[Symbol['toPrimitive']];if(Gl!=null){GN=j(Gl,GN,['number']);if(GN!==null&&(typeof GN==='object'||typeof GN==='function'))throw new TypeError('Cannot\x20convert\x20object\x20to\x20primitive\x20value');}else{const GW=GN['valueOf'];let GA=typeof GW==='function'?j(GW,GN,[]):GN;if(GA!==null&&(typeof GA==='object'||typeof GA==='function')){const GI=GN['toString'];GA=typeof GI==='function'?j(GI,GN,[]):GA;if(GA!==null&&(typeof GA==='object'||typeof GA==='function'))throw new TypeError('Cannot\x20convert\x20object\x20to\x20primitive\x20value');}GN=GA;}}HQ[Hf++]=typeof GN===V?GN-0x1n:+GN-0x1,y5++;continue;}case 0x2a:{let Gf=HQ[--Hf];Gf!==null&&Gf!==undefined?y5=y2[y5]:y5++;continue;}}if(yW===d||yW===r||yW===R){let Gq=HQ[--Hf];y5++;HW===undefined&&(HW=[],HW[0xf]={'_$tdMoUH':HW},HW[0x1c]=Hq,HW[0x1d]=Hi,HW[0x1e]=HM,HW[0x1f]=y0,HW[0x20]=y1,HW[0x21]=y2,HW[0x22]=y3,HW[0x23]=y6,HW[0x24]=y7,HW[0x25]=y8,HW[0x26]=y9,HW[0x27]=yZ,HW[0x28]=yB,HW[0x29]=yt,HW[0x2a]=yY,HW[0x2b]=yb,HW[0x2c]=yj,HW[0x2d]=ym,HW[0x2e]=yn);HW[0x0]=HJ,HW[0x1]=Hl,HW[0x2]=yC,HW[0x3]=HQ,HW[0x4]=Hf,HW[0x5]=y4,HW[0x6]=y5,HW[0x7]=yH,HW[0x8]=yP,HW[0x9]=yF,HW[0xa]=yu,HW[0xb]=yU,HW[0xc]=yL,HW[0xd]=ys,HW[0xe]=yc;yy!==null||yG||yO||yx?(HW[0x10]=!![],HW[0x11]=yy,HW[0x12]=yG,HW[0x13]=ye,HW[0x14]=yO,HW[0x15]=yv,HW[0x16]=yp,HW[0x17]=yx,HW[0x18]=yk,HW[0x19]=yD,HW[0x1a]=yX,HW[0x1b]=yK):HW[0x10]=![];let GQ=HW[0xf];return GQ['_$aGjoWj']=yW===d?w:yW===r?o:h,GQ['_$9ZTJ47']=Gq,GQ;}yh=y5,ya=Hf;let yI;yW<0xa2?yI=yz(yW,yA):yI=yw(yW,yA);y5=yh,Hf=ya;if(yI){if(yc>0x0){for(let Gi=yn-0x1;Gi>=0x0;Gi--){y4[Gi]=ys[--yc];}Hf=ys[--yc],yP=ys[--yc],yU=ys[--yc],y5=ys[--yc],yu=ys[--yc],HJ=ys[--yc],HQ[Hf++]=yS,y5++;continue;}return yS;}}if(yc>0x0){for(let GM=yn-0x1;GM>=0x0;GM--){y4[GM]=ys[--yc];}Hf=ys[--yc],yP=ys[--yc],yU=ys[--yc],y5=ys[--yc],yu=ys[--yc],HJ=ys[--yc],HQ[Hf++]=undefined,y5++;continue;}break;}catch(e0){T=0x0;if(yH){let e1=yH;Hf=e1['_$vskewO'];e1['_$UtZJSU']!==undefined&&(yP=e1['_$UtZJSU']);if(e1['_$kNUHZC']!==undefined){yy!==null&&(e1['_$kNUHZC']>=yK||e1['_$kNUHZC']<=yX)&&(yy=null);HQ[Hf++]=e0,y5=e1['_$kNUHZC'],e1['_$kNUHZC']=undefined;if(e1['_$GaU1Aj']===undefined){if(yH)yH=yH['_$WlBELd'];}}else{if(e1['_$GaU1Aj']!==undefined)y5=e1['_$GaU1Aj'],e1['_$2Y0Rq9']=e0;else{y5=e1['_$323geJ'];if(yH)yH=yH['_$WlBELd'];}}continue;}throw Z2(e0);}}let yR=Hf>yn?HQ[--Hf]:yL?Hl:undefined;if(yY&&!yL&&(yR===undefined||yR===null||typeof yR!=='object'&&typeof yR!=='function'))throw new ReferenceError('Must\x20call\x20super\x20constructor\x20in\x20derived\x20class\x20before\x20accessing\x20\x27this\x27\x20or\x20returning\x20from\x20derived\x20constructor');return yR;}function ZV(HE,HT,Hg,HJ,HN,Hl){let HW=0x0,HA,HI=function(Hf,Hq){if(HW===0x2)throw new TypeError('Generator\x20is\x20already\x20running');if(HW===0x3||HW===0x0&&Hf!==0x1){HW=0x3;if(Hf===0x2)throw Hq;return{'value':Hf===0x3?Hq:undefined,'done':!![]};}let HQ,Hi=HW===0x1;HW=0x2,ZE++;try{HQ=Hi?Zd(HE,HT,Hg,HJ,HN,Hl,HA,Hf,Hq):Zd(HE,HT,Hg,HJ,HN,Hl);}catch(HM){HW=0x3,HA=undefined;throw HM;}finally{ZE--;}if(HQ&&typeof HQ==='object'&&HQ['_$aGjoWj']!==undefined)return HA=HQ['_$tdMoUH'],HW=0x1,{'value':HQ,'done':![]};return HW=0x3,HA=undefined,{'value':HQ,'done':!![]};};return{'next':function(Hf){return Hf&&typeof Hf==='object'&&Hf['_$aGjoWj']===a?HI(0x3,Hf['_$9ZTJ47']):HI(0x1,Hf);},'throw':function(Hf){return HI(0x2,Hf);},'return':function(Hf){if(HW===0x2)throw new TypeError('Generator\x20is\x20already\x20running');return HW=0x3,HA=undefined,{'value':Hf,'done':!![]};}};}let ZE=0x0,ZT=function(HE,HT,Hg,HJ,HN,Hl){ZE++;let HW=_$XV5cK5['_$HOOrYl'];try{_$XV5cK5['_$dY8kzK']?_$XV5cK5['_$dY8kzK']=![]:_$XV5cK5['_$HOOrYl']=undefined;let HA=typeof HN==='object'?HN['n']!==undefined?0x0?Hc(HN['n']):HN['d']||(HN['d']=Hc(HN['n'])):HN:Hs(HN),HI=HA?Hu(HA[0x20],HA[0x21]):undefined,Hf=HA?HU(HA[0x20],HA[0x21]):undefined;return Zd(HE,HT,Hg,HJ,HA,Hl);}finally{_$XV5cK5['_$HOOrYl']=HW,ZE--;}},Zg=0x7,ZJ=0x5,ZN=0x3,Zl=0xa,ZW=0x1,ZA=0xb,ZI=0x4,Zf=0x9,Zq=0x6,ZQ=0x8,Zi=0x0,ZM=0x2,H0=0x20000,H1=0x8000,H2=0x200,H3=0x10000,H4=0x800,H5=0x1,H6=0x200000,H7=0x4000,H8=0x20,H9=0x80,HZ=0x2,HH=0x8,Hy=0x2000,HG=0x40000,He=0x100,HO=0x400000,Hv=0x40,Hp=0x1000,Hx=0x400,Hk=0x100000,HD=0x80000,HX=0x4;function HK(HE){this['_$u6dpPw']=HE,this['_$Oe2KVe']=new s(HE['buffer'],HE['byteOffset'],HE['byteLength']),this['_$8lCD68']=0x0;}HK['prototype']['_$a8JATP']=function(){return this['_$u6dpPw'][this['_$8lCD68']++];},HK['prototype']['_$EXMBBV']=function(){let HE=this['_$Oe2KVe']['getUint16'](this['_$8lCD68'],!![]);return this['_$8lCD68']+=0x2,HE;},HK['prototype']['_$P3Ct2M']=function(){let HE=this['_$Oe2KVe']['getUint32'](this['_$8lCD68'],!![]);return this['_$8lCD68']+=0x4,HE;},HK['prototype']['_$osYCfd']=function(){let HE=this['_$Oe2KVe']['getInt32'](this['_$8lCD68'],!![]);return this['_$8lCD68']+=0x4,HE;},HK['prototype']['_$fiTerz']=function(){let HE=this['_$Oe2KVe']['getFloat64'](this['_$8lCD68'],!![]);return this['_$8lCD68']+=0x8,HE;},HK['prototype']['_$FSkVxI']=function(){let HE=0x0,HT=0x0,Hg;do{Hg=this['_$a8JATP'](),HE|=(Hg&0x7f)<<HT,HT+=0x7;}while(Hg>=0x80);return HE>>>0x1^-(HE&0x1);},HK['prototype']['_$hccY8g']=function(){let HE=this['_$FSkVxI'](),HT=this['_$u6dpPw'],Hg=this['_$8lCD68'],HJ=Hg+HE;this['_$8lCD68']=HJ;var HN='';while(Hg<HJ){var Hl=HT[Hg++];if(Hl<0x80)HN+=c(Hl);else{if(Hl<0xe0)HN+=c((Hl&0x1f)<<0x6|HT[Hg++]&0x3f);else{if(Hl<0xf0)HN+=c((Hl&0xf)<<0xc|(HT[Hg++]&0x3f)<<0x6|HT[Hg++]&0x3f);else{var HW=(Hl&0x7)<<0x12|(HT[Hg++]&0x3f)<<0xc|(HT[Hg++]&0x3f)<<0x6|HT[Hg++]&0x3f;HW-=0x10000,HN+=c((HW>>0xa)+0xd800,(HW&0x3ff)+0xdc00);}}}}return HN;};var HB='f/PDcC0HqiOJj9SNTXBV5sr+Q7ewG2Iyvx3k6FKZEuWhLopAa8dRn1gt4YMmblUz',Ht=new n(0x80);for(var HY=0x0;HY<HB['length'];HY++){Ht[HB['charCodeAt'](HY)]=HY;}function Hb(HE){var HT=HE['charCodeAt'](HE['length']-0x1)===0x3d?HE['charCodeAt'](HE['length']-0x2)===0x3d?0x2:0x1:0x0,Hg=(HE['length']*0x3>>0x2)-HT,HJ=new n(Hg),HN=0x0;for(var Hl=0x0;Hl<HE['length'];Hl+=0x4){var HW=Ht[HE['charCodeAt'](Hl)],HA=Ht[HE['charCodeAt'](Hl+0x1)],HI=Ht[HE['charCodeAt'](Hl+0x2)],Hf=Ht[HE['charCodeAt'](Hl+0x3)];HJ[HN++]=HW<<0x2|HA>>0x4,HN<Hg&&(HJ[HN++]=(HA&0xf)<<0x4|HI>>0x2),HN<Hg&&(HJ[HN++]=(HI&0x3)<<0x6|Hf);}return HJ;}HK['prototype']['_$rBu6zd']=function(HE,HT){var Hg=this['_$FSkVxI'](),HJ=this['_$u6dpPw'],HN=this['_$8lCD68'],Hl=Hg,HW=(HT^HE*0x9e3779b1)>>>0x0||0x1,HA=0x0,HI='',Hf;while(HA<Hl){Hf=(HW=(HW^HW<<0xd)>>>0x0,HW=(HW^HW>>>0x11)>>>0x0,HW=(HW^HW<<0x5)>>>0x0,HA++,HJ[HN++]^HW&0xff);if(Hf<0x80)HI+=c(Hf);else{if(Hf<0xe0)HI+=c((Hf&0x1f)<<0x6|(HW=(HW^HW<<0xd)>>>0x0,HW=(HW^HW>>>0x11)>>>0x0,HW=(HW^HW<<0x5)>>>0x0,HA++,HJ[HN++]^HW&0xff)&0x3f);else{if(Hf<0xf0)HI+=c((Hf&0xf)<<0xc|((HW=(HW^HW<<0xd)>>>0x0,HW=(HW^HW>>>0x11)>>>0x0,HW=(HW^HW<<0x5)>>>0x0,HA++,HJ[HN++]^HW&0xff)&0x3f)<<0x6|(HW=(HW^HW<<0xd)>>>0x0,HW=(HW^HW>>>0x11)>>>0x0,HW=(HW^HW<<0x5)>>>0x0,HA++,HJ[HN++]^HW&0xff)&0x3f);else{var Hq=((Hf&0x7)<<0x12|((HW=(HW^HW<<0xd)>>>0x0,HW=(HW^HW>>>0x11)>>>0x0,HW=(HW^HW<<0x5)>>>0x0,HA++,HJ[HN++]^HW&0xff)&0x3f)<<0xc|((HW=(HW^HW<<0xd)>>>0x0,HW=(HW^HW>>>0x11)>>>0x0,HW=(HW^HW<<0x5)>>>0x0,HA++,HJ[HN++]^HW&0xff)&0x3f)<<0x6|(HW=(HW^HW<<0xd)>>>0x0,HW=(HW^HW>>>0x11)>>>0x0,HW=(HW^HW<<0x5)>>>0x0,HA++,HJ[HN++]^HW&0xff)&0x3f)-0x10000;HI+=c((Hq>>0xa)+0xd800,(Hq&0x3ff)+0xdc00);}}}}return this['_$8lCD68']=HN,HI;};function HC(HE,HT,Hg){let HJ=HE['_$a8JATP']();switch(HJ){case Zg:return null;case ZJ:return undefined;case ZN:return![];case Zl:return!![];case ZW:{let HN=HE['_$a8JATP']();return HN>0x7f?HN-0x100:HN;}case ZA:{let Hl=HE['_$EXMBBV']();return Hl>0x7fff?Hl-0x10000:Hl;}case ZI:return HE['_$osYCfd']();case Zf:return HE['_$fiTerz']();case Zq:return Hg?HE['_$rBu6zd'](HT,Hg):HE['_$hccY8g']();case ZQ:return BigInt(HE['_$hccY8g']());case Zi:{let HW=HE['_$hccY8g'](),HA=HE['_$hccY8g']();return new RegExp(HW,HA);}case ZM:{let HI=HE['_$FSkVxI'](),Hf=new n(HI);for(let Hq=0x0;Hq<HI;Hq++){Hf[Hq]=HE['_$a8JATP']();}return HL(Hf);}default:return null;}}let Hj=-0x1,Hm=-0x1,HP=0x0;function HF(HE,HT){if(HE===Hj&&HT===Hm)return HP;return Hj=HE,Hm=HT,HP=(Math['imul']((HE>>>0x0)+0x1,0x94f5e847|0x1)^Math['imul']((HT>>>0x0)+0x1,0x94f5e847>>>0x9|0x1)^0x94f5e847)>>>0x0;}function Hu(HE,HT){return(HF(HE,HT)|0x1)>>>0x0;}function HU(HE,HT){return Math['imul'](HF(HE,HT),0x28d0f645)+0xa629dce5>>>0x0;}function HL(HE){let HT;if(HE&&HE['_$8lCD68']!==undefined)HT=HE;else{let y5=typeof HE==='string'?Hb(HE):HE;HT=new HK(y5);}let Hg=HT['_$a8JATP'](),HJ=(HT['_$P3Ct2M']()^0xae89125e)>>>0x0,HN=HT['_$FSkVxI'](),Hl=HT['_$FSkVxI'](),HW=[undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined],HA=Hu(HN,Hl),HI=HU(HN,Hl);HW[0x20]=HN,HW[0x21]=Hl;HJ&H8&&(HW[0x4*HA+HI&0x1f]=HT['_$P3Ct2M']());HJ&HZ&&(HW[0xe*HA+HI&0x1f]=HT['_$P3Ct2M']());HJ&HD&&(HW[0x1*HA+HI&0x1f]=HT['_$FSkVxI']());HJ&H6&&(HW[0x15*HA+HI&0x1f]=HT['_$P3Ct2M']());HJ&H3&&(HW[0xb*HA+HI&0x1f]=HT['_$FSkVxI']());HJ&H5&&(HW[0x2*HA+HI&0x1f]=HT['_$P3Ct2M']());if(HJ&H4){let y6=HT['_$FSkVxI'](),y7={};for(let y8=0x0;y8<y6;y8++){let y9=HT['_$FSkVxI'](),yZ=HT['_$FSkVxI']();y7[y9]=yZ;}HW[0xf*HA+HI&0x1f]=y7;}HJ&H9&&(HW[0x5*HA+HI&0x1f]=HT['_$FSkVxI']());HJ&H7&&(HW[0x7*HA+HI&0x1f]=HT['_$P3Ct2M']());HJ&H0&&(HW[0x3*HA+HI&0x1f]=0x1);HJ&H1&&(HW[0x17*HA+HI&0x1f]=0x1);HJ&H2&&(HW[0x19*HA+HI&0x1f]=0x1);HJ&He&&(HW[0x11*HA+HI&0x1f]=0x1);HJ&HO&&(HW[0xd*HA+HI&0x1f]=0x1);HJ&Hv&&(HW[0x0*HA+HI&0x1f]=0x1);HJ&Hp&&(HW[0x8*HA+HI&0x1f]=0x1);HJ&Hx&&(HW[0x10*HA+HI&0x1f]=0x1);HJ&HG&&(HW[0xc*HA+HI&0x1f]=0x1);HJ&Hk&&(HW[0x12*HA+HI&0x1f]=0x1);let Hf=HT['_$FSkVxI'](),Hq={'__proto__':(void 0x0,null),'length':Hf},HQ=HW[0x7*HA+HI&0x1f]||0x0;for(let yH=0x0;yH<Hf;yH++){Hq[yH]=HC(HT,yH,HQ);}HW[0x14*HA+HI&0x1f]=Hq;function Hi(yy){let yG=yy['_$a8JATP']();switch(yG){case Zg:return-0x1;case ZW:{let ye=yy['_$a8JATP']();return ye>0x7f?ye-0x100:ye;}case ZA:{let yO=yy['_$EXMBBV']();return yO>0x7fff?yO-0x10000:yO;}case ZI:return yy['_$osYCfd']();case Zf:return yy['_$fiTerz']()|0x0;case Zq:return yy['_$hccY8g']()|0x0;default:return-0x1;}}let HM=HT['_$FSkVxI'](),y0=!!(HJ&HX),y1=y0?HM*0x3:HM<<0x1;if(HM<0x0||y1<0x0)throw new RangeError('Invalid\x20array\x20length');let y2=null,y3={'__proto__':y2,'length':y1},y4=0x0;if(y0){let yy=HW[0x18*HA+HI&0x1f]<=0x80;for(let yG=0x0;yG<HM;yG++){y3[y4++]=HT['_$FSkVxI'](),y3[y4++]=Hi(HT);let ye=0x0,yO=0x0,yv;do{yv=HT['_$a8JATP'](),ye|=(yv&0x7f)<<yO,yO+=0x7;}while(yv>=0x80);ye=ye>>>0x0,y3[y4++]=yy?(ye&0x7f)<<0x14|(ye>>>0x7&0x7f)<<0xa|ye>>>0xe&0x7f:(ye&0xfff)<<0x14|(ye>>>0xc&0x3ff)<<0xa|ye>>>0x16&0x3ff;}}else{let yp=(HN*0x3d2f^Hl*0xc53d^HM*0xa621^Hf*0x8363)>>>0x0&0x3;switch(yp){case 0x1:for(let yx=0x0;yx<HM;yx++){y3[y4++]=Hi(HT);}for(let yk=0x0;yk<HM;yk++){y3[y4++]=HT['_$FSkVxI']();}break;case 0x2:for(let yD=0x0;yD<HM;yD++){y3[y4++]=Hi(HT),y3[y4++]=HT['_$FSkVxI']();}break;case 0x3:for(let yX=0x0;yX<HM;yX++){y3[y4++]=HT['_$FSkVxI'](),y3[y4++]=Hi(HT);}break;default:for(let yK=0x0;yK<HM;yK++){y3[y4++]=HT['_$FSkVxI']();}for(let yB=0x0;yB<HM;yB++){y3[y4++]=Hi(HT);}break;}}HW[0x13*HA+HI&0x1f]=y3;if(HJ&HH){let yt=HT['_$FSkVxI'](),yY={};for(let yb=0x0;yb<yt;yb++){let yC=HT['_$FSkVxI'](),yj=HT['_$FSkVxI']();yY[yC]=yj;}HW[0xa*HA+HI&0x1f]=yY;}if(HJ&Hy){let ym=HT['_$FSkVxI'](),yP={};for(let yF=0x0;yF<ym;yF++){let yu=HT['_$FSkVxI'](),yU=HT['_$FSkVxI']()-0x1,yL=HT['_$FSkVxI']()-0x1,yn=HT['_$FSkVxI']()-0x1;yP[yu]=[yU,yL,yn];}HW[0x9*HA+HI&0x1f]=yP;}return HW;}let Hn=function(HE,HT){let Hg={};return function(HJ){if(HT!==undefined&&HJ>>>0x0>=HT)throw 0x0;let HN=HJ;if(Hg[HN])return Hg[HN];let Hl=HE[HN];return typeof Hl==='string'?Hg[HN]=HL(Hl):Hg[HN]=Hl,Hg[HN];};},Hs=Hn(L);L=null;let Hc=Hn(S,undefined,0x0);S=null;let HS=function(HE,HT,Hg,HJ,HN,Hl,HW){this['a']=![],this['v']=undefined,this['s']=Hw,this['f']=undefined,this['b']=HE,this['g']=HT,this['e']=Hg,this['c']=HJ,this['n']=HN,this['h']=Hl,this['t']=HW;};HS['prototype']={'__proto__':(void 0x0,null)};let Hw=function(HE,HT){_$XV5cK5['_$HOOrYl']=this['h'];let Hg=this,HJ;try{HJ=Zd(Hg['n'],Hg['e'],Hg['c'],Hg['g'],Hg['b'],Hg['t'],Hg['f'],HE,HT);}catch(HN){ZE--;throw HN;}if(HJ&&typeof HJ==='object'&&HJ['_$aGjoWj']!==undefined){if(HJ['_$aGjoWj']!==w){ZE--;throw new Error('Unexpected\x20yield\x20in\x20async\x20context');}Hg['f']=HJ['_$tdMoUH'],Hg['a']=!![],Hg['v']=HJ['_$9ZTJ47'];}else Hg['a']=![],Hg['v']=HJ,ZE--;},Ho=function(HE,HT,Hg,HJ,HN,Hl,HW){ZE++;let HA,HI,Hf;try{HA=typeof Hl==='object'?Hl['n']!==undefined?0x0?Hc(Hl['n']):Hl['d']||(Hl['d']=Hc(Hl['n'])):Hl:Hs(Hl),HI=HA?Hu(HA[0x20],HA[0x21]):undefined,Hf=HA?HU(HA[0x20],HA[0x21]):undefined;}catch(Hi){ZE--;throw Hi;}let Hq=new HS(HA,HN,Hg,HJ,HE,HT,HW),HQ;try{HQ=Zd(HE,Hg,HJ,HN,HA,HW);}catch(HM){ZE--;throw HM;}if(HQ&&typeof HQ==='object'&&HQ['_$aGjoWj']!==undefined){if(HQ['_$aGjoWj']!==w){ZE--;throw new Error('Unexpected\x20yield\x20in\x20async\x20context');}Hq['f']=HQ['_$tdMoUH'],Hq['a']=!![],Hq['v']=HQ['_$9ZTJ47'];}else Hq['a']=![],Hq['v']=HQ,ZE--;return Hq;},Hh=async function(HE,HT,Hg,HJ,HN,Hl,HW){let HA=Ho(HE,HT,Hg,HJ,HN,Hl,HW);while(HA['a']){let HI=0x1,Hf;try{Hf=await HA['v'];}catch(Hq){HI=0x2,Hf=Hq;}HA['s'](HI,Hf);}return HA['v'];},Ha=function(HE,HT,Hg,HJ){this['f']=HE,this['r']=HT,this['m']=Hg,this['o']=HJ;};Ha['prototype']={'__proto__':(void 0x0,null)};let Hr=function(HE,HT,Hg,HJ,HN,Hl,HW){let HA,HI,Hf;ZE++;try{HA=typeof Hl==='object'?Hl['n']!==undefined?0x0?Hc(Hl['n']):Hl['d']||(Hl['d']=Hc(Hl['n'])):Hl:Hs(Hl),HI=HA?Hu(HA[0x20],HA[0x21]):undefined,Hf=HA?HU(HA[0x20],HA[0x21]):undefined;}finally{ZE--;}let Hq=ZV(undefined,Hg,HJ,HN,HA,HW),HQ=HA&&HA[0x19*HI+Hf&0x1f]&&!HA[0x0*HI+Hf&0x1f],Hi=null;HQ&&(Hi=Hq['next']());let HM=![],y0=![],y1=null,y2=undefined,y3=![];function y4(y8,y9){if(HM)return{'value':undefined,'done':!![]};y0=!![],_$XV5cK5['_$HOOrYl']=HT;if(y1){let yH,yy,yG;try{if(y9){if(typeof y1['throw']==='function')yH=y1['throw'](y8);else{typeof y1['return']==='function'&&y1['return']();y1=null;throw new TypeError('The\x20iterator\x20does\x20not\x20provide\x20a\x20\x27throw\x27\x20method.');}}else yH=y1['next'](y8);try{ZL(yH);}catch(yO){y1=null;throw yO;}let ye=Zn(yH);yy=ye['done'],yG=ye['value'];}catch(yv){y1=null;try{let yp=Hq['throw'](yv);return y5(yp);}catch(yx){HM=!![];throw yx;}}if(!yy)return yH;y1=null,y8=yG,y9=![];}let yZ;if(Hi!==null)yZ=Hi,Hi=null;else try{yZ=y9?Hq['throw'](y8):Hq['next'](y8);}catch(yk){HM=!![];throw yk;}return y5(yZ);}function y5(y8){if(y8['done'])return HM=!![],y3=![],{'value':y8['value'],'done':!![]};let y9=y8['value'];if(y9['_$aGjoWj']===o)return{'value':y9['_$9ZTJ47'],'done':![]};if(y9['_$aGjoWj']===h){let yZ=y9['_$9ZTJ47'],yH;try{if(yZ==null)throw new TypeError(yZ+'\x20is\x20not\x20iterable');let yO=yZ[Symbol['iterator']];if(typeof yO!=='function')throw new TypeError(yZ+'\x20is\x20not\x20iterable');yH=j(yO,yZ,[]),ZL(yH);if(typeof yH['next']!=='function')throw new TypeError('Iterator\x20next\x20is\x20not\x20a\x20function');}catch(yv){try{let yp=Hq['throw'](yv);return y5(yp);}catch(yx){HM=!![];throw yx;}}let yy,yG,ye;try{yy=yH['next'](undefined),ZL(yy);let yk=Zn(yy);yG=yk['done'],ye=yk['value'];}catch(yD){try{let yX=Hq['throw'](yD);return y5(yX);}catch(yK){HM=!![];throw yK;}}if(!yG)return y1=yH,yy;return y4(ye,![]);}throw new Error('Unexpected\x20signal\x20in\x20generator');}let y6=HA&&HA[0x17*HI+Hf&0x1f],y7=function(y8){if(HM)return{'value':y8,'done':!![]};if(!y0)return HM=!![],{'value':y8,'done':!![]};if(y1){let yZ,yH=![];try{let yy=y1['return'];typeof yy==='function'&&(yH=!![],yZ=j(yy,y1,[y8]),ZL(yZ));}catch(yG){y1=null;let ye;try{ye=Hq['throw'](yG);}catch(yO){HM=!![];throw yO;}return y5(ye);}if(yH){let yv;try{yv=yZ['done'];}catch(yx){y1=null;let yk;try{yk=Hq['throw'](yx);}catch(yD){HM=!![];throw yD;}return y5(yk);}if(!yv)return yZ;let yp;try{yp=yZ['value'];}catch(yX){y1=null;let yK;try{yK=Hq['throw'](yX);}catch(yB){HM=!![];throw yB;}return y5(yK);}y1=null,y8=yp;}}y2=y8,y3=!![];let y9;try{_$XV5cK5['_$HOOrYl']=HT,y9=Hq['next']({'_$aGjoWj':a,'_$9ZTJ47':y8});}catch(yt){HM=!![],y3=![];throw yt;}return y5(y9);};if(y6){let y8={},y9=function(yG,ye){return _$XV5cK5['_$HOOrYl']=HT,yG?Hq['throw'](ye):Hq['next'](ye);},yZ=function(){let yG=Hi!==null?Hi:y9(![],undefined);return Hi=null,yG;},yH=async function*(yG){yG===null&&(yG=yZ());let ye=![];while(!yG['done']){let yO=yG['value'],yv=yO['_$aGjoWj'],yp=yO['_$9ZTJ47'];if(yv===0x1&&yp==='_$y1cx8F'){ye=!![],yG=y9(![],undefined);continue;}if(yv===0x1&&ye){ye=![];let yX=![],yK;try{return yp;}catch(yB){yX=!![],yK=yB;}finally{if(!yX){let yt=y9(![],{'_$aGjoWj':0x4,'_$9ZTJ47':y8}),yY=yt['done']?yt['value']:yield*yy(yt);if(yY!==y8)return yY;}}yG=y9(!![],yK);continue;}if(yv===0x1){let yb;try{yb=await yp;}catch(yC){yG=y9(!![],yC);continue;}yG=y9(![],yb);continue;}if(yv!==0x2&&yv!==0x3)throw new Error('Unexpected\x20signal\x20in\x20async\x20generator');let yx,yk=![],yD=![];try{yx=yv===0x2?yield yp:yield*(0x0,yp),yD=!![];}catch(yj){yx=yj,yk=!![],yD=!![];}finally{if(!yD){let ym=y9(![],{'_$aGjoWj':0x4,'_$9ZTJ47':y8}),yP=ym['done']?ym['value']:yield*yy(ym);if(yP!==y8)return yP;}}yG=y9(yk,yx);}if(yG['value']===y8)return y8;return;},yy=function(yG){return Zm(yH(yG));};if(HE)return new Ha(yZ,y9,y8,yy);return yH['prototype']=ZU(HJ&&HJ['prototype'],ZY),yH(null);}else{let yG={'next':function(ye){return y4(ye,![]);},'return':y7,'throw':function(ye){if(HM)throw ye;return y4(ye,!![]);},[Symbol['iterator']]:function(){return this;}};return yG;}};Z6();var HR=function(HE,HT,Hg,HJ,HN,Hl){ZE++;try{let HW=Hs(HJ),HA=HW?Hu(HW[0x20],HW[0x21]):undefined,HI=HW?HU(HW[0x20],HW[0x21]):undefined,Hf=HT;if(HW&&HW[0x19*HA+HI&0x1f]){let Hq=_$XV5cK5['_$HOOrYl'];return Hr(undefined,Hq,HE,Hl,Hg,HW,Hf);}if(HW&&HW[0x17*HA+HI&0x1f]){let HQ=_$XV5cK5['_$HOOrYl'];return Hh(HN,HQ,HE,Hl,Hg,HW,Hf);}return Hl&&HW&&Zw(Hl,HW,HE,HA,HI),ZT(HN,HE,Hl,Hg,HW,Hf);}finally{ZE--;}};return HR['_$X8WMk8']=function(HE,HT){if(!HE)return;if(0x0||0x0){!ZD(HE)&&Zp(HE,{['_$9QviDw']:HT,['_$P8ZweU']:undefined,['_$M03rDQ']:undefined,['_$m5Uq7N']:undefined});return;}var Hg;ZE++;try{Hg=Hs(HT);}finally{ZE--;}if(!Hg)return;var HJ=Hu(Hg[0x20],Hg[0x21]),HN=HU(Hg[0x20],Hg[0x21]);if(Hg[0x17*HJ+HN&0x1f]||Hg[0x19*HJ+HN&0x1f]||Hg[0x3*HJ+HN&0x1f])return;!ZD(HE)&&Zp(HE,{['_$9QviDw']:HT,['_$P8ZweU']:undefined,['_$M03rDQ']:Hg,['_$m5Uq7N']:undefined});},HR;}());try{Promise,Object['defineProperty'](vmO_c61868,'Promise',{'get':function(){return Promise;},'set':function(Z){Promise=Z;},'configurable':!![]});}catch(vmOR){}try{setTimeout,Object['defineProperty'](vmO_c61868,'setTimeout',{'get':function(){return setTimeout;},'set':function(Z){setTimeout=Z;},'configurable':!![]});}catch(vmOd){}try{String,Object['defineProperty'](vmO_c61868,'String',{'get':function(){return String;},'set':function(Z){String=Z;},'configurable':!![]});}catch(vmOV){}try{console,Object['defineProperty'](vmO_c61868,'console',{'get':function(){return console;},'set':function(Z){console=Z;},'configurable':!![]});}catch(vmOE){}try{process,Object['defineProperty'](vmO_c61868,'process',{'get':function(){return process;},'set':function(Z){process=Z;},'configurable':!![]});}catch(vmOT){}try{Error,Object['defineProperty'](vmO_c61868,'Error',{'get':function(){return Error;},'set':function(Z){Error=Z;},'configurable':!![]});}catch(vmOg){}try{JSON,Object['defineProperty'](vmO_c61868,'JSON',{'get':function(){return JSON;},'set':function(Z){JSON=Z;},'configurable':!![]});}catch(vmOJ){}vmO_c61868['startBot']=startBot,vmO_c61868['installBackendDependencies']=installBackendDependencies,vmO_c61868['applyLocalSettings']=applyLocalSettings,vmO_c61868['downloadAndExtract']=downloadAndExtract,vmO_c61868['run']=run,vmO_c61868['loadEnvFile']=loadEnvFile,vmO_c61868['redact']=redact,_$XV5cK5['_$xO9JD5']={'__proto__':null,['fs']:!![],['path']:!![],['axios']:!![],['AdmZip']:!![],['spawn']:!![],['BOT_NAME']:!![],['REPOSITORY_URL']:!![],['DOWNLOAD_URL']:!![],['ARCHIVE_ROOT_NAME']:!![],['TEMP_DIR']:!![],['EXTRACT_DIR']:!![],['LOCAL_SETTINGS']:!![],['EXTRACTED_SETTINGS']:!![],['ENV_FILE']:!![],['delay']:!![]};vmOI=void 0;let vmv4=0,vmv6,vmv7=false,vmv8,vmv9;const vmv5=[vmvZ=>{switch(vmvZ){case 0:{return require('fs');}case 1:{({}=(delete _$XV5cK5['_$xO9JD5']['fs'],0x0));({}=(vmO_c61868['fs']=fs,0x0));({}=(_$hx650k['fs']=vmO_c61868['fs'],0x0));return require('path');}case 2:{({}=(delete _$XV5cK5['_$xO9JD5']['path'],0x0));({}=(vmO_c61868['path']=path,0x0));({}=(_$hx650k['path']=vmO_c61868['path'],0x0));return require('axios');}case 3:{({}=(delete _$XV5cK5['_$xO9JD5']['axios'],0x0));({}=(vmO_c61868['axios']=axios,0x0));({}=(_$hx650k['axios']=vmO_c61868['axios'],0x0));return require('adm-zip');}case 4:{({}=(delete _$XV5cK5['_$xO9JD5']['AdmZip'],0x0));({}=(vmO_c61868['AdmZip']=AdmZip,0x0));({}=(_$hx650k['AdmZip']=vmO_c61868['AdmZip'],0x0));return require('child_process');}case 5:{({}=(delete _$XV5cK5['_$xO9JD5']['spawn'],0x0));({}=(vmO_c61868['spawn']=spawn,0x0));({}=(_$hx650k['spawn']=vmO_c61868['spawn'],0x0));return'TEDDY-XMD-ULTRA';}case 6:{({}=(delete _$XV5cK5['_$xO9JD5']['BOT_NAME'],0x0));({}=(vmO_c61868['BOT_NAME']=BOT_NAME,0x0));({}=(_$hx650k['BOT_NAME']=vmO_c61868['BOT_NAME'],0x0));return'https://github.com/Teddytech2/Teddyxmdbackend';}case 7:{({}=(delete _$XV5cK5['_$xO9JD5']['REPOSITORY_URL'],0x0));({}=(vmO_c61868['REPOSITORY_URL']=REPOSITORY_URL,0x0));({}=(_$hx650k['REPOSITORY_URL']=vmO_c61868['REPOSITORY_URL'],0x0));return''['concat'](REPOSITORY_URL)+'/archive/refs/heads/main.zip';}case 8:{({}=(delete _$XV5cK5['_$xO9JD5']['DOWNLOAD_URL'],0x0));({}=(vmO_c61868['DOWNLOAD_URL']=DOWNLOAD_URL,0x0));({}=(_$hx650k['DOWNLOAD_URL']=vmO_c61868['DOWNLOAD_URL'],0x0));return'Teddyxmdbackend-main';}case 9:{({}=(delete _$XV5cK5['_$xO9JD5']['ARCHIVE_ROOT_NAME'],0x0));({}=(vmO_c61868['ARCHIVE_ROOT_NAME']=ARCHIVE_ROOT_NAME,0x0));({}=(_$hx650k['ARCHIVE_ROOT_NAME']=vmO_c61868['ARCHIVE_ROOT_NAME'],0x0));return path['join'](__dirname,'.teddy-xmd-cache');}case 10:{({}=(delete _$XV5cK5['_$xO9JD5']['TEMP_DIR'],0x0));({}=(vmO_c61868['TEMP_DIR']=TEMP_DIR,0x0));({}=(_$hx650k['TEMP_DIR']=vmO_c61868['TEMP_DIR'],0x0));return path['join'](TEMP_DIR,'teddy-xmd');}case 11:{({}=(delete _$XV5cK5['_$xO9JD5']['EXTRACT_DIR'],0x0));({}=(vmO_c61868['EXTRACT_DIR']=EXTRACT_DIR,0x0));({}=(_$hx650k['EXTRACT_DIR']=vmO_c61868['EXTRACT_DIR'],0x0));return path['join'](__dirname,'settings.js');}case 12:{({}=(delete _$XV5cK5['_$xO9JD5']['LOCAL_SETTINGS'],0x0));({}=(vmO_c61868['LOCAL_SETTINGS']=LOCAL_SETTINGS,0x0));({}=(_$hx650k['LOCAL_SETTINGS']=vmO_c61868['LOCAL_SETTINGS'],0x0));return path['join'](EXTRACT_DIR,'settings.js');}case 13:{({}=(delete _$XV5cK5['_$xO9JD5']['EXTRACTED_SETTINGS'],0x0));({}=(vmO_c61868['EXTRACTED_SETTINGS']=EXTRACTED_SETTINGS,0x0));({}=(_$hx650k['EXTRACTED_SETTINGS']=vmO_c61868['EXTRACTED_SETTINGS'],0x0));return path['join'](__dirname,'.env');}case 14:{({}=(delete _$XV5cK5['_$xO9JD5']['ENV_FILE'],0x0));({}=(vmO_c61868['ENV_FILE']=ENV_FILE,0x0));({}=(_$hx650k['ENV_FILE']=vmO_c61868['ENV_FILE'],0x0));return{["delay"]:Z=>{return vme_de3b24(undefined,vmOl,[Z],0x0,undefined,undefined,0x4a,0xab,0xc);}}["delay"];}case 15:{({}=(delete _$XV5cK5['_$xO9JD5']['delay'],0x0));({}=(vmO_c61868['delay']=delay,0x0));({}=(_$hx650k['delay']=vmO_c61868['delay'],0x0));vmOI=(()=>{return vme_de3b24({'_$wcNqSV':[BOT_NAME,applyLocalSettings,downloadAndExtract,installBackendDependencies,loadEnvFile,redact,startBot],'_$fnAQXO':undefined,'_$i13vnX':0x0,'_$hIHjwN':[0x1,0x0,0x0,0x0,0x0,0x0,0x0]},vmOl,[],0x8,undefined,undefined,0x4a,0xab,0xc);})();return vmOI;}}}];return(vmvZ,vmvH)=>{if(vmv7){return void 0;}vmv7=true;try{if(vmvH!==void 0){if(vmvZ!==vmv4-1||!vmv6){return void 0;}vmv9=vmv9||{__proto__:null};return vmvH in vmv9?vmv9[vmvH]:vmv9[vmvH]=vmv6[vmvH]();}if(vmvZ===vmv4&&vmv4<=15){vmv6=void 0;vmv9=void 0;vmv8=void 0;return vmv4===15?vmv5[vmv4>>6](vmv4++):vmv8=vmv5[vmv4>>6](vmv4++);}return vmvZ===vmv4-1?vmv8:void 0;}finally{vmv7=false;}};})(this,typeof arguments==='undefined');const fs=vmv3_8d5da1(0);const path=vmv3_8d5da1(1);const axios=vmv3_8d5da1(2);const AdmZip=vmv3_8d5da1(3);const {spawn}=vmv3_8d5da1(4);const BOT_NAME=vmv3_8d5da1(5);const REPOSITORY_URL=vmv3_8d5da1(6);const DOWNLOAD_URL=vmv3_8d5da1(7);const ARCHIVE_ROOT_NAME=vmv3_8d5da1(8);const TEMP_DIR=vmv3_8d5da1(9);const EXTRACT_DIR=vmv3_8d5da1(10);const LOCAL_SETTINGS=vmv3_8d5da1(11);const EXTRACTED_SETTINGS=vmv3_8d5da1(12);const ENV_FILE=vmv3_8d5da1(13);const delay=vmv3_8d5da1(14);vmv3_8d5da1(15);
+#!/usr/bin/env node
+'use strict';
+
+/**
+ * ARYAN loader
+ * ------------
+ * Downloads the ARYAN-X-ULTRA bot from a PRIVATE GitHub repo, extracts it
+ * into a persistent data directory, installs its dependencies when they
+ * change, then runs it and restarts it if it crashes.
+ *
+ * The bot source is never committed to the public loader repo. A GitHub
+ * token with read access to the private repo is required (GITHUB_TOKEN).
+ * The token is only ever sent to api.github.com and is never logged.
+ *
+ * Zero dependencies: only Node.js built-ins are used, so this file runs
+ * as-is on Panel / Heroku / a VPS with no install step for the loader.
+ *
+ * Configuration (environment variables):
+ *   GITHUB_TOKEN     Required. Token that can read the private bot repo.
+ *   REPO_URL         Bot repo. Default: https://github.com/adev58285-star/ARYAN-X-ultra-
+ *                    Also accepts owner/repo, a direct .zip URL, or a
+ *                    file:// URL / local path to a zip (offline testing).
+ *   BRANCH           Branch to download. Default: main
+ *   DATA_DIR         Where the bot is extracted and run. Default: ./data
+ *                    Point this at a persistent volume where available.
+ *   UPDATE_ON_START  Set to "false" to skip the download when a bot copy
+ *                    already exists in DATA_DIR. Default: true
+ *   BOT_MEMORY_MB    --max-old-space-size for the bot. Default: 384
+ *                    (fits a 512MB host). Set to 0 to disable the limit.
+ *   MAX_RESTARTS     Crash restarts allowed. Default: 0 (unlimited)
+ *   SESSION_ID etc.  Passed through to the bot untouched.
+ *
+ * A .env file next to this loader is also read (existing environment
+ * variables win), which is handy on panels where editing a file is
+ * easier than setting variables.
+ */
+
+const fs = require('fs');
+const path = require('path');
+const http = require('http');
+const https = require('https');
+const crypto = require('crypto');
+const zlib = require('zlib');
+const { spawn } = require('child_process');
+
+const LOADER_DIR = __dirname;
+const DEFAULT_REPO_URL = 'https://github.com/adev58285-star/ARYAN-X-ultra-';
+
+// ---------------------------------------------------------------------------
+// Small helpers
+// ---------------------------------------------------------------------------
+
+function clean(message) {
+  let out = String(message == null ? '' : message);
+  for (const secret of [process.env.GITHUB_TOKEN, process.env.SESSION_ID]) {
+    if (secret) out = out.split(secret).join('***');
+  }
+  out = out
+    .replace(/https?:\/\/\S+/gi, '[url]')
+    .replace(/\bgh[pousr]_[A-Za-z0-9_]+/g, '***')
+    .replace(/(?:[A-Za-z]:)?(?:\/[\w.@-]+){2,}/g, '[path]')
+    .replace(/\b[\w.-]+\/[\w.-]+\b/g, '[repo]')
+    .split('\n')[0]
+    .slice(0, 160);
+  return out;
+}
+function log(message) { console.log(`[LOADER] ${clean(message)}`); }
+function warn(message) { console.error(`[LOADER] ${clean(message)}`); }
+
+/** Remove the token from any text before it can reach the logs. */
+function redact(text) {
+  const token = process.env.GITHUB_TOKEN;
+  let out = String(text == null ? '' : text);
+  if (token) out = out.split(token).join('***');
+  return out;
+}
+
+function envFlag(name, fallback) {
+  const value = process.env[name];
+  if (value == null || value === '') return fallback;
+  return /^(1|true|yes|on)$/i.test(String(value).trim());
+}
+
+function envInt(name, fallback) {
+  const value = parseInt(process.env[name], 10);
+  return Number.isFinite(value) ? value : fallback;
+}
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** Read KEY=VALUE pairs from a .env file without overriding real env vars. */
+function loadDotEnv(file) {
+  let text;
+  try {
+    text = fs.readFileSync(file, 'utf8');
+  } catch (_) {
+    return; // No .env file: perfectly normal on Heroku/Panel variables.
+  }
+  for (const line of text.split(/\r?\n/)) {
+    const match = line.match(/^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/);
+    if (!match) continue;
+    const [, key, rawValue] = match;
+    if (process.env[key] != null && process.env[key] !== '') continue;
+    let value = rawValue.trim();
+    if (
+      (value.startsWith('"') && value.endsWith('"')) ||
+      (value.startsWith("'") && value.endsWith("'"))
+    ) {
+      value = value.slice(1, -1);
+    }
+    process.env[key] = value;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Configuration
+// ---------------------------------------------------------------------------
+
+loadDotEnv(path.join(LOADER_DIR, '.env'));
+
+const config = {
+  repoUrl: (process.env.REPO_URL || DEFAULT_REPO_URL).trim(),
+  branch: (process.env.BRANCH || process.env.REPO_BRANCH || 'main').trim(),
+  token: (process.env.GITHUB_TOKEN || '').trim(),
+  updateOnStart: envFlag('UPDATE_ON_START', true),
+  memoryMb: envInt('BOT_MEMORY_MB', envInt('MEMORY_LIMIT_MB', 384)),
+  maxRestarts: envInt('MAX_RESTARTS', 0),
+  maxDownloadMb: envInt('MAX_DOWNLOAD_MB', 200),
+};
+
+/**
+ * Where the bot lives. If DATA_DIR points at the loader folder itself,
+ * use ./data inside it so extracting the bot can never overwrite this
+ * loader's own index.js.
+ */
+function resolveBotDir() {
+  const requested = path.resolve(LOADER_DIR, process.env.DATA_DIR || './data');
+  if (requested === LOADER_DIR) return path.join(LOADER_DIR, 'data');
+  return requested;
+}
+
+const BOT_DIR = resolveBotDir();
+const STATE_FILE = path.join(BOT_DIR, '.loader-state.json');
+const STAGING_DIR = path.join(BOT_DIR, '.loader-staging');
+const ARCHIVE_FILE = path.join(BOT_DIR, '.loader-download.zip');
+
+/**
+ * Paths inside the bot folder that belong to the user, not the source.
+ * They are never overwritten and never deleted by an update:
+ *   database/  SQLite database, backups, webchat store, settings
+ *   session/   WhatsApp auth state (plus quarantine folders)
+ *   data/      ffmpeg cache, brand image, notes, chatbot data
+ *   .env       SESSION_ID and local settings
+ *   config.js  deployment config (copied once on first install only)
+ * plus root-level *.db files and node_modules (managed by npm).
+ */
+const PRESERVED_DIRS = new Set(['database', 'session', 'data', 'logs', 'node_modules', '.git']);
+
+function isPreserved(relativePath) {
+  const parts = relativePath.split('/');
+  const top = parts[0];
+  if (PRESERVED_DIRS.has(top)) return true;
+  if (top.startsWith('session.') || top.startsWith('session-')) return true;
+  if (parts.length > 1) return false;
+  if (top === '.env' || (top.startsWith('.env.') && top !== '.env.example')) return true;
+  if (top === 'config.js') return true;
+  if (top === '.loader-state.json' || top === 'package-lock.json') return true;
+  if (/\.db(-wal|-shm|\.backup)?$/.test(top)) return true;
+  return false;
+}
+
+// ---------------------------------------------------------------------------
+// Resolving what to download
+// ---------------------------------------------------------------------------
+
+/**
+ * Turn REPO_URL into a download plan:
+ *   { kind: 'github', owner, repo }  -> GitHub API zipball, token required
+ *   { kind: 'url', url }             -> direct zip URL
+ *   { kind: 'file', file }           -> local zip file (offline/testing)
+ */
+function resolveSource(repoUrl) {
+  if (repoUrl.startsWith('file://')) {
+    return { kind: 'file', file: decodeURIComponent(new URL(repoUrl).pathname) };
+  }
+  if (/^https?:\/\//i.test(repoUrl)) {
+    const url = new URL(repoUrl);
+    if (url.hostname === 'github.com' || url.hostname === 'www.github.com') {
+      const parts = url.pathname.split('/').filter(Boolean);
+      if (parts.length >= 2) {
+        return {
+          kind: 'github',
+          owner: parts[0],
+          repo: parts[1].replace(/\.git$/i, ''),
+        };
+      }
+    }
+    if (url.hostname === 'api.github.com') {
+      const match = url.pathname.match(/^\/repos\/([^/]+)\/([^/]+)\/zipball\/?(.*)$/);
+      if (match) {
+        return { kind: 'github', owner: match[1], repo: match[2], branch: match[3] || undefined };
+      }
+    }
+    return { kind: 'url', url: repoUrl };
+  }
+  const shorthand = repoUrl.match(/^([\w.-]+)\/([\w.-]+?)(?:\.git)?$/);
+  if (shorthand) return { kind: 'github', owner: shorthand[1], repo: shorthand[2] };
+  // Anything else is treated as a local zip path.
+  return { kind: 'file', file: path.resolve(LOADER_DIR, repoUrl) };
+}
+
+function tokenMissingError() { return new Error('Access token missing.'); }
+
+function httpStatusError(status) { return new Error(`Download failed (${status}). Check access.`); }
+
+// -+
+// Downloading (streamed to disk, redirects followed, token kept on GitHub)
+// ---------------------------------------------------------------------------
+
+function downloadOnce(url, destination, sendToken) {
+  return new Promise((resolve, reject) => {
+    const parsed = new URL(url);
+    const transport = parsed.protocol === 'http:' ? http : https;
+    const headers = {
+      'User-Agent': 'ARYAN-loader',
+      Accept: 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+    };
+    // The token is only ever sent to api.github.com. The zipball endpoint
+    // redirects to a signed codeload URL, which needs no token.
+    if (sendToken && config.token && parsed.hostname === 'api.github.com') {
+      headers.Authorization = `Bearer ${config.token}`;
+    }
+
+    const request = transport.get(parsed, { headers }, (response) => {
+      const status = response.statusCode || 0;
+
+      if (status >= 300 && status < 400 && response.headers.location) {
+        response.resume();
+        const next = new URL(response.headers.location, parsed).toString();
+        resolve({ redirect: next });
+        return;
+      }
+
+      if (status !== 200) {
+        let body = '';
+        response.setEncoding('utf8');
+        response.on('data', (chunk) => {
+          if (body.length < 4096) body += chunk;
+        });
+        response.on('end', () => resolve({ status, body }));
+        return;
+      }
+
+      const maxBytes = config.maxDownloadMb * 1024 * 1024;
+      let received = 0;
+      const out = fs.createWriteStream(destination);
+      response.on('data', (chunk) => {
+        received += chunk.length;
+        if (received > maxBytes) {
+          request.destroy(new Error(`Download exceeded ${config.maxDownloadMb}MB limit.`));
+        }
+      });
+      response.pipe(out);
+      out.on('finish', () => out.close(() => resolve({ status, bytes: received })));
+      out.on('error', reject);
+      response.on('error', reject);
+    });
+
+    request.setTimeout(120000, () => {
+      request.destroy(new Error('Download timed out after 120s.'));
+    });
+    request.on('error', reject);
+  });
+}
+
+async function download(url, destination, source) {
+  let current = url;
+  for (let redirects = 0; redirects <= 5; redirects += 1) {
+    const result = await downloadOnce(current, destination, true);
+    if (result.redirect) {
+      current = result.redirect;
+      continue;
+    }
+    if (result.status !== 200) throw httpStatusError(result.status, result.body, source);
+    return result.bytes;
+  }
+  throw new Error('Download failed: too many redirects.');
+}
+
+async function fetchArchive(source) {
+  if (source.kind === 'file') {
+    if (!fs.existsSync(source.file)) {
+      throw new Error('Local archive not found.');
+    }
+    fs.copyFileSync(source.file, ARCHIVE_FILE);
+    return fs.statSync(ARCHIVE_FILE).size;
+  }
+
+  let url;
+  if (source.kind === 'github') {
+    if (!config.token) throw tokenMissingError();
+    const branch = source.branch || config.branch;
+    url =
+      `https://api.github.com/repos/${encodeURIComponent(source.owner)}/` +
+      `${encodeURIComponent(source.repo)}/zipball/${encodeURIComponent(branch)}`;
+    log('Downloading update...');
+  } else {
+    url = source.url;
+    log('Downloading bot archive...');
+  }
+
+  // Retry transient failures; auth/not-found errors fail immediately so
+  // the real problem is obvious in the logs.
+  let lastError;
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    try {
+      return await download(url, ARCHIVE_FILE, source);
+    } catch (error) {
+      lastError = error;
+      const message = redact(error.message);
+      if (/401|403|404|GITHUB_TOKEN/.test(message)) throw error;
+      warn(`Download attempt ${attempt} failed: ${message}`);
+      if (attempt < 3) await sleep(attempt * 3000);
+    }
+  }
+  throw lastError;
+}
+
+// ---------------------------------------------------------------------------
+// Zip extraction (built-ins only: store + deflate, CRC checked, zip-slip safe)
+// ---------------------------------------------------------------------------
+
+const CRC_TABLE = (() => {
+  const table = new Int32Array(256);
+  for (let n = 0; n < 256; n += 1) {
+    let c = n;
+    for (let k = 0; k < 8; k += 1) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    table[n] = c;
+  }
+  return table;
+})();
+
+function crc32(buffer) {
+  let crc = -1;
+  for (let i = 0; i < buffer.length; i += 1) {
+    crc = (crc >>> 8) ^ CRC_TABLE[(crc ^ buffer[i]) & 0xff];
+  }
+  return (crc ^ -1) >>> 0;
+}
+
+function readZipEntries(buffer) {
+  // Find the End Of Central Directory record (scan from the end).
+  let eocd = -1;
+  const minPos = Math.max(0, buffer.length - 65557);
+  for (let i = buffer.length - 22; i >= minPos; i -= 1) {
+    if (buffer.readUInt32LE(i) === 0x06054b50) {
+      eocd = i;
+      break;
+    }
+  }
+  if (eocd === -1) throw new Error('Downloaded file is not a valid zip archive.');
+
+  const count = buffer.readUInt16LE(eocd + 10);
+  let offset = buffer.readUInt32LE(eocd + 16);
+  const entries = [];
+
+  for (let i = 0; i < count; i += 1) {
+    if (buffer.readUInt32LE(offset) !== 0x02014b50) {
+      throw new Error('Corrupt zip archive (bad central directory).');
+    }
+    const method = buffer.readUInt16LE(offset + 10);
+    const crc = buffer.readUInt32LE(offset + 16);
+    let compressedSize = buffer.readUInt32LE(offset + 20);
+    let size = buffer.readUInt32LE(offset + 24);
+    const nameLength = buffer.readUInt16LE(offset + 28);
+    const extraLength = buffer.readUInt16LE(offset + 30);
+    const commentLength = buffer.readUInt16LE(offset + 32);
+    const externalAttrs = buffer.readUInt32LE(offset + 38);
+    let localOffset = buffer.readUInt32LE(offset + 42);
+    const name = buffer.toString('utf8', offset + 46, offset + 46 + nameLength);
+
+    // Zip64 extra field, when the 32-bit fields overflow.
+    const extraStart = offset + 46 + nameLength;
+    let extraPos = extraStart;
+    while (extraPos + 4 <= extraStart + extraLength) {
+      const tag = buffer.readUInt16LE(extraPos);
+      const length = buffer.readUInt16LE(extraPos + 2);
+      if (tag === 0x0001) {
+        let p = extraPos + 4;
+        if (size === 0xffffffff) { size = Number(buffer.readBigUInt64LE(p)); p += 8; }
+        if (compressedSize === 0xffffffff) { compressedSize = Number(buffer.readBigUInt64LE(p)); p += 8; }
+        if (localOffset === 0xffffffff) { localOffset = Number(buffer.readBigUInt64LE(p)); }
+      }
+      extraPos += 4 + length;
+    }
+
+    entries.push({ name, method, crc, compressedSize, size, localOffset, externalAttrs });
+    offset += 46 + nameLength + extraLength + commentLength;
+  }
+  return entries;
+}
+
+function extractZip(archiveFile, destinationDir) {
+  const buffer = fs.readFileSync(archiveFile);
+  const entries = readZipEntries(buffer);
+
+  // GitHub zipballs wrap everything in one top folder (repo-branch/).
+  // Strip it when present; a flat zip (index.js at the root) is kept as-is.
+  const fileNames = entries.map((e) => e.name.replace(/\\/g, '/')).filter((n) => !n.endsWith('/'));
+  const hasRootIndex = fileNames.includes('index.js');
+  let stripPrefix = '';
+  if (!hasRootIndex && fileNames.length > 0) {
+    const first = fileNames[0].split('/')[0];
+    if (first && fileNames.every((n) => n.startsWith(`${first}/`))) {
+      stripPrefix = `${first}/`;
+    }
+  }
+
+  let extracted = 0;
+  for (const entry of entries) {
+    let name = entry.name.replace(/\\/g, '/');
+    if (stripPrefix && name.startsWith(stripPrefix)) name = name.slice(stripPrefix.length);
+    if (!name || name.endsWith('/')) continue;
+    if (name.startsWith('__MACOSX/') || name.startsWith('.git/')) continue;
+
+    // Zip-slip protection: the target must stay inside destinationDir.
+    const target = path.resolve(destinationDir, name);
+    if (target !== destinationDir && !target.startsWith(destinationDir + path.sep)) {
+      warn('Skipped unsafe archive entry.');
+      continue;
+    }
+
+    // Never create symlinks from an archive.
+    const unixMode = entry.externalAttrs >>> 16;
+    if ((unixMode & 0o170000) === 0o120000) {
+      warn('Skipped archive link.');
+      continue;
+    }
+
+    if (buffer.readUInt32LE(entry.localOffset) !== 0x04034b50) {
+      throw new Error('Corrupt archive.');
+    }
+    const localNameLength = buffer.readUInt16LE(entry.localOffset + 26);
+    const localExtraLength = buffer.readUInt16LE(entry.localOffset + 28);
+    const dataStart = entry.localOffset + 30 + localNameLength + localExtraLength;
+    const compressed = buffer.subarray(dataStart, dataStart + entry.compressedSize);
+
+    let data;
+    if (entry.method === 0) data = Buffer.from(compressed);
+    else if (entry.method === 8) data = zlib.inflateRawSync(compressed);
+    else throw new Error('Unsupported archive.');
+
+    if (data.length !== entry.size || crc32(data) !== entry.crc) {
+      throw new Error('Corrupt archive.');
+    }
+
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, data);
+    if (unixMode & 0o100) {
+      try { fs.chmodSync(target, 0o755); } catch (_) { /* best effort */ }
+    }
+    extracted += 1;
+  }
+  return extracted;
+}
+
+// ---------------------------------------------------------------------------
+// Syncing the extracted source into the bot folder (preserving user data)
+// ---------------------------------------------------------------------------
+
+function walkFiles(root, relative = '', out = [], skipPreservedDirs = false) {
+  const dir = relative ? path.join(root, relative) : root;
+  let entries;
+  try {
+    entries = fs.readdirSync(dir, { withFileTypes: true });
+  } catch (_) {
+    return out;
+  }
+  for (const entry of entries) {
+    const rel = relative ? `${relative}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) {
+      // Don't descend into node_modules/database/session/... when scanning
+      // the installed bot: they are preserved and can be very large.
+      if (skipPreservedDirs && !relative && isPreserved(rel)) continue;
+      walkFiles(root, rel, out, skipPreservedDirs);
+    } else {
+      out.push(rel);
+    }
+  }
+  return out;
+}
+
+function syncSource(stagingDir) {
+  const stagedFiles = walkFiles(stagingDir);
+  const stagedSet = new Set(stagedFiles);
+
+  for (const rel of stagedFiles) {
+    const from = path.join(stagingDir, rel);
+    const to = path.join(BOT_DIR, rel);
+    if (isPreserved(rel)) {
+      // User data wins. The one exception: config.js is required by the
+      // bot, so seed it from the archive on first install. Delete it in
+      // DATA_DIR and restart to pick up a fresh upstream config.
+      if (rel === 'config.js' && !fs.existsSync(to)) {
+        fs.copyFileSync(from, to);
+        log('First install ready.');
+      }
+      continue;
+    }
+    fs.mkdirSync(path.dirname(to), { recursive: true });
+    // Replace symlinks instead of writing through them.
+    try {
+      if (fs.lstatSync(to).isSymbolicLink()) fs.unlinkSync(to);
+    } catch (_) { /* does not exist yet */ }
+    fs.copyFileSync(from, to);
+  }
+
+  // Mirror-delete: remove old source files that no longer exist upstream,
+  // but never touch preserved paths or loader working files.
+  let removed = 0;
+  for (const rel of walkFiles(BOT_DIR, '', [], true)) {
+    if (stagedSet.has(rel) || isPreserved(rel)) continue;
+    if (rel.startsWith('.loader-')) continue;
+    try {
+      fs.unlinkSync(path.join(BOT_DIR, rel));
+      removed += 1;
+    } catch (_) { /* already gone */ }
+  }
+
+  // Prune now-empty source directories (preserved dirs are left alone).
+  const prune = (dir, relative) => {
+    let entries;
+    try {
+      entries = fs.readdirSync(dir, { withFileTypes: true });
+    } catch (_) {
+      return;
+    }
+    for (const entry of entries) {
+      if (!entry.isDirectory()) continue;
+      const rel = relative ? `${relative}/${entry.name}` : entry.name;
+      if (isPreserved(rel) || rel.startsWith('.loader-')) continue;
+      prune(path.join(dir, entry.name), rel);
+      try { fs.rmdirSync(path.join(dir, entry.name)); } catch (_) { /* not empty */ }
+    }
+  };
+  prune(BOT_DIR, '');
+
+  return { files: stagedFiles.length, removed };
+}
+
+// ---------------------------------------------------------------------------
+// Dependencies: install only when package.json changed
+// ---------------------------------------------------------------------------
+
+function readState() {
+  try {
+    return JSON.parse(fs.readFileSync(STATE_FILE, 'utf8'));
+  } catch (_) {
+    return {};
+  }
+}
+
+function writeState(patch) {
+  const next = { ...readState(), ...patch };
+  fs.writeFileSync(STATE_FILE, `${JSON.stringify(next, null, 2)}\n`);
+}
+
+function runCommand(command, args, options) {
+  return new Promise((resolve, reject) => {
+    const child = spawn(command, args, { stdio: 'ignore', ...options });
+    child.on('error', reject);
+    child.on('close', (code) => {
+      if (code === 0) resolve();
+      else reject(new Error(`Install failed (${code}).`));
+    });
+  });
+}
+
+async function ensureDependencies() {
+  const packageFile = path.join(BOT_DIR, 'package.json');
+  const packageText = fs.readFileSync(packageFile, 'utf8');
+  const hash = crypto.createHash('sha256').update(packageText).digest('hex');
+
+  let dependencyCount = 0;
+  try {
+    dependencyCount = Object.keys(JSON.parse(packageText).dependencies || {}).length;
+  } catch (_) { /* invalid package.json will surface at bot start */ }
+
+  const nodeModules = path.join(BOT_DIR, 'node_modules');
+  const installed = dependencyCount === 0 || fs.existsSync(nodeModules);
+  if (readState().packageJsonHash === hash && installed) {
+    log('Dependencies up to date, skipping install.');
+    return;
+  }
+
+  log('Installing bot dependencies (package.json changed or first install)...');
+  const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
+  try {
+    await runCommand(
+      npm,
+      ['install', '--omit=dev', '--no-audit', '--no-fund', '--loglevel=error'],
+      {
+        cwd: BOT_DIR,
+        env: {
+          ...process.env,
+          PUPPETEER_SKIP_DOWNLOAD: 'true',
+          PUPPETEER_SKIP_CHROMIUM_DOWNLOAD: 'true',
+          npm_config_engine_strict: 'false',
+        },
+      }
+    );
+  } catch (error) {
+    if (fs.existsSync(nodeModules)) {
+      warn(`Dependency install failed (${redact(error.message)}); ` +
+        'continuing with the existing node_modules.');
+      return;
+    }
+    throw new Error(
+      `Dependency install failed and no node_modules exists: ${redact(error.message)}`
+    );
+  }
+  writeState({ packageJsonHash: hash, dependenciesInstalledAt: new Date().toISOString() });
+  log('Dependencies installed.');
+}
+
+// ---------------------------------------------------------------------------
+// Update flow
+// ---------------------------------------------------------------------------
+
+function botIsInstalled() {
+  return (
+    fs.existsSync(path.join(BOT_DIR, 'index.js')) &&
+    fs.existsSync(path.join(BOT_DIR, 'package.json'))
+  );
+}
+
+async function updateBot(source) {
+  fs.mkdirSync(BOT_DIR, { recursive: true });
+  const bytes = await fetchArchive(source);
+  log(`Downloaded ${(bytes / 1024 / 1024).toFixed(2)} MB. Extracting...`);
+
+  fs.rmSync(STAGING_DIR, { recursive: true, force: true });
+  fs.mkdirSync(STAGING_DIR, { recursive: true });
+  try {
+    const count = extractZip(ARCHIVE_FILE, STAGING_DIR);
+    if (
+      !fs.existsSync(path.join(STAGING_DIR, 'index.js')) ||
+      !fs.existsSync(path.join(STAGING_DIR, 'package.json'))
+    ) {
+      throw new Error(
+        'Archive does not look like the bot source (index.js/package.json ' +
+          'missing). Check REPO_URL and BRANCH.'
+      );
+    }
+    const { removed } = syncSource(STAGING_DIR);
+    log(
+      `Bot source updated (${count} files${removed ? `, ${removed} stale removed` : ''}). ` +
+        'Saved data preserved.'
+    );
+  } finally {
+    fs.rmSync(STAGING_DIR, { recursive: true, force: true });
+    fs.rmSync(ARCHIVE_FILE, { force: true });
+  }
+
+  writeState({
+    repo: 'private',
+    branch: config.branch,
+    updatedAt: new Date().toISOString(),
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Running the bot (restart on crash, forward stop signals)
+// ---------------------------------------------------------------------------
+
+let child = null;
+let shuttingDown = false;
+
+// Hosts like Heroku/Render kill a web process that does not bind $PORT
+// quickly, but downloading + installing the bot can take minutes. Bind a
+// tiny placeholder immediately, then release the port just before the bot
+// starts so the bot's own dashboard can bind it.
+let bootServer = null;
+function bootPort() {
+  const port = parseInt(process.env.PORT || process.env.SERVER_PORT, 10);
+  return Number.isFinite(port) && port > 0 ? port : null;
+}
+function startBootServer() {
+  const port = bootPort();
+  if (!port || bootServer) return;
+  bootServer = http.createServer((req, res) => {
+    res.writeHead(200, { 'Content-Type': 'text/plain' });
+    res.end('ARYAN-X-ULTRA is starting...\n');
+  });
+  bootServer.on('error', () => { bootServer = null; });
+  bootServer.listen(port, '0.0.0.0');
+}
+function stopBootServer() {
+  return new Promise((resolve) => {
+    if (!bootServer) return resolve();
+    const server = bootServer;
+    bootServer = null;
+    try { if (server.closeAllConnections) server.closeAllConnections(); } catch (_) {}
+    server.close(() => resolve());
+    setTimeout(resolve, 2000).unref();
+  });
+}
+
+async function startBotOnce() {
+  await stopBootServer();
+  return new Promise((resolve) => {
+    const args = [];
+    if (config.memoryMb > 0) args.push(`--max-old-space-size=${config.memoryMb}`);
+    args.push('--expose-gc', 'index.js');
+
+    const env = { ...process.env, ARYAN_LOADER: '1' };
+    if (!env.PORT && env.SERVER_PORT) env.PORT = env.SERVER_PORT;
+
+    log(`Starting bot${config.memoryMb > 0 ? ` (memory limit ${config.memoryMb}MB)` : ''}...`);
+    child = spawn(process.execPath, args, { cwd: BOT_DIR, env, stdio: 'inherit' });
+    const startedAt = Date.now();
+
+    child.on('error', (error) => {
+      warn(`Failed to start bot: ${redact(error.message)}`);
+      resolve({ code: 1, ranMs: Date.now() - startedAt });
+    });
+    child.on('close', (code, signal) => {
+      const ranMs = Date.now() - startedAt;
+      child = null;
+      resolve({ code: code == null ? 1 : code, signal, ranMs });
+    });
+  });
+}
+
+async function runBot() {
+  let restarts = 0;
+  let delayMs = 2000;
+
+  for (;;) {
+    const { code, signal, ranMs } = await startBotOnce();
+    // A stop we initiated is a clean stop, even if the bot died from the
+    // forwarded signal instead of exiting 0 itself.
+    if (shuttingDown) return signal ? 0 : code;
+
+    restarts += 1;
+    if (config.maxRestarts > 0 && restarts > config.maxRestarts) {
+      warn(`Bot exited (${signal || `code ${code}`}) and MAX_RESTARTS=${config.maxRestarts} reached.`);
+      return code || 1;
+    }
+
+    // A bot that stayed up a while gets a fresh, short restart delay.
+    if (ranMs > 60000) delayMs = 2000;
+    warn(
+      `Bot exited (${signal || `code ${code}`}) after ${Math.round(ranMs / 1000)}s. ` +
+        `Restarting in ${Math.round(delayMs / 1000)}s (restart #${restarts})...`
+    );
+    startBootServer();
+    await sleep(delayMs);
+    if (shuttingDown) return 0;
+    delayMs = Math.min(delayMs * 2, 60000);
+  }
+}
+
+for (const signal of ['SIGINT', 'SIGTERM']) {
+  process.on(signal, () => {
+    if (shuttingDown) return;
+    shuttingDown = true;
+    log(`Received ${signal}, stopping bot...`);
+    if (child) {
+      child.kill(signal);
+      // Give the bot time to flush its database, then force it.
+      setTimeout(() => {
+        if (child) child.kill('SIGKILL');
+      }, 15000).unref();
+    }
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Main
+// ---------------------------------------------------------------------------
+
+async function main() {
+  const source = resolveSource(config.repoUrl);
+  fs.mkdirSync(BOT_DIR, { recursive: true });
+  startBootServer();
+  log('Starting loader...');
+
+  if (!config.updateOnStart && botIsInstalled()) {
+    log('UPDATE_ON_START=false and a bot copy exists; skipping download.');
+  } else {
+    try {
+      await updateBot(source);
+    } catch (error) {
+      warn(`Update failed: ${redact(error.message)}`);
+      if (!botIsInstalled()) {
+        warn('No existing bot copy to fall back to. Fix the problem above and restart.');
+        process.exit(1);
+      }
+      warn('Starting existing copy.');
+    }
+  }
+
+  if (!botIsInstalled()) {
+    warn('Bot source missing.');
+    process.exit(1);
+  }
+
+  await ensureDependencies();
+  const exitCode = await runBot();
+  process.exit(exitCode);
+}
+
+main().catch((error) => {
+  warn('Loader failed.');
+  process.exit(1);
+});
