@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="logo.png" alt="ARYAN-X-ULTRA logo" width="220">
+  <img src="https://u.pone.rs/fjyhbpqp.jpeg" alt="ARYAN-X-ULTRA logo" width="300">
 </p>
 
 <h1 align="center">ARYAN-X-ULTRA</h1>
